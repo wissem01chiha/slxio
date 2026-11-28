@@ -2,9 +2,9 @@
 #include "SimulinkAnnotation.h"
 
 namespace slxio
-{   
-    TEST_CASE("test simulink annonations"){
-
+{
+    TEST_CASE("test simulink annonations")
+    {
     }
-    
+
 } // namespace slxio

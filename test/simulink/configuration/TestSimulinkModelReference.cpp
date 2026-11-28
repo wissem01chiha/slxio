@@ -3,8 +3,8 @@
 
 namespace slxio
 {
-    TEST_CASE("tets modle rference"){
-        
+    TEST_CASE("tets modle rference")
+    {
     }
-    
+
 } // namespace slxio

@@ -3,7 +3,7 @@
 
 namespace slxio
 {
-    TEST_CASE("test sim debug"){
-        
+    TEST_CASE("test sim debug")
+    {
     }
 } // namespace slxio

@@ -4,7 +4,7 @@
 namespace slxio
 {
 
-    TEST_CASE("test sim sets"){
-        
+    TEST_CASE("test sim sets")
+    {
     }
-}
+} // namespace slxio

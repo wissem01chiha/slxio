@@ -2,7 +2,7 @@
 
 namespace slxio
 {
-    TEST_CASE("test color"){
-
+    TEST_CASE("test color")
+    {
     }
 } // namespace slxio

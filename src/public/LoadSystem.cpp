@@ -32,7 +32,7 @@ namespace slxio
             return nullptr;
         }
         SimulinkModelBuilder mdlbuilder;
-        
+
         return new SimulinkModel();
     }
 

@@ -27,7 +27,7 @@ namespace slxio
         }
 
         SimulinkModelInfo info;
-        
+
         return info;
     }
 
