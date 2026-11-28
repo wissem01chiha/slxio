@@ -23,18 +23,6 @@
 namespace slxio
 {
 
-    class SimulinkParameterObject final : public IDataObject
-    {
-    public:
-        SimulinkParameterObject(std::string name, std::shared_ptr<SimulinkParameter> value);
-        const std::string& GetName() const noexcept;
-        const std::shared_ptr<SimulinkParameter>& GetValue() const noexcept;
-
-    private:
-        std::string m_name;
-        std::shared_ptr<SimulinkParameter> m_value;
-    };
-
     /**
      * @brief Builder for SimulinkParameter class
      * @example Definition of multiple parameter in slx file
@@ -51,7 +39,7 @@ namespace slxio
     {
     public:
         SimulinkParameterBuilder() = default;
-        BuildResult Build(const IDataObject& input) override;
+        BuildResult Build(const IObject& input) override;
         ~SimulinkParameterBuilder() = default;
     };
 

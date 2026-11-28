@@ -38,12 +38,9 @@ namespace slxio
     class SimulinkBlockBuilder final : public ISimulinkBuilder
     {
     public:
-        SimulinkBlockParser() = default;
-        HError setInputData(const xmlNodePtr data) override;
-        HError parse() override;
-        ~SimulinkBlockParser() = default;
+        SimulinkBlockBuilder() = default;
+        BuildResult Build(const IObject& input) override;
+        ~SimulinkBlockBuilder() = default;
     };
 
 }; // namespace slxio
-
-#endif // SIMULINKBLOCKPARSER_H

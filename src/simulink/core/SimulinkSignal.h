@@ -19,10 +19,11 @@
 #include "CommonPCH.h"
 #include "SimulinkDataType.h"
 #include "CoderInfo.h"
+#include "IObject.h"
 
 namespace slxio
 {
-    class SimulinkSignal final
+    class SimulinkSignal final : public IObject
     {
     public:
         SimulinkSignal();

@@ -42,6 +42,12 @@ SPDX-FileCopyrightText = "Copyright (c) 2026 wissem01chiha"
 SPDX-License-Identifier = "Apache-2.0"
 
 [[annotations]]
+path = "lib/**"
+precedence = "closest"
+SPDX-FileCopyrightText = "Copyright (c) 2026 wissem01chiha"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
 path = "include/**"
 precedence = "closest"
 SPDX-FileCopyrightText = "Copyright (c) 2026 wissem01chiha"

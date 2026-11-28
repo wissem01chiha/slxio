@@ -22,20 +22,7 @@
 namespace slxio
 {
 
-    SimulinkConfigSetObject::SimulinkConfigSetObject()
-    {
-    }
-
-    SimulinkConfigSetObject::SimulinkConfigSetObject(SimulinkConfigSet value)
-    {
-    }
-
-    SimulinkConfigSet SimulinkConfigSetObject::GetValue() const noexcept
-    {
-        return SimulinkConfigSet();
-    }
-
-    BuildResult SimulinkConfigSetBuilder::Build(const IDataObject& input)
+    BuildResult SimulinkConfigSetBuilder::Build(const IObject& input)
     {
         const auto* sectionInput = dynamic_cast<const SLXSection*>(&input);
         if (sectionInput == nullptr)

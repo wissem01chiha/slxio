@@ -15,7 +15,7 @@
 add_module(
   Import
   SLXSection.cpp
-  StringDataObject.cpp
+  SimulinkDataTypeObject.cpp
   SimulinkDataTypeBuilder.cpp
   SimulinkArrayBuilder.cpp
   SimulinkObjectBuilder.cpp

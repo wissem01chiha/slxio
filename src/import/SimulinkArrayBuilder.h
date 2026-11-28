@@ -22,21 +22,11 @@
 
 namespace slxio
 {
-    class SimulinkArrayObject final : public IDataObject
-    {
-    public:
-        explicit SimulinkArrayObject(std::shared_ptr<SimulinkArray> value);
-        const std::shared_ptr<SimulinkArray>& GetValue() const noexcept;
-
-    private:
-        std::shared_ptr<SimulinkArray> m_value;
-    };
-
     class SimulinkArrayBuilder final : public ISimulinkBuilder
     {
     public:
         SimulinkArrayBuilder() = default;
-        BuildResult Build(const IDataObject& input) override;
+        BuildResult Build(const IObject& input) override;
         ~SimulinkArrayBuilder() = default;
     };
 

@@ -16,30 +16,15 @@
 
 #include "SimulinkParameterBuilder.h"
 #include "SimulinkDataTypeBuilder.h"
+#include "SimulinkDataTypeObject.h"
 #include "SLXParameter.h"
 #include "SLXSection.h"
-#include "StringDataObject.h"
+#include "StringObject.h"
 
 namespace slxio
 {
 
-    SimulinkParameterObject::SimulinkParameterObject(std::string name,
-                                                     std::shared_ptr<SimulinkParameter> value)
-        : m_name(std::move(name)), m_value(std::move(value))
-    {
-    }
-
-    const std::string& SimulinkParameterObject::GetName() const noexcept
-    {
-        return m_name;
-    }
-
-    const std::shared_ptr<SimulinkParameter>& SimulinkParameterObject::GetValue() const noexcept
-    {
-        return m_value;
-    }
-
-    BuildResult SimulinkParameterBuilder::Build(const IDataObject& input)
+    BuildResult SimulinkParameterBuilder::Build(const IObject& input)
     {
         const auto* sectionInput = dynamic_cast<const SLXSection*>(&input);
         if (sectionInput == nullptr)
@@ -58,7 +43,7 @@ namespace slxio
         const char* className = node.attribute(SLXParameter::PARAM_Class).as_string();
         if (*className != '\0')
         {
-            StringDataObject dataTypeInput(className);
+            StringObject dataTypeInput(className);
             SimulinkDataTypeBuilder dataTypeBuilder;
             BuildResult dataTypeResult = dataTypeBuilder.Build(dataTypeInput);
             if (dataTypeResult.m_error != ErrorCode::Ok)
@@ -78,9 +63,7 @@ namespace slxio
         auto parameter = std::make_shared<SimulinkParameter>(node.child_value());
         parameter->SetSimulinkDataType(dataType);
 
-        return {ErrorCode::Ok,
-                std::make_unique<SimulinkParameterObject>(
-                    node.attribute(SLXParameter::PARAM_Name).as_string(), std::move(parameter))};
-    }
+        return {ErrorCode::Ok, parameter};
+    };
 
 }; // namespace slxio

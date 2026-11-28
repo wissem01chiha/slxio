@@ -17,15 +17,15 @@
 #pragma once
 
 #include "CommonPCH.h"
+#include "IObject.h"
 
 namespace slxio
 {
-
     class SimulinkParameter;
 
     using SimulinkParameterPtr = std::shared_ptr<SimulinkParameter>;
 
-    class ParameterizedElement
+    class ParameterizedElement : public virtual IObject
     {
     public:
         ParameterizedElement();

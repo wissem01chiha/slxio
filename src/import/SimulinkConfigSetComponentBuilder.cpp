@@ -22,22 +22,8 @@
 
 namespace slxio
 {
-    SimulinkConfigSetComponentObject::SimulinkConfigSetComponentObject()
-    {
-    }
 
-    SimulinkConfigSetComponentObject::SimulinkConfigSetComponentObject(
-        SimulinkConfigSetComponent value)
-        : m_value(std::move(value))
-    {
-    }
-
-    SimulinkConfigSetComponent SimulinkConfigSetComponentObject::GetValue() const noexcept
-    {
-        return m_value;
-    }
-
-    BuildResult SimulinkConfigSetComponentBuilder::Build(const IDataObject& input)
+    BuildResult SimulinkConfigSetComponentBuilder::Build(const IObject& input)
     {
         const auto* sectionInput = dynamic_cast<const SLXSection*>(&input);
         if (sectionInput == nullptr)
@@ -57,14 +43,13 @@ namespace slxio
         {
             return {objBuildResult.m_error, nullptr};
         }
-        const auto* output =
-            dynamic_cast<const SimulinkObjectObject*>(objBuildResult.m_output.get());
-        if (output == nullptr || output->GetValue() == nullptr)
+        const auto* output = dynamic_cast<const SimulinkObject*>(objBuildResult.m_output.get());
+        if (output == nullptr)
         {
             return {ErrorCode::InvalidArgument, nullptr};
         }
 
-        const SimulinkObject& object = *output->GetValue();
+        const SimulinkObject& object = *output;
         component.SetClassName(object.GetClassName());
 
         for (const std::string& name : object.GetDeclaredParameterNames())
@@ -77,8 +62,7 @@ namespace slxio
             component.SetParam(name, parameter->GetValue());
         }
 
-        return {ErrorCode::Ok,
-                std::make_unique<SimulinkConfigSetComponentObject>(std::move(component))};
+        return {ErrorCode::Ok, std::make_unique<SimulinkConfigSetComponent>(std::move(component))};
     }
 
 } // namespace slxio

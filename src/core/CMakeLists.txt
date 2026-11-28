@@ -12,8 +12,14 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-add_module(Core Error.cpp Logger.cpp Diagnostic.cpp Version.cpp
-           SimulinkReleaseHelper.cpp)
+add_module(
+  Core
+  StringObject.cpp
+  Error.cpp
+  Logger.cpp
+  Diagnostic.cpp
+  Version.cpp
+  SimulinkReleaseHelper.cpp)
 configure_file(Config.h.in ${CMAKE_CURRENT_BINARY_DIR}/Config.h @ONLY)
 module_link_libraries(Core spdlog)
 target_precompile_headers(Core PRIVATE CommonPCH.h)

@@ -19,7 +19,7 @@
 
 namespace slxio
 {
-    BuildResult SimulinkModelMdlBuilder::Build(const IDataObject& input)
+    BuildResult SimulinkModelMdlBuilder::Build(const IObject& input)
     {
         return BuildResult{};
     }

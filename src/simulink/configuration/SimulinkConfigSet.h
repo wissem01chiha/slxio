@@ -18,6 +18,7 @@
 
 #include "SimulinkConfigSetComponent.h"
 #include "CommonPCH.h"
+#include "IObject.h"
 
 namespace slxio
 {
@@ -28,7 +29,7 @@ namespace slxio
      * Component/property values remain strings to preserve MATLAB expressions and
      * settings introduced by Simulink versions this library does not yet support.
      */
-    class SimulinkConfigSet final
+    class SimulinkConfigSet final : public IObject
     {
     public:
         using ParameterMap = std::map<std::string, std::string>;

@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CommonPCH.h"
+#include "IObject.h"
 
 namespace slxio
 {
@@ -25,7 +26,7 @@ namespace slxio
 
     // Encapsulates all information required for layouting a port
     // (relative to its parent's canvas).
-    class SimulinkPortLayout final
+    class SimulinkPortLayout final : public IObject
     {
     public:
         SimulinkPortLayout();

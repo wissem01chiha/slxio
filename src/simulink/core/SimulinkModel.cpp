@@ -28,7 +28,9 @@ namespace slxio
 
     std::string SimulinkModel::ToString() const
     {
-        return std::string();
+        std::ostringstream oss;
+
+        return oss.str();
     }
 
     std::shared_ptr<SimulinkModel> SimulinkModel::GetModel() const
@@ -41,9 +43,29 @@ namespace slxio
         return m_children;
     }
 
-    NODISCARD ErrorCode SimulinkModel::SetParent(const std::shared_ptr<SimulinkBlock> parent)
+    std::set<std::string> SimulinkModel::GetBlockDefaultParameterNames() const
+    {
+        return std::set<std::string>();
+    }
+
+    std::set<std::string> SimulinkModel::GetBlockDefaultParameterNames(SimulinkBlockType type) const
+    {
+        return std::set<std::string>();
+    }
+
+    NODISCARD ErrorCode SimulinkModel::SetParent(const SimulinkBlockPtr parent)
     {
         return ErrorCode::Ok;
+    }
+
+    SimulinkParameterPtr SimulinkModel::GetConfigSetDefaultParameter(std::string name) const
+    {
+        return SimulinkParameterPtr();
+    }
+
+    StateflowMachinePtr SimulinkModel::GetStateflowMachine() const
+    {
+        return StateflowMachinePtr();
     }
 
     SimulinkModelType SimulinkModel::GetModelType() const
@@ -56,7 +78,12 @@ namespace slxio
         return m_originId;
     }
 
-    std::shared_ptr<SimulinkConfigSet> SimulinkModel::GetConfigSet(const std::string& name) const
+    std::string SimulinkModel::GetModelName() const
+    {
+        return m_name;
+    }
+
+    SimulinkConfigSetPtr SimulinkModel::GetConfigSet(const std::string& name) const
     {
         for (const auto& config : m_configurations)
         {
@@ -68,8 +95,8 @@ namespace slxio
         return nullptr;
     }
 
-    NODISCARD ErrorCode SimulinkModel::AddConfigSet(
-        const std::string& name, const std::shared_ptr<SimulinkConfigSet>& config)
+    NODISCARD ErrorCode SimulinkModel::AddConfigSet(const std::string& name,
+                                                    const SimulinkConfigSetPtr& config)
     {
         if (name.empty())
         {
@@ -85,8 +112,7 @@ namespace slxio
         return ErrorCode::Ok;
     }
 
-    std::shared_ptr<SimulinkParameter> SimulinkModel::GetConfigSetParameter(std::string config,
-                                                                            std::string name)
+    SimulinkParameterPtr SimulinkModel::GetConfigSetParameter(std::string config, std::string name)
     {
         if (config.empty() || name.empty())
         {
@@ -102,8 +128,9 @@ namespace slxio
         return nullptr;
     }
 
-    NODISCARD ErrorCode SimulinkModel::SetConfigSetParameter(
-        std::string config, std::string name, std::shared_ptr<SimulinkParameter> value)
+    NODISCARD ErrorCode SimulinkModel::SetConfigSetParameter(std::string config,
+                                                             std::string name,
+                                                             SimulinkParameterPtr value)
     {
         if (config.empty())
         {
@@ -125,8 +152,26 @@ namespace slxio
         return ErrorCode::Ok;
     }
 
-    std::shared_ptr<SimulinkBlock> SimulinkModel::GetBlock(std::string blockId) const
+    void SimulinkModel::SetLineDefaultParameter(std::string name, SimulinkParameter& value)
     {
-        return std::shared_ptr<SimulinkBlock>();
+    }
+
+    SimulinkParameterPtr SimulinkModel::GetAnnotationDefaultParameter(std::string name) const
+    {
+        return SimulinkParameterPtr();
+    }
+
+    std::set<std::string> SimulinkModel::GetAnnotationDefaultParameterNames() const
+    {
+        return std::set<std::string>();
+    }
+
+    SimulinkBlockPtr SimulinkModel::GetBlock(std::string blockId) const
+    {
+        return SimulinkBlockPtr();
+    }
+    SimulinkParameterPtr SimulinkModel::GetBlockDefaultParameter(std::string name) const
+    {
+        return SimulinkParameterPtr();
     }
 }; // namespace slxio

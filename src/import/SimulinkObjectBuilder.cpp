@@ -19,7 +19,6 @@
 #include "SimulinkParameterBuilder.h"
 #include "SLXParameter.h"
 #include "SLXSection.h"
-#include <charconv>
 
 namespace slxio
 {
@@ -70,13 +69,13 @@ namespace slxio
                         return parameterResult.m_error;
                     }
 
-                    const auto* parameterObject = dynamic_cast<const SimulinkParameterObject*>(
-                        parameterResult.m_output.get());
-                    if (parameterObject == nullptr || parameterObject->GetValue() == nullptr)
+                    auto parameterObject =
+                        std::dynamic_pointer_cast<SimulinkParameter>(parameterResult.m_output);
+                    if (parameterObject == nullptr)
                     {
                         return ErrorCode::InvalidArgument;
                     }
-                    object.SetParameter(parameterObject->GetName(), parameterObject->GetValue());
+                    object.SetParameter(parameterObject->GetValue(), parameterObject);
                     continue;
                 }
 
@@ -99,13 +98,13 @@ namespace slxio
                         return arrayResult.m_error;
                     }
 
-                    const auto* arrayObject =
-                        dynamic_cast<const SimulinkArrayObject*>(arrayResult.m_output.get());
-                    if (arrayObject == nullptr || arrayObject->GetValue() == nullptr)
+                    auto arrayObject =
+                        std::dynamic_pointer_cast<SimulinkArray>(arrayResult.m_output);
+                    if (arrayObject == nullptr)
                     {
                         return ErrorCode::InvalidArgument;
                     }
-                    object.AddChild(arrayObject->GetValue());
+                    object.AddChild(arrayObject);
                 }
             }
 
@@ -113,17 +112,7 @@ namespace slxio
         }
     } // namespace
 
-    SimulinkObjectObject::SimulinkObjectObject(std::shared_ptr<SimulinkObject> value)
-        : m_value(std::move(value))
-    {
-    }
-
-    const std::shared_ptr<SimulinkObject>& SimulinkObjectObject::GetValue() const noexcept
-    {
-        return m_value;
-    }
-
-    BuildResult SimulinkObjectBuilder::Build(const IDataObject& input)
+    BuildResult SimulinkObjectBuilder::Build(const IObject& input)
     {
         const auto* sectionInput = dynamic_cast<const SLXSection*>(&input);
         if (sectionInput == nullptr)
@@ -141,6 +130,6 @@ namespace slxio
             return {result, nullptr};
         }
 
-        return {ErrorCode::Ok, std::make_unique<SimulinkObjectObject>(std::move(object))};
+        return {ErrorCode::Ok, object};
     }
 } // namespace slxio

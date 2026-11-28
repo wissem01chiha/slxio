@@ -22,23 +22,12 @@
 
 namespace slxio
 {
-    class SimulinkModelObject final : public IDataObject
-    {
-    public:
-        SimulinkModelObject();
-        explicit SimulinkModelObject(SimulinkModel value);
-        SimulinkModel GetValue() const noexcept;
-
-    private:
-        SimulinkModel m_value;
-    };
-
     class SimulinkModelBuilder : public ISimulinkBuilder
     {
     public:
         SimulinkModelBuilder() = default;
         ~SimulinkModelBuilder() override = default;
 
-        BuildResult Build(const IDataObject& input) override;
+        BuildResult Build(const IObject& input) override;
     };
 }; // namespace slxio

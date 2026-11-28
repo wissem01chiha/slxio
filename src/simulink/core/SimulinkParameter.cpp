@@ -31,7 +31,7 @@ namespace slxio
 
     SimulinkParameter::~SimulinkParameter() = default;
 
-    std::string& SimulinkParameter::GetValue()
+    std::string SimulinkParameter::GetValue()
     {
         return m_value;
     }

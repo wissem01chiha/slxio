@@ -1,5 +1,4 @@
 ﻿#include "Archive.h"
-// #include "Tempdir.h"
 #include <doctest.h>
 
 namespace slxio
@@ -75,7 +74,7 @@ namespace slxio
         fs::remove_all(dir);
     }
 
-    TEST_CASE("Extract slx archive files test")
+    TEST_CASE("Extract simulink archive files test")
     {
         const fs::path dir = TempDir("slx_archive_extract");
         const fs::path slxPath = dir / "TestAsset3.slx";

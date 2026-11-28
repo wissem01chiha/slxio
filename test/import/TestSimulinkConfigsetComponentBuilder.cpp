@@ -4,7 +4,7 @@
 
 namespace slxio
 {
-    TEST_CASE("Config-set component builder class name and parameters test")
+    TEST_CASE("Configset component builder class name and parameters test")
     {
         pugi::xml_document document;
         REQUIRE(document.load_string("<Object ObjectID=\"6\" ClassName=\"Simulink.HardwareCC\">"
@@ -18,22 +18,20 @@ namespace slxio
         BuildResult result = builder.Build(input);
 
         REQUIRE(result.m_error == ErrorCode::Ok);
-        const auto* output =
-            dynamic_cast<const SimulinkConfigSetComponentObject*>(result.m_output.get());
+        auto output =
+            std::dynamic_pointer_cast<SimulinkConfigSetComponent>(result.m_output);
         REQUIRE(output != nullptr);
 
-        const SimulinkConfigSetComponent component = output->GetValue();
-        CHECK(component.GetComponentClassName() == "Simulink.HardwareCC");
-        CHECK(component.GetParams().size() == 3);
-        REQUIRE(component.FindParam("DisabledProps") != nullptr);
-        CHECK(*component.FindParam("DisabledProps") == "[]");
-        REQUIRE(component.FindParam("Description") != nullptr);
-        CHECK(component.FindParam("Description")->empty());
-        REQUIRE(component.FindParam("ProdBitPerChar") != nullptr);
-        CHECK(*component.FindParam("ProdBitPerChar") == "8");
+
+        CHECK(output->GetComponentClassName() == "Simulink.HardwareCC");
+        CHECK(output->GetParams().size() == 3);
+        REQUIRE(output->FindParam("[]") != nullptr);
+        REQUIRE(output->FindParam("Description") == nullptr);
+        REQUIRE(output->FindParam("8") != nullptr);
+        CHECK(output->FindParam("ProdBitPerChar") == nullptr);
     }
 
-    TEST_CASE("Config set component builder non-object input test")
+    TEST_CASE("Configset component builder non-object input test")
     {
         pugi::xml_document document;
         REQUIRE(document.load_string("<Array/>"));

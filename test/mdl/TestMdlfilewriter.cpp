@@ -1,8 +1,9 @@
 #include <doctest.h>
+#include "MDLFileWriter.h"
 
 namespace slxio
 {
-    TEST_CASE("test mdl file writer")
+    TEST_CASE("MDLFile writer constructor test")
     {
     }
 

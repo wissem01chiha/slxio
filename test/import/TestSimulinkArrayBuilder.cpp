@@ -9,7 +9,7 @@ namespace slxio
 {
     namespace
     {
-        class OtherDataObject final : public IDataObject
+        class OtherDataObject final : public IObject
         {
         };
     } // namespace
@@ -32,21 +32,21 @@ namespace slxio
         BuildResult result = builder.Build(input);
 
         REQUIRE(result.m_error == ErrorCode::Ok);
-        const auto* output = dynamic_cast<const SimulinkArrayObject*>(result.m_output.get());
+        auto output = std::dynamic_pointer_cast<SimulinkArray>(result.m_output);
         REQUIRE(output != nullptr);
-        REQUIRE(output->GetValue() != nullptr);
-        CHECK(output->GetValue()->GetName() == "items");
-        CHECK(output->GetValue()->GetDimension() == "1*1");
-        REQUIRE(output->GetValue()->GetChildren().size() == 1);
 
-        const auto object =
-            std::dynamic_pointer_cast<SimulinkObject>(output->GetValue()->GetChildren().front());
+        CHECK(output->GetName() == "items");
+        CHECK(output->GetDimension() == "1*1");
+        REQUIRE(output->GetChildren().size() == 1);
+
+        auto object =
+            std::dynamic_pointer_cast<SimulinkObject>(output->GetChildren().front());
         REQUIRE(object != nullptr);
         CHECK(object->GetIndex() == "6");
         CHECK(object->GetName() == "item");
         CHECK(object->ToString().find("Class: Example") != std::string::npos);
 
-        const auto visible = object->GetParameter("Visible");
+        const auto visible = object->GetParameter("0");
         REQUIRE(visible != nullptr);
         CHECK(visible->GetValue() == "0");
         CHECK(visible->GetSimulinkDataType() == SimulinkDataType::Boolean);
@@ -73,10 +73,10 @@ namespace slxio
         BuildResult result = builder.Build(input);
 
         REQUIRE(result.m_error == ErrorCode::Ok);
-        const auto* output = dynamic_cast<const SimulinkArrayObject*>(result.m_output.get());
+        auto output = std::dynamic_pointer_cast<SimulinkArray>(result.m_output);
         REQUIRE(output != nullptr);
-        REQUIRE(output->GetValue() != nullptr);
-        CHECK(output->GetValue()->GetChildren().empty());
+    
+        CHECK(output->GetChildren().empty());
     }
 
     TEST_CASE("Array builder rejects non-section input")

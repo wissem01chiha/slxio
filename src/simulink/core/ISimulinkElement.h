@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CommonPCH.h"
+#include "IObject.h"
 
 namespace slxio
 {
@@ -25,7 +26,7 @@ namespace slxio
     /**
      * Interface for Simulink element.
      */
-    class ISimulinkElement
+    class ISimulinkElement : public virtual IObject
     {
     public:
         virtual ~ISimulinkElement() = default;

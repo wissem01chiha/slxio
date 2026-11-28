@@ -17,17 +17,12 @@
 #pragma once
 
 #include "CommonPCH.h"
-#include "IDataObject.h"
 
 namespace slxio
 {
-    class StringDataObject final : public IDataObject
+    class IObject
     {
     public:
-        explicit StringDataObject(std::string value);
-        const std::string& GetValue() const noexcept;
-
-    private:
-        std::string m_value;
+        virtual ~IObject() = default;
     };
 }; // namespace slxio

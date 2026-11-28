@@ -6,7 +6,7 @@ namespace slxio
 {
     namespace
     {
-        class OtherDataObject final : public IDataObject
+        class OtherDataObject final : public IObject
         {
         };
     } // namespace
@@ -22,12 +22,11 @@ namespace slxio
         BuildResult result = builder.Build(input);
 
         REQUIRE(result.m_error == ErrorCode::Ok);
-        const auto* output = dynamic_cast<const SimulinkParameterObject*>(result.m_output.get());
+        auto output = std::dynamic_pointer_cast<SimulinkParameter>(result.m_output);
         REQUIRE(output != nullptr);
-        CHECK(output->GetName() == "SavedCharacterEncoding");
-        REQUIRE(output->GetValue() != nullptr);
-        CHECK(output->GetValue()->GetValue() == "windows-1252");
-        CHECK(output->GetValue()->GetSimulinkDataType() == SimulinkDataType::Double);
+  
+        CHECK(output->GetValue() == "windows-1252");
+        CHECK(output->GetSimulinkDataType() == SimulinkDataType::Double);
     }
 
     TEST_CASE("Parameter builder missing data type test")
@@ -40,10 +39,10 @@ namespace slxio
         BuildResult result = builder.Build(input);
 
         REQUIRE(result.m_error == ErrorCode::Ok);
-        const auto* output = dynamic_cast<const SimulinkParameterObject*>(result.m_output.get());
+        auto output = std::dynamic_pointer_cast<SimulinkParameter>(result.m_output);
         REQUIRE(output != nullptr);
-        REQUIRE(output->GetValue() != nullptr);
-        CHECK(output->GetValue()->GetSimulinkDataType() == SimulinkDataType::Auto);
+  
+        CHECK(output->GetSimulinkDataType() == SimulinkDataType::Auto);
     }
 
     TEST_CASE("Parameter builder non-section test")

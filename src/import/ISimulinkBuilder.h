@@ -17,22 +17,22 @@
 #pragma once
 
 #include "CommonPCH.h"
-#include "IDataObject.h"
 #include "Error.h"
+#include "IObject.h"
 
 namespace slxio
 {
     struct BuildResult
     {
         ErrorCode m_error;
-        std::unique_ptr<IDataObject> m_output;
+        std::shared_ptr<IObject> m_output;
     };
 
     class ISimulinkBuilder
     {
     public:
         virtual ~ISimulinkBuilder() = default;
-        virtual BuildResult Build(const IDataObject& input) = 0;
+        virtual BuildResult Build(const IObject& input) = 0;
     };
 
 }; // namespace slxio

@@ -14,17 +14,23 @@
  * limitations under the License.
  */
 
-#include "StringDataObject.h"
+#pragma once
+
+#include "CommonPCH.h"
+#include "ISimulinkBuilder.h"
+#include "SimulinkDataType.h"
 
 namespace slxio
 {
-    StringDataObject::StringDataObject(std::string value) : m_value(std::move(value))
+    class SimulinkDataTypeObject final : public IObject
     {
-    }
+    public:
+        SimulinkDataTypeObject();
+        explicit SimulinkDataTypeObject(SimulinkDataType value);
+        SimulinkDataType GetValue() const noexcept;
 
-    const std::string& StringDataObject::GetValue() const noexcept
-    {
-        return m_value;
-    }
+    private:
+        SimulinkDataType m_value;
+    };
 
 }; // namespace slxio

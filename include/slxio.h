@@ -39,7 +39,7 @@
 #include "export/SimulinkModelExporter.h"
 #include "export/SimulinkObjectWriter.h"
 #include "export/SimulinkWriter.h"
-#include "import/IDataObject.h"
+#include "import/IObject.h"
 #include "import/ISection.h"
 #include "import/ISimulinkBuilder.h"
 #include "import/SLXParameter.h"

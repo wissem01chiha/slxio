@@ -19,18 +19,9 @@
 namespace slxio
 {
 
-    BuildResult SimulinkModelBuilder::Build(const IDataObject& input)
+    BuildResult SimulinkModelBuilder::Build(const IObject& input)
     {
         return BuildResult{};
     }
-    SimulinkModelObject::SimulinkModelObject()
-    {
-    }
-    SimulinkModelObject::SimulinkModelObject(SimulinkModel value) : m_value(value)
-    {
-    }
-    SimulinkModel SimulinkModelObject::GetValue() const noexcept
-    {
-        return m_value;
-    }
+
 } // namespace slxio

@@ -41,7 +41,7 @@ jobs:
 
     - name: Generate coverage report
       run: |
-        gcovr -r .  --exclude '.*extern/.*'  --cobertura-pretty --output coverage.xml
+        gcovr -r .  --exclude '.*src/3rdparty/.*'  --cobertura-pretty --output coverage.xml
 
     - name: Upload coverage reports to Coveralls
       uses: coverallsapp/github-action@v2

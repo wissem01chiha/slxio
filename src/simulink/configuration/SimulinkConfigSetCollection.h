@@ -18,6 +18,7 @@
 
 #include "SimulinkConfigSet.h"
 #include "CommonPCH.h"
+#include "IObject.h"
 
 namespace slxio
 {
@@ -36,7 +37,7 @@ namespace slxio
      * The collection maintains the name index when a set is renamed. Removing the
      * active set clears selection.
      */
-    class SimulinkConfigSetCollection final
+    class SimulinkConfigSetCollection final : public IObject
     {
     public:
         using ConfigSetMap = std::map<std::string, SimulinkConfigSet>;

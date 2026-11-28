@@ -85,5 +85,4 @@ namespace slxio
         return E_OK;
     }
 
-    SLXIO_ABI_NAMESPACE_END
 }; // namespace slxio

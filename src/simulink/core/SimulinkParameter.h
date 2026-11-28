@@ -18,19 +18,19 @@
 
 #include "CommonPCH.h"
 #include "SimulinkDataType.h"
+#include "IObject.h"
 
 namespace slxio
 {
-
     class SimulinkParameterInfo;
 
-    class SimulinkParameter final
+    class SimulinkParameter final : public IObject
     {
     public:
         SimulinkParameter();
         explicit SimulinkParameter(const std::string& value);
 
-        std::string& GetValue();
+        std::string GetValue();
         uint16_t GetValueAsInt() const;
         float GetValueAsFloat() const;
         double GetValueAsDouble() const;

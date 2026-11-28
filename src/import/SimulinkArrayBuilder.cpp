@@ -72,13 +72,13 @@ namespace slxio
                         return parameterResult.m_error;
                     }
 
-                    const auto* parameterObject = dynamic_cast<const SimulinkParameterObject*>(
-                        parameterResult.m_output.get());
-                    if (parameterObject == nullptr || parameterObject->GetValue() == nullptr)
+                    auto parameterObject =
+                        std::dynamic_pointer_cast<SimulinkParameter>(parameterResult.m_output);
+                    if (parameterObject == nullptr)
                     {
                         return ErrorCode::InvalidArgument;
                     }
-                    object.SetParameter(parameterObject->GetName(), parameterObject->GetValue());
+                    object.SetParameter(parameterObject->GetValue(), parameterObject);
                     continue;
                 }
 
@@ -154,17 +154,7 @@ namespace slxio
         }
     } // namespace
 
-    SimulinkArrayObject::SimulinkArrayObject(std::shared_ptr<SimulinkArray> value)
-        : m_value(std::move(value))
-    {
-    }
-
-    const std::shared_ptr<SimulinkArray>& SimulinkArrayObject::GetValue() const noexcept
-    {
-        return m_value;
-    }
-
-    BuildResult SimulinkArrayBuilder::Build(const IDataObject& input)
+    BuildResult SimulinkArrayBuilder::Build(const IObject& input)
     {
         const auto* sectionInput = dynamic_cast<const SLXSection*>(&input);
         if (sectionInput == nullptr)
@@ -180,6 +170,6 @@ namespace slxio
             return {result, nullptr};
         }
 
-        return {ErrorCode::Ok, std::make_unique<SimulinkArrayObject>(std::move(array))};
+        return {ErrorCode::Ok, array};
     }
 } // namespace slxio

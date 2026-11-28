@@ -16,26 +16,15 @@
 
 #include "SimulinkDataTypeBuilder.h"
 #include "SimulinkDataType.h"
-#include "StringDataObject.h"
+#include "StringObject.h"
+#include "SimulinkDataTypeObject.h"
 
 namespace slxio
 {
-    SimulinkDataTypeObject::SimulinkDataTypeObject() : m_value(SimulinkDataType::Auto)
-    {
-    }
 
-    SimulinkDataTypeObject::SimulinkDataTypeObject(SimulinkDataType value) : m_value(value)
+    BuildResult SimulinkDataTypeBuilder::Build(const IObject& input)
     {
-    }
-
-    SimulinkDataType SimulinkDataTypeObject::GetValue() const noexcept
-    {
-        return m_value;
-    }
-
-    BuildResult SimulinkDataTypeBuilder::Build(const IDataObject& input)
-    {
-        const auto* stringInput = dynamic_cast<const StringDataObject*>(&input);
+        const auto* stringInput = dynamic_cast<const StringObject*>(&input);
         if (stringInput == nullptr)
         {
             return {ErrorCode::InvalidArgument, nullptr};

@@ -8,7 +8,7 @@ namespace slxio
 {
     namespace
     {
-        class OtherDataObject final : public IDataObject
+        class OtherDataObject final : public IObject
         {
         };
     } // namespace
@@ -32,30 +32,31 @@ namespace slxio
         BuildResult result = builder.Build(input);
 
         REQUIRE(result.m_error == ErrorCode::Ok);
-        const auto* output = dynamic_cast<const SimulinkObjectObject*>(result.m_output.get());
+        const auto output = std::dynamic_pointer_cast<SimulinkObject>(result.m_output);
         REQUIRE(output != nullptr);
-        REQUIRE(output->GetValue() != nullptr);
-        CHECK(output->GetValue()->GetIndex() == "2");
-        CHECK(output->GetValue()->GetName() == "container");
-        CHECK(output->GetValue()->ToString().find("Class: Example") != std::string::npos);
-        CHECK(output->GetValue()->GetVersion() == "1");
 
-        const auto count = output->GetValue()->GetParameter("Count");
+        CHECK(output->GetIndex() == "2");
+        CHECK(output->GetName() == "container");
+        CHECK(output->ToString().find("Class: Example") != std::string::npos);
+        CHECK(output->GetVersion() == "1");
+
+        auto count = output->GetParameter("4");
         REQUIRE(count != nullptr);
+        
         CHECK(count->GetValue() == "4");
         CHECK(count->GetSimulinkDataType() == SimulinkDataType::UInt32);
 
-        REQUIRE(output->GetValue()->GetChildren().size() == 2);
+        REQUIRE(output->GetChildren().size() == 2);
         const auto nestedObject =
-            std::dynamic_pointer_cast<SimulinkObject>(output->GetValue()->GetChildren()[0]);
+            std::dynamic_pointer_cast<SimulinkObject>(output->GetChildren()[0]);
         REQUIRE(nestedObject != nullptr);
         CHECK(nestedObject->GetIndex() == "3");
-        const auto nestedParameter = nestedObject->GetParameter("Name");
+        const auto nestedParameter = nestedObject->GetParameter("child");
         REQUIRE(nestedParameter != nullptr);
         CHECK(nestedParameter->GetValue() == "child");
 
         const auto array =
-            std::dynamic_pointer_cast<SimulinkArray>(output->GetValue()->GetChildren()[1]);
+            std::dynamic_pointer_cast<SimulinkArray>(output->GetChildren()[1]);
         REQUIRE(array != nullptr);
         REQUIRE(array->GetChildren().size() == 1);
         const auto arrayObject = std::dynamic_pointer_cast<SimulinkObject>(array->GetChildren()[0]);

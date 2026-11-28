@@ -3,7 +3,7 @@
 
 namespace slxio
 {
-    TEST_CASE("test simulink annonations")
+    TEST_CASE("Simulink annonations constructor test")
     {
     }
 

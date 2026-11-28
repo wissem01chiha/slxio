@@ -17,11 +17,11 @@
 #pragma once
 
 #include "CommonPCH.h"
-#include "IDataObject.h"
+#include "IObject.h"
 
 namespace slxio
 {
-    class ISection : public IDataObject
+    class ISection : public IObject
     {
     public:
         virtual ~ISection() = default;

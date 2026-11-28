@@ -1,12 +1,13 @@
 #include <doctest.h>
 #include "SimulinkDataTypeBuilder.h"
-#include "StringDataObject.h"
+#include "StringObject.h"
+#include "SimulinkDataTypeObject.h"
 
 namespace slxio
 {
     namespace
     {
-        class OtherDataObject final : public IDataObject
+        class OtherDataObject final : public IObject
         {
         };
     } // namespace
@@ -14,7 +15,7 @@ namespace slxio
     TEST_CASE("Data type builder string input test")
     {
         SimulinkDataTypeBuilder builder;
-        StringDataObject input("double");
+        StringObject input("double");
 
         BuildResult result = builder.Build(input);
 
@@ -38,7 +39,7 @@ namespace slxio
     TEST_CASE("Data type builder unknown data type test")
     {
         SimulinkDataTypeBuilder builder;
-        StringDataObject input("not-a-data-type");
+        StringObject input("not-a-data-type");
 
         BuildResult result = builder.Build(input);
 

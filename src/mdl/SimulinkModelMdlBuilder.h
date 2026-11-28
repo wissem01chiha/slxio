@@ -27,7 +27,7 @@ namespace slxio
         SimulinkModelMdlBuilder() = default;
         ~SimulinkModelMdlBuilder() override = default;
 
-        BuildResult Build(const IDataObject& input) override;
+        BuildResult Build(const IObject& input) override;
     };
 
 }; // namespace slxio

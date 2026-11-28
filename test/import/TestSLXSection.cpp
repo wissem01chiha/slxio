@@ -4,7 +4,7 @@
 namespace slxio
 {
 
-    TEST_CASE("slx section test")
+    TEST_CASE("Simulink subsystem constructor test")
     {
     }
 

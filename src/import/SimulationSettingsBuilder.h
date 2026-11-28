@@ -17,27 +17,16 @@
 #pragma once
 
 #include "ISimulinkBuilder.h"
-#include "IDataObject.h"
+#include "IObject.h"
 #include "SimulationSettings.h"
 
 namespace slxio
 {
-
-    class SimulationSettingsObject final : public IDataObject
-    {
-    public:
-        explicit SimulationSettingsObject(std::shared_ptr<SimulationSettings> value);
-        const std::shared_ptr<SimulationSettings>& GetValue() const noexcept;
-
-    private:
-        std::shared_ptr<SimulationSettings> m_value;
-    };
-
     class SimulationSettingsBuilder final : public ISimulinkBuilder
     {
     public:
         SimulationSettingsBuilder() = default;
-        BuildResult Build(const IDataObject& input) override;
+        BuildResult Build(const IObject& input) override;
         ~SimulationSettingsBuilder() = default;
     };
 } // namespace slxio

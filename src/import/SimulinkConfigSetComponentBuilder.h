@@ -22,22 +22,12 @@
 
 namespace slxio
 {
-    class SimulinkConfigSetComponentObject final : public IDataObject
-    {
-    public:
-        SimulinkConfigSetComponentObject();
-        explicit SimulinkConfigSetComponentObject(SimulinkConfigSetComponent value);
-        SimulinkConfigSetComponent GetValue() const noexcept;
-
-    private:
-        SimulinkConfigSetComponent m_value;
-    };
 
     class SimulinkConfigSetComponentBuilder final : public ISimulinkBuilder
     {
     public:
         SimulinkConfigSetComponentBuilder() = default;
-        BuildResult Build(const IDataObject& input) override;
+        BuildResult Build(const IObject& input) override;
         ~SimulinkConfigSetComponentBuilder() = default;
     };
 

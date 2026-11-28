@@ -16,9 +16,8 @@
 
 #pragma once
 
-#pragma once
-
 #include "CommonPCH.h"
+#include "IObject.h"
 
 namespace slxio
 {
@@ -27,7 +26,7 @@ namespace slxio
 
     // Encapsulates all information required for layouting
     // a rectangular element.
-    class RectangleLayoutBase
+    class RectangleLayoutBase : public IObject
     {
     public:
         RectangleLayoutBase();

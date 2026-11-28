@@ -18,13 +18,12 @@
 
 namespace slxio
 {
-
+    Color::Color() : r(0), g(0), b(0), a(255)
+    {
+    }
     std::vector<uint32_t> Color::toVector() const
     {
         return {r, g, b, a};
-    }
-    Color::Color() : r(0), g(0), b(0), a(255)
-    {
     }
     Color::Color(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha)
         : r(red), g(green), b(blue), a(alpha)
