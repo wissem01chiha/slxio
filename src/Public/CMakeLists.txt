@@ -13,26 +13,25 @@
 # the License.
 
 add_module(
-  SimulinkPublic
-  AddAnnotation.cxx
-  Gcbh.cxx
-  GetSimulinkBlockHandle.cxx
-  LoadSystem.cxx
-  ModelInfo.cxx
-  NewSystem.cxx
-  OpenSystem.cxx
-  GetDescription.cxx
-  GetCallbackAnnotation.cxx
-  GetCurrentAnnotation.cxx)
+  Public
+  AddAnnotation.cpp
+  Gcbh.cpp
+  GetSimulinkBlockHandle.cpp
+  LoadSystem.cpp
+  ModelInfo.cpp
+  NewSystem.cpp
+  OpenSystem.cpp
+  GetDescription.cpp
+  GetCallbackAnnotation.cpp
+  GetCurrentAnnotation.cpp)
 module_link_libraries(
-  SimulinkPublic
-  CommonCore
-  CommonArchive
-  CommonSystem
+  Public
+  Core
+  Archive
+  System
+  Import
   SimulinkCore
   SimulinkMisc
   SimulinkConfiguration
   SimulinkAnnotation
   SimulinkStateflow)
-module_include_directories(SimulinkPublic ${PROJECT_SOURCE_DIR}/include)
-add_subdirectory(test)

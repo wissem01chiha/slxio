@@ -90,9 +90,9 @@ namespace slxio
         SimulinkBlockCategory m_category;
         std::shared_ptr<SimulinkModel> m_model;
         std::vector<SimulinkAnnotation> m_annotations;
-        ankerl::unordered_dense::map<std::string, SimulinkBlock> m_subBlocks;
-        ankerl::unordered_dense::map<std::string, SimulinkInPort> m_inPorts;
-        ankerl::unordered_dense::map<std::string, SimulinkOutPort> m_outPorts;
+        std::unordered_map<std::string, SimulinkBlock> m_subBlocks;
+        std::unordered_map<std::string, SimulinkInPort> m_inPorts;
+        std::unordered_map<std::string, SimulinkOutPort> m_outPorts;
     };
 
 }; // namespace slxio

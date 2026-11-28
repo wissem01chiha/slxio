@@ -14,17 +14,16 @@
 
 add_module(
   SimulinkConfiguration
-  SimulinkCodeGeneration.cxx
-  SimulinkCoverage.cxx
-  SimulinkDebugging.cxx
-  SimulinkHardware.cxx
-  SimulinkModelReference.cxx
-  SimulinkOptimization.cxx
-  SimulinkRTW.cxx
-  SimulinkSFSim.cxx
-  SimulinkSolver.cxx
-  SimulinkConfigSet.cxx
-  SimulinkConfigSetComponent.cxx
-  SimulinkConfigSetCollection.cxx)
-module_link_libraries(SimulinkConfiguration CommonCore)
-add_subdirectory(test)
+  SimulinkCodeGeneration.cpp
+  SimulinkCoverage.cpp
+  SimulinkDebugging.cpp
+  SimulinkHardware.cpp
+  SimulinkModelReference.cpp
+  SimulinkOptimization.cpp
+  SimulinkRTW.cpp
+  SimulinkSFSim.cpp
+  SimulinkSolver.cpp
+  SimulinkConfigSet.cpp
+  SimulinkConfigSetComponent.cpp
+  SimulinkConfigSetCollection.cpp)
+module_link_libraries(SimulinkConfiguration Core)

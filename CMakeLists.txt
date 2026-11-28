@@ -58,19 +58,16 @@ if(MINGW)
   include(MinGW)
 endif()
 
-add_subdirectory(vendor)
 add_subdirectory(src)
 
-if(SLXIO_PYTHON)
-  add_subdirectory(python)
+if(SLXIO_UNIT_TESTS)
+    add_subdirectory(test)
 endif()
-
-if(SLXIO_INTEGRATION_TESTS)
-  add_subdirectory(test)
-endif()
-
 if(SLXIO_REGRESSION_TESTS)
   add_subdirectory(regress)
+endif()
+if(SLXIO_FUZZ_TESTS)
+    add_subdirectory(fuzz)
 endif()
 
 if(SLXIO_EXAMPLES)
@@ -78,7 +75,7 @@ if(SLXIO_EXAMPLES)
 endif()
 
 if(SLXIO_DOXYGEN)
-  add_subdirectory(documentation)
+  add_subdirectory(docs)
 endif()
 
 include(Install)

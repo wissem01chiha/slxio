@@ -120,7 +120,7 @@ namespace slxio
         std::string m_originId;
         SimulinkModelType m_type;
         std::vector<std::shared_ptr<SimulinkBlock>> m_blocks;
-        ankerl::unordered_dense::map<std::string, std::shared_ptr<SimulinkParameter>> m_parameters;
+        std::unordered_map<std::string, std::shared_ptr<SimulinkParameter>> m_parameters;
         std::vector<std::shared_ptr<SimulinkConfigSet>> m_configurations;
         std::vector<std::shared_ptr<ISimulinkElement>> m_children;
     };

@@ -42,15 +42,12 @@ option(SLXIO_TESTS "Enable unit and integration testing" ON)
 
 # When the global testing option is disabled, this gives fine-grained control to
 # build only unit tests separately.
-advanced_option(SLXIO_UNIT_TESTS "Enable building unit tests" ON)
-
-# Same as SLXIO_UNIT_TESTS but for integration tests
-advanced_option(SLXIO_INTEGRATION_TESTS "Enable building integration
- tests" ON)
+advanced_dependent_option(SLXIO_UNIT_TESTS "Enable building unit tests" ON
+                          "SLXIO_TESTS" OFF)
 
 # Same as SLXIO_UNIT_TESTS but for regression tests
-advanced_option(SLXIO_REGRESSION_TESTS "Enable building regression
- tests" OFF)
+advanced_dependent_option(SLXIO_REGRESSION_TESTS "Enable building regression
+ tests" OFF "SLXIO_TESTS" OFF)
 
 # Enable coverage reports when SLXIO_TESTS, SLXIO_UNIT_TESTS or
 # SLXIO_INTEGRATION_TESTS is enabled
@@ -94,20 +91,27 @@ advanced_dependent_option(SLXIO_UBSAN "Enable UndefinedBehaviorSanitizer" OFF
                           SLXIO_SANITIZERS ON)
 
 # Option to enable *.mat file support
-advanced_configure_option(SLXIO_MAT "MATLAB MAT file support" OFF) 
+advanced_configure_option(SLXIO_MAT "MATLAB MAT file support" OFF)
 
 # Option to enable support for *.mdl files. Note that *.mdl support is
 # experimental and may be unstable.
 advanced_configure_option(SLXIO_MDL "Legacy Simulink format support" OFF)
 
-# Simulink Compatibilty related options for supported versions 
-advanced_configure_option(SIMULINK_COMPATIBILTY_2019 "Enable compatibility with Simulink 2019" ON)
-advanced_configure_option(SIMULINK_COMPATIBILTY_2020 "Enable compatibility with Simulink 2020" OFF) 
-advanced_configure_option(SIMULINK_COMPATIBILTY_2021 "Enable compatibility with Simulink 2021" OFF)
-advanced_configure_option(SIMULINK_COMPATIBILTY_2022 "Enable compatibility with Simulink 2022" OFF)
-advanced_configure_option(SIMULINK_COMPATIBILTY_2023 "Enable compatibility with Simulink 2023" OFF)
-advanced_configure_option(SIMULINK_COMPATIBILTY_2024 "Enable compatibility with Simulink 2024" OFF)
-advanced_configure_option(SIMULINK_COMPATIBILTY_2025 "Enable compatibility with Simulink 2025" OFF)
+# Simulink Compatibilty related options for supported versions
+advanced_configure_option(SIMULINK_COMPATIBILTY_2019
+                          "Enable compatibility with Simulink 2019" ON)
+advanced_configure_option(SIMULINK_COMPATIBILTY_2020
+                          "Enable compatibility with Simulink 2020" OFF)
+advanced_configure_option(SIMULINK_COMPATIBILTY_2021
+                          "Enable compatibility with Simulink 2021" OFF)
+advanced_configure_option(SIMULINK_COMPATIBILTY_2022
+                          "Enable compatibility with Simulink 2022" OFF)
+advanced_configure_option(SIMULINK_COMPATIBILTY_2023
+                          "Enable compatibility with Simulink 2023" OFF)
+advanced_configure_option(SIMULINK_COMPATIBILTY_2024
+                          "Enable compatibility with Simulink 2024" OFF)
+advanced_configure_option(SIMULINK_COMPATIBILTY_2025
+                          "Enable compatibility with Simulink 2025" OFF)
 
 # Build with HDF5 library support. Enables the internal HDF5 exporter and MAT
 # files with HDF5 via MATIO_WITH_HDF5.
@@ -171,7 +175,7 @@ advanced_option(SLXIO_DOXYGEN "Enable documentation generation" OFF)
 advanced_configure_option(SLXIO_OPENMP "OpenMP support" OFF)
 
 # Specify the directory where third-party dependencies
-set(PROJECT_EXTERN_SOURCE_DIR ${PROJECT_SOURCE_DIR}/vendor)
+set(PROJECT_EXTERN_SOURCE_DIR ${PROJECT_SOURCE_DIR}/src/3rdparty)
 
 # Option to enable building third-party module tests for regression. Requires
 # SLXIO_TESTS enabled.

@@ -12,14 +12,19 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-file(GLOB test_sources cxx/*.cxx)
+include(TestHelpers)
 
-foreach(test_source_file IN LISTS test_sources)
-  get_filename_component(test_executable_name ${test_source_file} NAME_WE)
-  add_executable(${test_executable_name} ${test_source_file})
-  target_link_libraries(${test_executable_name} PUBLIC SLXIO::SLXIO)
-  add_dependencies(${test_executable_name} SLXIO::SLXIO)
-  doctest_discover_tests(
-    ${test_executable_name} WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
-    PROPERTIES LABELS "integration")
-endforeach()
+if(SLXIO_MDL)
+  add_subdirectory(mdl)
+endif()
+add_subdirectory(system)
+add_subdirectory(public)
+add_subdirectory(json)
+add_subdirectory(core)
+add_subdirectory(archive)
+add_subdirectory(math)
+add_subdirectory(import)
+add_subdirectory(export)
+add_subdirectory(mat)
+add_subdirectory(color)
+add_subdirectory(simulink)

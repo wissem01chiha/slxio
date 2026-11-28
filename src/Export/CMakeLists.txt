@@ -11,9 +11,3 @@
 # WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
 # License for the specific language governing permissions and limitations under
 # the License.
-
-add_subdirectory(Core)
-add_subdirectory(Json)
-if(SLXIO_MAT)
-  add_subdirectory(Mat)
-endif()

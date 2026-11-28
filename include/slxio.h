@@ -1,3 +1,7 @@
+
+// =============================================================
+// == DO NOT MODIFY THIS FILE BY HAND - IT IS AUTO GENERATED! ==
+// =============================================================
 /*
  * Copyright 2025-2026 Wissem Chiha
  *
@@ -16,161 +20,149 @@
 
 #pragma once
 
-#include "CommonPCH.h"
-
-namespace slxio
-{
-
-    // Forward declarations
-
-    class SimulinkObject;
-    class SimulinkModel;
-    class SimulinkLibrary;
-    class SimulinkSubsystem;
-    class SimulinkBlock;
-    class SimulinkPort;
-    class SimulinkLine;
-    class SimulinkAnnotation;
-    class StateflowObject;
-    class StateflowMachine;
-    class StateflowChart;
-    class StateflowState;
-    class StateflowTransition;
-    class StateflowJunction;
-    class StateflowEvent;
-    class StateflowData;
-    class StateflowFunction;
-    class SimulinkModelInfo;
-
-    // Handles and Paths
-
-    using Handle = std::uint64_t;
-
-    Handle GetSimulinkBlockHandle(const std::string& path);
-    std::string GetFullName(Handle handle);
-    SimulinkAnnotation* GetCurrentAnnotation();
-    SimulinkAnnotation* GetCallbackAnnotation();
-    std::string Gcs();
-    std::string Gcb();
-    SimulinkBlock* Gcbp();
-    SimulinkModel* BdRoot();
-    Handle Gcbh();
-
-    // Model Metadata
-
-    SimulinkModelInfo ModelInfo(const fs::path& path);
-    std::string GetDescription(const fs::path& path);
-    std::vector<std::string> GetMetadata(const fs::path& path);
-
-    // Model Management
-
-    SimulinkModel* NewSystem();
-    SimulinkModel* LoadSystem(const fs::path& path);
-    bool OpenSystem(const fs::path& path);
-    bool SaveSystem(SimulinkModel& model);
-    bool SaveSystemAs(SimulinkModel& model, const fs::path& path);
-    bool CloseSystem(SimulinkModel& model);
-    bool BdClose();
-    bool IsLoaded(const fs::path& path);
-    bool IsDirty(SimulinkModel& model);
-    bool IsFileChangedOnDisk(SimulinkModel& model);
-
-    // Libraries
-
-    SimulinkLibrary* CreateLibrary();
-    bool IsLibrary(const SimulinkModel& model);
-
-    // Search
-
-    std::vector<SimulinkObject*> FindSystem();
-    std::vector<SimulinkBlock*> FindBlocks(SimulinkModel& model);
-    std::vector<SimulinkBlock*> FindBlocksOfType(SimulinkModel& model,
-                                                 const std::string& blockType);
-    void HiliteSystem(SimulinkObject& object);
-
-    // Blocks
-
-    SimulinkBlock* AddBlock(SimulinkModel& model,
-                            const std::string& sourceBlock,
-                            const std::string& destinationPath);
-    bool DeleteBlock(SimulinkBlock& block);
-    std::size_t ReplaceBlock(SimulinkModel& model,
-                             const std::string& sourceType,
-                             const std::string& destinationType);
-
-    void AddTerms(SimulinkModel& model);
-    bool DeleteModelContents(SimulinkModel& model);
-
-    // Subsystems
-
-    SimulinkSubsystem* CreateSubsystem();
-    SimulinkSubsystem* CreateSubsystem(const std::vector<SimulinkBlock*>& blocks);
-    bool ExpandSubsystem(SimulinkSubsystem& subsystem);
-    bool DeleteSubsystemContents(SimulinkSubsystem& subsystem);
-    bool CopyContentsToBlockDiagram(SimulinkSubsystem& source, SimulinkModel& destination);
-    bool IsSubsystem(const SimulinkModel& model);
-    bool BdIsSubsystem(const SimulinkModel& model);
-
-    // Ports
-
-    std::vector<SimulinkPort*> FindPorts(SimulinkBlock& block);
-    std::string GetPortType(SimulinkPort& port);
-    int GetPortNumber(SimulinkPort& port);
-
-    // Lines and Connections
-
-    SimulinkLine*
-    AddLine(SimulinkModel& model, const std::string& source, const std::string& destination);
-    SimulinkLine* ConnectBlocks(SimulinkBlock& source, SimulinkBlock& destination);
-    bool DeleteLine(SimulinkLine& line);
-    bool RouteLine(SimulinkLine& line);
-
-    // Parameters
-
-    std::string GetParam(SimulinkObject& object, const std::string& parameter);
-    bool SetParam(SimulinkObject& object, const std::string& parameter, const std::string& value);
-    bool AddParam(SimulinkObject& object, const std::string& parameter, const std::string& value);
-    bool DeleteParam(SimulinkObject& object, const std::string& parameter);
-
-    // Annotations
-
-    SimulinkAnnotation* AddAnnotation(SimulinkModel& model, const std::string& text);
-    bool DeleteAnnotation(SimulinkAnnotation& annotation);
-
-    // Layout
-
-    bool ArrangeSystem(SimulinkModel& model);
-    bool ResizeBlocksToFitContent(SimulinkModel& model);
-
-    // Diagnostics
-
-    std::vector<std::string> GetDisplayIssues(SimulinkModel& model);
-    void SetDisplayIssues(SimulinkModel& model, bool enabled);
-
-    // Stateflow
-
-    std::vector<StateflowChart*> FindCharts(SimulinkModel& model);
-    std::vector<StateflowState*> FindStates(SimulinkModel& model);
-    std::vector<StateflowTransition*> FindTransitions(SimulinkModel& model);
-    std::vector<StateflowData*> FindData(SimulinkModel& model);
-    std::vector<StateflowEvent*> FindEvents(SimulinkModel& model);
-    StateflowChart* AddChart(SimulinkModel& model);
-    StateflowState* AddState(StateflowChart& chart);
-    StateflowTransition* AddTransition(StateflowState& source, StateflowState& destination);
-    StateflowJunction* AddJunction(StateflowChart& chart);
-    StateflowData* AddData(StateflowChart& chart);
-    StateflowEvent* AddEvent(StateflowChart& chart);
-    StateflowFunction* AddFunction(StateflowChart& chart);
-    bool DeleteStateflowObject(StateflowObject& object);
-    StateflowObject* GetParent(StateflowObject& object);
-    std::vector<StateflowObject*> GetChildren(StateflowObject& object);
-    std::string GetPath(StateflowObject& object);
-    Handle GetId(StateflowObject& object);
-
-    // Model Indexing
-
-    std::vector<fs::path> ModelFinder();
-    void RegisterFolder(const fs::path& folder);
-    void UnregisterFolder(const fs::path& folder);
-
-} // namespace slxio
+#include "archive/Archive.h"
+#include "archive/ArchiveInfo.h"
+#include "color/Color.h"
+#include "core/CommonMacro.h"
+#include "core/CommonPCH.h"
+#include "core/Compiler.h"
+#include "core/Diagnostic.h"
+#include "core/Error.h"
+#include "core/Logger.h"
+#include "core/LoggerOptions.h"
+#include "core/SimulinkRelease.h"
+#include "core/SimulinkReleaseHelper.h"
+#include "core/Version.h"
+#include "export/Exporter.h"
+#include "export/SimulinkArrayWriter.h"
+#include "export/SimulinkBlockExporter.h"
+#include "export/SimulinkModelExporter.h"
+#include "export/SimulinkObjectWriter.h"
+#include "export/SimulinkWriter.h"
+#include "import/IDataObject.h"
+#include "import/ISection.h"
+#include "import/ISimulinkBuilder.h"
+#include "import/SLXParameter.h"
+#include "import/SLXSection.h"
+#include "import/SimulationSettingsBuilder.h"
+#include "import/SimulinkArrayBuilder.h"
+#include "import/SimulinkBlockBuilder.h"
+#include "import/SimulinkConfigSetBuilder.h"
+#include "import/SimulinkConfigSetComponentBuilder.h"
+#include "import/SimulinkContentReader.h"
+#include "import/SimulinkDataTypeBuilder.h"
+#include "import/SimulinkFileBuilder.h"
+#include "import/SimulinkLineBuilder.h"
+#include "import/SimulinkModelBuilder.h"
+#include "import/SimulinkObjectBuilder.h"
+#include "import/SimulinkParameterBuilder.h"
+#include "import/SimulinkPortBuilder.h"
+#include "import/SimulinkPortTypeBuilder.h"
+#include "import/SimulinkSignalBuilder.h"
+#include "import/SimulinkStateflowBuiler.h"
+#include "import/StateflowBlockBuilder.h"
+#include "import/StringDataObject.h"
+#include "json/SimulinkArrayJsonWriter.h"
+#include "json/SimulinkBlockJsonWriter.h"
+#include "json/SimulinkConfigSetJsonWriter.h"
+#include "json/SimulinkFileJsonWriter.h"
+#include "json/SimulinkLineJsonWriter.h"
+#include "json/SimulinkModelJsonWriter.h"
+#include "json/SimulinkParameterJsonWriter.h"
+#include "json/SimulinkPortJsonWriter.h"
+#include "json/SimulinkStateflowJsonWriter.h"
+#include "mat/SimulinkSignalMatReader.h"
+#include "math/Orientation.h"
+#include "math/Point.h"
+#include "math/Rectangle.h"
+#include "mdl/SimulinkModelMdlBuilder.h"
+#include "public/Public.h"
+#include "simulink/annotation/SimulinkAnnotation.h"
+#include "simulink/annotation/SimulinkAnnotationCollection.h"
+#include "simulink/annotation/SimulinkAnnotationStyle.h"
+#include "simulink/annotation/SimulinkColor.h"
+#include "simulink/configuration/SimulinkCodeGeneration.h"
+#include "simulink/configuration/SimulinkConfigSet.h"
+#include "simulink/configuration/SimulinkConfigSetCollection.h"
+#include "simulink/configuration/SimulinkConfigSetComponent.h"
+#include "simulink/configuration/SimulinkCoverage.h"
+#include "simulink/configuration/SimulinkDebugging.h"
+#include "simulink/configuration/SimulinkHardware.h"
+#include "simulink/configuration/SimulinkModelReference.h"
+#include "simulink/configuration/SimulinkOptimization.h"
+#include "simulink/configuration/SimulinkRTW.h"
+#include "simulink/configuration/SimulinkSFSim.h"
+#include "simulink/configuration/SimulinkSolver.h"
+#include "simulink/core/ISimulinkElement.h"
+#include "simulink/core/ParameterizedElement.h"
+#include "simulink/core/SimulinkArray.h"
+#include "simulink/core/SimulinkAtomicSubsystem.h"
+#include "simulink/core/SimulinkBlock.h"
+#include "simulink/core/SimulinkBlockCategory.h"
+#include "simulink/core/SimulinkBlockType.h"
+#include "simulink/core/SimulinkDataType.h"
+#include "simulink/core/SimulinkElement.h"
+#include "simulink/core/SimulinkElementBase.h"
+#include "simulink/core/SimulinkEnabledSubsystem.h"
+#include "simulink/core/SimulinkInPort.h"
+#include "simulink/core/SimulinkLine.h"
+#include "simulink/core/SimulinkMaskedSubsystem.h"
+#include "simulink/core/SimulinkModel.h"
+#include "simulink/core/SimulinkModelInfo.h"
+#include "simulink/core/SimulinkModelType.h"
+#include "simulink/core/SimulinkObject.h"
+#include "simulink/core/SimulinkOutPort.h"
+#include "simulink/core/SimulinkParameter.h"
+#include "simulink/core/SimulinkParameterInfo.h"
+#include "simulink/core/SimulinkPortBase.h"
+#include "simulink/core/SimulinkPortType.h"
+#include "simulink/core/SimulinkRoot.h"
+#include "simulink/core/SimulinkSignal.h"
+#include "simulink/core/SimulinkSubsystem.h"
+#include "simulink/core/SimulinkTriggeredSubsystem.h"
+#include "simulink/data/DataSourceType.h"
+#include "simulink/data/IBlockAppearance.h"
+#include "simulink/data/IBlockBehavior.h"
+#include "simulink/data/IBlockHandles.h"
+#include "simulink/data/IBlockLibraries.h"
+#include "simulink/data/IBlockParameters.h"
+#include "simulink/data/IBlockParametersInformation.h"
+#include "simulink/data/IBlockPorts.h"
+#include "simulink/data/IBlockProperties.h"
+#include "simulink/data/IBlockPropertiesInformation.h"
+#include "simulink/data/ICodeGenration.h"
+#include "simulink/data/IDiagnoctics.h"
+#include "simulink/data/ILogging.h"
+#include "simulink/data/ISignalAttributes.h"
+#include "simulink/data/ModelWorkspace.h"
+#include "simulink/layout/RectangleLayoutBase.h"
+#include "simulink/layout/SimulinkAnnotationLayout.h"
+#include "simulink/layout/SimulinkPortLayout.h"
+#include "simulink/misc/CoderInfo.h"
+#include "simulink/misc/EditorSettings.h"
+#include "simulink/misc/SimulationSettings.h"
+#include "simulink/stateflow/StateflowBlock.h"
+#include "simulink/stateflow/StateflowChart.h"
+#include "simulink/stateflow/StateflowData.h"
+#include "simulink/stateflow/StateflowDeclBase.h"
+#include "simulink/stateflow/StateflowDeclContainerBase.h"
+#include "simulink/stateflow/StateflowElementBase.h"
+#include "simulink/stateflow/StateflowEvent.h"
+#include "simulink/stateflow/StateflowJunction.h"
+#include "simulink/stateflow/StateflowMachine.h"
+#include "simulink/stateflow/StateflowNodeBase.h"
+#include "simulink/stateflow/StateflowNodeContainer.h"
+#include "simulink/stateflow/StateflowState.h"
+#include "simulink/stateflow/StateflowTarget.h"
+#include "simulink/stateflow/StateflowTransition.h"
+#include "system/Filesystem.h"
+#include "system/MDLFile.h"
+#include "system/MDLFileLoader.h"
+#include "system/MDLFileWriter.h"
+#include "system/MDLSection.h"
+#include "system/SimulinkFile.h"
+#include "system/SimulinkFileInfo.h"
+#include "system/SimulinkFileLoader.h"
+#include "system/SimulinkFileWriter.h"
+#include "system/Tempdir.h"
+     

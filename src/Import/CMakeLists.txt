@@ -12,10 +12,18 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-add_subdirectory(Core)
-if(SLXIO_MDL)
-  add_subdirectory(Mdl)
-endif()
-if(SLXIO_MAT)
-  add_subdirectory(Mat)
-endif()
+add_module(
+  Import
+  SLXSection.cpp
+  StringDataObject.cpp
+  SimulinkDataTypeBuilder.cpp
+  SimulinkArrayBuilder.cpp
+  SimulinkObjectBuilder.cpp
+  SimulinkConfigSetBuilder.cpp
+  SimulinkParameterBuilder.cpp
+  SimulationSettingsBuilder.cpp
+  SimulinkModelBuilder.cpp
+  SimulinkConfigSetComponentBuilder.cpp)
+module_link_libraries(Import pugixml SimulinkConfiguration SimulinkCore
+                      SimulinkAnnotation SimulinkLayout)
+module_include_directories(Import ${PROJECT_EXTERN_SOURCE_DIR}/pugixml)

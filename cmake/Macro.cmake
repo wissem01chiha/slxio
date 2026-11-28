@@ -13,7 +13,6 @@
 # the License.
 
 include(CMakeDependentOption)
-include(doctest)
 
 macro(advanced_option option_name description value)
   option(${option_name} "${description}" ${value})
@@ -23,9 +22,9 @@ endmacro()
 macro(configure_option option_name description value)
   option(${option_name} "${description}" ${value})
   if(${option_name})
-      set(${option_name} 1)
+    set(${option_name} 1)
   else()
-      set(${option_name} 0)
+    set(${option_name} 0)
   endif()
 endmacro()
 
@@ -40,12 +39,12 @@ macro(advanced_configure_option option_name description value)
   option(${option_name} "${description}" ${value})
   mark_as_advanced(${option_name})
   if(${option_name})
-      set(${option_name} 1)
+    set(${option_name} 1)
   else()
-      set(${option_name} 0)
+    set(${option_name} 0)
   endif()
 endmacro()
- 
+
 # SLXIO_SHARED_AND_STATIC_LIBS : ${module_name} shared, ${module_name}_s static
 # SLXIO_SHARED_LIBS : ${module_name} shared SLXIO_STATIC_LIBS : ${module_name}
 # static
@@ -106,20 +105,3 @@ macro(module_include_directories module_name)
     target_include_directories(${module_name} PUBLIC ${ARGN})
   endif()
 endmacro()
-
-function(module_add_tests module_name)
-  if(SLXIO_UNIT_TESTS)
-    enable_testing()
-    foreach(test_source IN LISTS ARGN)
-      get_filename_component(test_source_name "${test_source}" NAME_WE)
-      add_executable(${test_source_name} ${test_source})
-      target_link_libraries(${test_source_name} PRIVATE ${module_name})
-      add_dependencies(${test_source_name} ${module_name})
-      doctest_discover_tests(
-        ${test_source_name} WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
-        PROPERTIES LABELS "unit")
-    endforeach()
-    file(COPY "${CMAKE_CURRENT_SOURCE_DIR}/data"
-         DESTINATION "${CMAKE_CURRENT_BINARY_DIR}")
-  endif()
-endfunction()

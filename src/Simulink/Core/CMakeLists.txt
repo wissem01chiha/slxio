@@ -14,27 +14,25 @@
 
 add_module(
   SimulinkCore
-  SimulinkDataType.cxx
-  SimulinkSignal.cxx
-  SimulinkParameterInfo.cxx
-  SimulinkParameter.cxx
-  SimulinkBlockType.cxx
-  SimulinkModelType.cxx
-  SimulinkInPort.cxx
-  SimulinkOutPort.cxx
-  SimulinkPortType.cxx
-  SimulinkBlockCategory.cxx
-  SimulinkPortBase.cxx
-  SimulinkBlock.cxx
-  SimulinkElement.cxx
-  SimulinkElementBase.cxx
-  SimulinkModel.cxx
-  ParameterizedElement.cxx
-  SimulinkObject.cxx
-  SimulinkArray.cxx
-  SimulinkLine.cxx
-  SimulinkModelInfo.cxx)
-module_link_libraries(
-  SimulinkCore CommonCore SimulinkMisc SimulinkConfiguration SimulinkAnnotation
-  SimulinkStateflow)
-add_subdirectory(test)
+  SimulinkDataType.cpp
+  SimulinkSignal.cpp
+  SimulinkParameterInfo.cpp
+  SimulinkParameter.cpp
+  SimulinkBlockType.cpp
+  SimulinkModelType.cpp
+  SimulinkInPort.cpp
+  SimulinkOutPort.cpp
+  SimulinkPortType.cpp
+  SimulinkBlockCategory.cpp
+  SimulinkPortBase.cpp
+  SimulinkBlock.cpp
+  SimulinkElement.cpp
+  SimulinkElementBase.cpp
+  SimulinkModel.cpp
+  ParameterizedElement.cpp
+  SimulinkObject.cpp
+  SimulinkArray.cpp
+  SimulinkLine.cpp
+  SimulinkModelInfo.cpp)
+module_link_libraries(SimulinkCore Core SimulinkMisc SimulinkConfiguration
+                      SimulinkAnnotation SimulinkStateflow)

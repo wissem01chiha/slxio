@@ -48,7 +48,7 @@ namespace slxio
         std::string m_fileName;
         std::string m_matlabCode;
         std::shared_ptr<DataSourceType> m_dataSource = nullptr;
-        ankerl::unordered_dense::map<std::string, SimulinkParameterPtr> m_variables;
+        std::unordered_map<std::string, SimulinkParameterPtr> m_variables;
     };
 
 }; // namespace slxio

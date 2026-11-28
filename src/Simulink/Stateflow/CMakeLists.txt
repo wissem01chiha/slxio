@@ -14,17 +14,16 @@
 
 add_module(
   SimulinkStateflow
-  StateflowElementBase.cxx
-  StateflowNodeBase.cxx
-  StateflowTransition.cxx
-  StateflowEvent.cxx
-  StateflowBlock.cxx
-  StateflowChart.cxx
-  StateflowJunction.cxx
-  StateflowState.cxx
-  StateflowTarget.cxx
-  StateflowMachine.cxx
-  StateflowBlock.cxx)
-module_link_libraries(SimulinkStateflow CommonCore SimulinkMisc
-                      SimulinkConfiguration SimulinkAnnotation)
-add_subdirectory(test)
+  StateflowElementBase.cpp
+  StateflowNodeBase.cpp
+  StateflowTransition.cpp
+  StateflowEvent.cpp
+  StateflowBlock.cpp
+  StateflowChart.cpp
+  StateflowJunction.cpp
+  StateflowState.cpp
+  StateflowTarget.cpp
+  StateflowMachine.cpp
+  StateflowBlock.cpp)
+module_link_libraries(SimulinkStateflow Core SimulinkMisc SimulinkConfiguration
+                      SimulinkAnnotation)

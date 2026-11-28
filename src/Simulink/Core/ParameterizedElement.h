@@ -64,7 +64,7 @@ namespace slxio
         virtual std::unordered_set<std::string> GetDefaultParameterNames() const;
 
     private:
-        ankerl::unordered_dense::map<std::string, SimulinkParameterPtr> m_parameters;
+        std::unordered_map<std::string, SimulinkParameterPtr> m_parameters;
     };
 
 } // namespace slxio

@@ -12,15 +12,29 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-add_subdirectory(Common)
-add_subdirectory(Simulink)
-add_subdirectory(Export)
-add_subdirectory(Import)
-add_subdirectory(Public)
+add_subdirectory(3rdparty)
+add_subdirectory(core)
+add_subdirectory(system)
+add_subdirectory(archive)
+add_subdirectory(color)
+add_subdirectory(math)
+add_subdirectory(simulink)
+add_subdirectory(export)
+add_subdirectory(json)
+if(SLXIO_MAT)
+  add_subdirectory(mat)
+endif()
+add_subdirectory(import)
+if(SLXIO_MDL)
+  add_subdirectory(mdl)
+endif()
+add_subdirectory(public)
+if(SLXIO_PYTHON)
+  add_subdirectory(python)
+endif()
 
 add_library(SLXIO INTERFACE)
 add_library(SLXIO::SLXIO ALIAS SLXIO)
-
 target_link_libraries(
   SLXIO
   INTERFACE SimulinkCore
@@ -28,10 +42,9 @@ target_link_libraries(
             SimulinkMisc
             SimulinkStateflow
             SimulinkData
-            ImportCore
             SimulinkAnnotation
             SimulinkLayout
-            SimulinkPublic)
+  Public Core Color Math Archive Import System)
 if(SLXIO_MDL)
-  target_link_libraries(SLXIO INTERFACE ImportMdl)
+  target_link_libraries(SLXIO INTERFACE Mdl)
 endif()

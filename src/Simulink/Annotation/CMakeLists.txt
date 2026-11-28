@@ -13,7 +13,6 @@
 # the License.
 
 add_module(
-  SimulinkAnnotation SimulinkAnnotation.cxx SimulinkAnnotationCollection.cxx
-  SimulinkAnnotationStyle.cxx SimulinkColor.cxx)
-module_link_libraries(SimulinkAnnotation CommonCore SimulinkLayout)
-add_subdirectory(test)
+  SimulinkAnnotation SimulinkAnnotation.cpp SimulinkAnnotationCollection.cpp
+  SimulinkAnnotationStyle.cpp SimulinkColor.cpp)
+module_link_libraries(SimulinkAnnotation Core SimulinkLayout)
