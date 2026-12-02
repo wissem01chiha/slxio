@@ -1,0 +1,2 @@
+add_internal_module(SimulinkCommon)
+add_subdirectory(Tests)

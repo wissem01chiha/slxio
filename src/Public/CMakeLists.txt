@@ -35,3 +35,5 @@ module_link_libraries(
   SimulinkConfiguration
   SimulinkAnnotation
   SimulinkStateflow)
+
+add_subdirectory(Tests)

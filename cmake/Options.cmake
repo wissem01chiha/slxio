@@ -175,7 +175,7 @@ advanced_option(SLXIO_DOXYGEN "Enable documentation generation" OFF)
 advanced_configure_option(SLXIO_OPENMP "OpenMP support" OFF)
 
 # Specify the directory where third-party dependencies
-set(PROJECT_EXTERN_SOURCE_DIR ${PROJECT_SOURCE_DIR}/src/3rdparty)
+set(PROJECT_EXTERN_SOURCE_DIR ${PROJECT_SOURCE_DIR}/src/ThirdParty)
 
 # Option to enable building third-party module tests for regression. Requires
 # SLXIO_TESTS enabled.
