@@ -35,6 +35,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+            submodules: false
 
       - name: Install packages
         if: ${{ matrix.packages }}
@@ -49,6 +51,6 @@ jobs:
       - name: Compile
         run: cmake --build build
 
-      - name: Test
+      - name: Run Tests
         run: ctest -j "$(nproc)" --output-on-failure --max-width 150
         working-directory: build

@@ -57,9 +57,14 @@ jobs:
             python-arch: x64
             cmake-args: -G Ninja -DCMAKE_CXX_STANDARD=17 -DCMAKE_BUILD_TYPE=Release -D_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH=1
 
-
     steps:
+        - name: Checkout repository
+          uses: actions/checkout@v4
+          with:
+            submodules: false
+
         - name: Setup Python
+          id: setup-python
           uses: actions/setup-python@v5
           with:
             python-version: ${{ matrix.python-version }}
@@ -74,9 +79,6 @@ jobs:
           if: ${{ matrix.compiler == 'msvc' }}
           run: choco install visualstudio2022buildtools --package-parameters "--add Microsoft.VisualStudio.Workload.VCTools --includeRecommended --includeOptional --passive --locale en-US"
 
-        - name: Checkout repository
-          uses: actions/checkout@v4
-
         - name: Configure
           run: |
             cmake -S . -B build \
@@ -90,7 +92,7 @@ jobs:
         - name: Compile
           run: cmake --build build --config ${{ matrix.configuration }}
 
-        - name: Test
+        - name: Run Tests
           run: ctest -C ${{ matrix.configuration }} --output-on-failure --max-width 150
           working-directory: build
 

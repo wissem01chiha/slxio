@@ -12,7 +12,6 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-add_subdirectory(3rdparty)
 add_subdirectory(core)
 add_subdirectory(system)
 add_subdirectory(archive)

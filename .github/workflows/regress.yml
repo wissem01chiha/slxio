@@ -76,6 +76,6 @@ jobs:
       - name: Compile
         run: cmake --build build
 
-      - name: Test
+      - name: Run Tests
         run: ctest -j "$(nproc)" --output-on-failure --max-width 150
         working-directory: build

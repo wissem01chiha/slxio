@@ -58,6 +58,7 @@ if(MINGW)
   include(MinGW)
 endif()
 
+add_subdirectory(third_party)
 add_subdirectory(src)
 
 if(SLXIO_UNIT_TESTS)

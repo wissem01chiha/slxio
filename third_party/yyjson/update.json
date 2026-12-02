@@ -1,0 +1,24 @@
+{
+  "name": "yyjson",
+  "repository": "https://github.com/ibireme/yyjson",
+  "subtree": "yyjson/src",
+  "version": "",
+  "tag": "0.13.0",
+  "files": [
+    "CHANGELOG.md",
+    "CMakeLists.txt",
+    "LICENSE",
+    "README.md",
+    "cmake/XcodeProperty.cmake",
+    "fuzz/fuzzer.c",
+    "fuzz/fuzzer.dict",
+    "fuzz/merge_patch_fuzzer.c",
+    "fuzz/patch_fuzzer.c",
+    "misc/experiment_depth_limit.c",
+    "misc/jsoninfo.c",
+    "misc/make_tables.c",
+    "src/yyjson.c",
+    "src/yyjson.h",
+    "yyjson.pc.in"
+  ]
+}
