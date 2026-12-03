@@ -13,45 +13,45 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT Backlash : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    Backlash();
+    class SLXIO_APIEXPORT Backlash : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        Backlash();
 
-    /** Default Destructor */
-    ~Backlash();
+        /** Default Destructor */
+        ~Backlash();
 
-    const std::string& GetBacklashwidth() const;
-    void SetBacklashwidth(const std::string& value);
+        const std::string& GetBacklashwidth() const;
+        void SetBacklashwidth(const std::string& value);
 
-    const std::string& GetInitialoutput() const;
-    void SetInitialoutput(const std::string& value);
+        const std::string& GetInitialoutput() const;
+        void SetInitialoutput(const std::string& value);
 
-    const std::string& GetInputprocessing() const;
-    void SetInputprocessing(const std::string& value);
+        const std::string& GetInputprocessing() const;
+        void SetInputprocessing(const std::string& value);
 
-    const std::string& GetZerocross() const;
-    void SetZerocross(const std::string& value);
+        const std::string& GetZerocross() const;
+        void SetZerocross(const std::string& value);
 
-    const std::string& GetSampletime() const;
-    void SetSampletime(const std::string& value);
+        const std::string& GetSampletime() const;
+        void SetSampletime(const std::string& value);
 
-private:
-    std::string m_Backlashwidth;
+    private:
+        std::string m_Backlashwidth;
 
-    std::string m_Initialoutput;
+        std::string m_Initialoutput;
 
-    std::string m_Inputprocessing;
+        std::string m_Inputprocessing;
 
-    std::string m_Zerocross;
+        std::string m_Zerocross;
 
-    std::string m_Sampletime;
-};
+        std::string m_Sampletime;
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // BACKLASH_H

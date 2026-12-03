@@ -12,20 +12,6 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-add_module(
-  SimulinkConfiguration
-  SimulinkCodeGeneration.cpp
-  SimulinkCoverage.cpp
-  SimulinkDebugging.cpp
-  SimulinkHardware.cpp
-  SimulinkModelReference.cpp
-  SimulinkOptimization.cpp
-  SimulinkRTW.cpp
-  SimulinkSFSim.cpp
-  SimulinkSolver.cpp
-  SimulinkConfigSet.cpp
-  SimulinkConfigSetComponent.cpp
-  SimulinkConfigSetCollection.cpp)
-module_link_libraries(SimulinkConfiguration Core)
-
+add_internal_module(SimulinkConfiguration)
+module_link_libraries(SimulinkConfiguration SimulinkCommon CommonCore)
 add_subdirectory(Tests)

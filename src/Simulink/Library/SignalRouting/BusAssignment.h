@@ -13,30 +13,30 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT BusAssignment : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    BusAssignment();
+    class SLXIO_APIEXPORT BusAssignment : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        BusAssignment();
 
-    /** Default Destructor */
-    ~BusAssignment();
+        /** Default Destructor */
+        ~BusAssignment();
 
-    const std::string& GetAssignedsignals() const;
-    void SetAssignedsignals(const std::string& value);
+        const std::string& GetAssignedsignals() const;
+        void SetAssignedsignals(const std::string& value);
 
-    const std::string& GetInputsignals() const;
-    void SetInputsignals(const std::string& value);
+        const std::string& GetInputsignals() const;
+        void SetInputsignals(const std::string& value);
 
-private:
-    std::string m_Assignedsignals;
+    private:
+        std::string m_Assignedsignals;
 
-    std::string m_Inputsignals;
-};
+        std::string m_Inputsignals;
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // BUSASSIGNMENT_H

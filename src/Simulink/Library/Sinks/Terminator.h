@@ -13,21 +13,21 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT Terminator : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    Terminator();
+    class SLXIO_APIEXPORT Terminator : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        Terminator();
 
-    /** Default Destructor */
-    ~Terminator();
+        /** Default Destructor */
+        ~Terminator();
 
-private:
-};
+    private:
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // TERMINATOR_H

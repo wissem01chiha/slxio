@@ -13,25 +13,25 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT Issymmetric : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    Issymmetric();
+    class SLXIO_APIEXPORT Issymmetric : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        Issymmetric();
 
-    /** Default Destructor */
-    ~Issymmetric();
+        /** Default Destructor */
+        ~Issymmetric();
 
-    const std::string& GetMode() const;
-    void SetMode(const std::string& value);
+        const std::string& GetMode() const;
+        void SetMode(const std::string& value);
 
-private:
-    std::string m_Mode;
-};
+    private:
+        std::string m_Mode;
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // ISSYMMETRIC_H

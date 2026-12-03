@@ -2,15 +2,15 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-HermitianTranspose::HermitianTranspose()
-{
-}
+    HermitianTranspose::HermitianTranspose()
+    {
+    }
 
-HermitianTranspose::~HermitianTranspose()
-{
-}
+    HermitianTranspose::~HermitianTranspose()
+    {
+    }
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 }; // namespace slxio

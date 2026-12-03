@@ -12,5 +12,5 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-add_internal_tests(Mdl TestMdlfile.cpp TestMdlfileloader.cpp
-                   TestMdlfilewriter.cpp TestMdlsection.cpp)
+add_internal_tests(IOExportMDL TestMdlfile.cpp TestMdlfilewriter.cpp
+                   TestMdlsection.cpp)

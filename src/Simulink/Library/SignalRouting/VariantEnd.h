@@ -13,30 +13,30 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT VariantEnd : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    VariantEnd();
+    class SLXIO_APIEXPORT VariantEnd : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        VariantEnd();
 
-    /** Default Destructor */
-    ~VariantEnd();
+        /** Default Destructor */
+        ~VariantEnd();
 
-    const std::string& GetVariantstartendtag() const;
-    void SetVariantstartendtag(const std::string& value);
+        const std::string& GetVariantstartendtag() const;
+        void SetVariantstartendtag(const std::string& value);
 
-    const std::string& GetVariantpairedblock() const;
-    void SetVariantpairedblock(const std::string& value);
+        const std::string& GetVariantpairedblock() const;
+        void SetVariantpairedblock(const std::string& value);
 
-private:
-    std::string m_Variantstartendtag;
+    private:
+        std::string m_Variantstartendtag;
 
-    std::string m_Variantpairedblock;
-};
+        std::string m_Variantpairedblock;
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // VARIANTEND_H

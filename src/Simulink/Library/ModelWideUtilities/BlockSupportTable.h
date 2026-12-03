@@ -13,21 +13,21 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT BlockSupportTable : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    BlockSupportTable();
+    class SLXIO_APIEXPORT BlockSupportTable : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        BlockSupportTable();
 
-    /** Default Destructor */
-    ~BlockSupportTable();
+        /** Default Destructor */
+        ~BlockSupportTable();
 
-private:
-};
+    private:
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // BLOCKSUPPORTTABLE_H

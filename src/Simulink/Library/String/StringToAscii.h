@@ -13,25 +13,25 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT StringToAscii : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    StringToAscii();
+    class SLXIO_APIEXPORT StringToAscii : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        StringToAscii();
 
-    /** Default Destructor */
-    ~StringToAscii();
+        /** Default Destructor */
+        ~StringToAscii();
 
-    const std::string& GetOutputvectorsize() const;
-    void SetOutputvectorsize(const std::string& value);
+        const std::string& GetOutputvectorsize() const;
+        void SetOutputvectorsize(const std::string& value);
 
-private:
-    std::string m_Outputvectorsize;
-};
+    private:
+        std::string m_Outputvectorsize;
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // STRINGTOASCII_H

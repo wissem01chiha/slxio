@@ -12,13 +12,6 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-add_module(Archive ArchiveInfo.cpp Archive.cpp)
-if(SLXIO_STATIC_LIBS)
-  set(SLXIO_ARCHIVE_ZLIB ZLIB::ZLIBSTATIC)
-else()
-  set(SLXIO_ARCHIVE_ZLIB ZLIB::ZLIB)
-endif()
-module_link_libraries(Archive System Core libzip::zip ${SLXIO_ARCHIVE_ZLIB})
-module_include_directories(Archive ${PROJECT_EXTERN_SOURCE_DIR}/libzip)
-
+add_internal_module(CommonArchive)
+module_link_libraries(CommonArchive CommonSystem CommonCore libzip::zip ${ZLIB})
 add_subdirectory(Tests)

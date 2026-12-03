@@ -13,21 +13,22 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT FunctionCallFeedbackLatch : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    FunctionCallFeedbackLatch();
+    class SLXIO_APIEXPORT FunctionCallFeedbackLatch : public IBlockParameters,
+                                                      public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        FunctionCallFeedbackLatch();
 
-    /** Default Destructor */
-    ~FunctionCallFeedbackLatch();
+        /** Default Destructor */
+        ~FunctionCallFeedbackLatch();
 
-private:
-};
+    private:
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // FUNCTIONCALLFEEDBACKLATCH_H

@@ -41,13 +41,13 @@ if(SLXIO_INSTALL
 endif()
 
 configure_package_config_file(
-  "${PROJECT_SOURCE_DIR}/cmake/slxio-config.cmake.in"
-  "${PROJECT_BINARY_DIR}/slxio-config.cmake"
+  "${PROJECT_SOURCE_DIR}/cmake/SLXIOConfig.cmake.in"
+  "${PROJECT_BINARY_DIR}/SLXIOConfig.cmake"
   INSTALL_DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/slxio")
 
-configure_file("${PROJECT_SOURCE_DIR}/cmake/slxio-config-version.cmake.in"
-               "${PROJECT_BINARY_DIR}/slxio-config-version.cmake" @ONLY)
+configure_file("${PROJECT_SOURCE_DIR}/cmake/SLXIOConfigVersion.cmake.in"
+               "${PROJECT_BINARY_DIR}/SLXIOConfigVersion.cmake" @ONLY)
 
-install(FILES "${PROJECT_BINARY_DIR}/slxio-config.cmake"
-              "${PROJECT_BINARY_DIR}/slxio-config-version.cmake"
+install(FILES "${PROJECT_BINARY_DIR}/SLXIOConfig.cmake"
+              "${PROJECT_BINARY_DIR}/SLXIOConfigVersion.cmake"
         DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/slxio")

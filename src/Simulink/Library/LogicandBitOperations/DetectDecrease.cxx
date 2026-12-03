@@ -2,45 +2,45 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-DetectDecrease::DetectDecrease()
-{
-}
+    DetectDecrease::DetectDecrease()
+    {
+    }
 
-DetectDecrease::~DetectDecrease()
-{
-}
+    DetectDecrease::~DetectDecrease()
+    {
+    }
 
-const std::string& DetectDecrease::GetVinit() const
-{
-    return m_Vinit;
-}
+    const std::string& DetectDecrease::GetVinit() const
+    {
+        return m_Vinit;
+    }
 
-void DetectDecrease::SetVinit(const std::string& value)
-{
-    m_Vinit = value;
-}
+    void DetectDecrease::SetVinit(const std::string& value)
+    {
+        m_Vinit = value;
+    }
 
-const std::string& DetectDecrease::GetInputprocessing() const
-{
-    return m_Inputprocessing;
-}
+    const std::string& DetectDecrease::GetInputprocessing() const
+    {
+        return m_Inputprocessing;
+    }
 
-void DetectDecrease::SetInputprocessing(const std::string& value)
-{
-    m_Inputprocessing = value;
-}
+    void DetectDecrease::SetInputprocessing(const std::string& value)
+    {
+        m_Inputprocessing = value;
+    }
 
-const std::string& DetectDecrease::GetOutdatatypestr() const
-{
-    return m_Outdatatypestr;
-}
+    const std::string& DetectDecrease::GetOutdatatypestr() const
+    {
+        return m_Outdatatypestr;
+    }
 
-void DetectDecrease::SetOutdatatypestr(const std::string& value)
-{
-    m_Outdatatypestr = value;
-}
+    void DetectDecrease::SetOutdatatypestr(const std::string& value)
+    {
+        m_Outdatatypestr = value;
+    }
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 }; // namespace slxio

@@ -13,21 +13,21 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT InitializeFunction : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    InitializeFunction();
+    class SLXIO_APIEXPORT InitializeFunction : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        InitializeFunction();
 
-    /** Default Destructor */
-    ~InitializeFunction();
+        /** Default Destructor */
+        ~InitializeFunction();
 
-private:
-};
+    private:
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // INITIALIZEFUNCTION_H

@@ -13,40 +13,40 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT IntegerToBitConverter : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    IntegerToBitConverter();
+    class SLXIO_APIEXPORT IntegerToBitConverter : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        IntegerToBitConverter();
 
-    /** Default Destructor */
-    ~IntegerToBitConverter();
+        /** Default Destructor */
+        ~IntegerToBitConverter();
 
-    const std::string& GetNbits() const;
-    void SetNbits(const std::string& value);
+        const std::string& GetNbits() const;
+        void SetNbits(const std::string& value);
 
-    const std::string& GetSignedinputvalues() const;
-    void SetSignedinputvalues(const std::string& value);
+        const std::string& GetSignedinputvalues() const;
+        void SetSignedinputvalues(const std::string& value);
 
-    const std::string& GetBitorder() const;
-    void SetBitorder(const std::string& value);
+        const std::string& GetBitorder() const;
+        void SetBitorder(const std::string& value);
 
-    const std::string& GetOutdtype() const;
-    void SetOutdtype(const std::string& value);
+        const std::string& GetOutdtype() const;
+        void SetOutdtype(const std::string& value);
 
-private:
-    std::string m_Nbits;
+    private:
+        std::string m_Nbits;
 
-    std::string m_Signedinputvalues;
+        std::string m_Signedinputvalues;
 
-    std::string m_Bitorder;
+        std::string m_Bitorder;
 
-    std::string m_Outdtype;
-};
+        std::string m_Outdtype;
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // INTEGERTOBITCONVERTER_H

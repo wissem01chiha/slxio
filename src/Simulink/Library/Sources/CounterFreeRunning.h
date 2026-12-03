@@ -13,30 +13,30 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT CounterFreeRunning : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    CounterFreeRunning();
+    class SLXIO_APIEXPORT CounterFreeRunning : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        CounterFreeRunning();
 
-    /** Default Destructor */
-    ~CounterFreeRunning();
+        /** Default Destructor */
+        ~CounterFreeRunning();
 
-    const std::string& GetNumbits() const;
-    void SetNumbits(const std::string& value);
+        const std::string& GetNumbits() const;
+        void SetNumbits(const std::string& value);
 
-    const std::string& GetTsamp() const;
-    void SetTsamp(const std::string& value);
+        const std::string& GetTsamp() const;
+        void SetTsamp(const std::string& value);
 
-private:
-    std::string m_Numbits;
+    private:
+        std::string m_Numbits;
 
-    std::string m_Tsamp;
-};
+        std::string m_Tsamp;
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // COUNTERFREERUNNING_H

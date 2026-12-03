@@ -13,30 +13,30 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT ComplexToRealImag : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    ComplexToRealImag();
+    class SLXIO_APIEXPORT ComplexToRealImag : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        ComplexToRealImag();
 
-    /** Default Destructor */
-    ~ComplexToRealImag();
+        /** Default Destructor */
+        ~ComplexToRealImag();
 
-    const std::string& GetOutput() const;
-    void SetOutput(const std::string& value);
+        const std::string& GetOutput() const;
+        void SetOutput(const std::string& value);
 
-    const std::string& GetSampletime() const;
-    void SetSampletime(const std::string& value);
+        const std::string& GetSampletime() const;
+        void SetSampletime(const std::string& value);
 
-private:
-    std::string m_Output;
+    private:
+        std::string m_Output;
 
-    std::string m_Sampletime;
-};
+        std::string m_Sampletime;
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // COMPLEXTOREALIMAG_H

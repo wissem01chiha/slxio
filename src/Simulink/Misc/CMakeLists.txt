@@ -12,7 +12,6 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-add_module(SimulinkMisc CoderInfo.cpp EditorSettings.cpp SimulationSettings.cpp)
-module_link_libraries(SimulinkMisc Core)
-
+add_internal_module(SimulinkMisc)
+module_link_libraries(SimulinkMisc CommonCore)
 add_subdirectory(Tests)

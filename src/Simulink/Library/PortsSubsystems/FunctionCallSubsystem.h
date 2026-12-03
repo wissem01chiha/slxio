@@ -13,21 +13,21 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT FunctionCallSubsystem : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    FunctionCallSubsystem();
+    class SLXIO_APIEXPORT FunctionCallSubsystem : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        FunctionCallSubsystem();
 
-    /** Default Destructor */
-    ~FunctionCallSubsystem();
+        /** Default Destructor */
+        ~FunctionCallSubsystem();
 
-private:
-};
+    private:
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // FUNCTIONCALLSUBSYSTEM_H

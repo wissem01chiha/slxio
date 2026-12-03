@@ -13,25 +13,25 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT PermuteDimensions : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    PermuteDimensions();
+    class SLXIO_APIEXPORT PermuteDimensions : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        PermuteDimensions();
 
-    /** Default Destructor */
-    ~PermuteDimensions();
+        /** Default Destructor */
+        ~PermuteDimensions();
 
-    const std::string& GetOrder() const;
-    void SetOrder(const std::string& value);
+        const std::string& GetOrder() const;
+        void SetOrder(const std::string& value);
 
-private:
-    std::string m_Order;
-};
+    private:
+        std::string m_Order;
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // PERMUTEDIMENSIONS_H

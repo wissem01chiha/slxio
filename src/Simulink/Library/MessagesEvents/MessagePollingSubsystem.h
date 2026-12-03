@@ -13,21 +13,21 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT MessagePollingSubsystem : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    MessagePollingSubsystem();
+    class SLXIO_APIEXPORT MessagePollingSubsystem : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        MessagePollingSubsystem();
 
-    /** Default Destructor */
-    ~MessagePollingSubsystem();
+        /** Default Destructor */
+        ~MessagePollingSubsystem();
 
-private:
-};
+    private:
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // MESSAGEPOLLINGSUBSYSTEM_H

@@ -13,21 +13,21 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT ResetFunction : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    ResetFunction();
+    class SLXIO_APIEXPORT ResetFunction : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        ResetFunction();
 
-    /** Default Destructor */
-    ~ResetFunction();
+        /** Default Destructor */
+        ~ResetFunction();
 
-private:
-};
+    private:
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // RESETFUNCTION_H

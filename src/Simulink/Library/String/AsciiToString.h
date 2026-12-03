@@ -13,21 +13,21 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT AsciiToString : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    AsciiToString();
+    class SLXIO_APIEXPORT AsciiToString : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        AsciiToString();
 
-    /** Default Destructor */
-    ~AsciiToString();
+        /** Default Destructor */
+        ~AsciiToString();
 
-private:
-};
+    private:
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // ASCIITOSTRING_H

@@ -2,25 +2,25 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-Send::Send()
-{
-}
+    Send::Send()
+    {
+    }
 
-Send::~Send()
-{
-}
+    Send::~Send()
+    {
+    }
 
-const std::string& Send::GetShowenableport() const
-{
-    return m_Showenableport;
-}
+    const std::string& Send::GetShowenableport() const
+    {
+        return m_Showenableport;
+    }
 
-void Send::SetShowenableport(const std::string& value)
-{
-    m_Showenableport = value;
-}
+    void Send::SetShowenableport(const std::string& value)
+    {
+        m_Showenableport = value;
+    }
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 }; // namespace slxio

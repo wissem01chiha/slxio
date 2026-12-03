@@ -2,25 +2,25 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-ZeroOrderHold::ZeroOrderHold()
-{
-}
+    ZeroOrderHold::ZeroOrderHold()
+    {
+    }
 
-ZeroOrderHold::~ZeroOrderHold()
-{
-}
+    ZeroOrderHold::~ZeroOrderHold()
+    {
+    }
 
-const std::string& ZeroOrderHold::GetSampletime() const
-{
-    return m_Sampletime;
-}
+    const std::string& ZeroOrderHold::GetSampletime() const
+    {
+        return m_Sampletime;
+    }
 
-void ZeroOrderHold::SetSampletime(const std::string& value)
-{
-    m_Sampletime = value;
-}
+    void ZeroOrderHold::SetSampletime(const std::string& value)
+    {
+        m_Sampletime = value;
+    }
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 }; // namespace slxio

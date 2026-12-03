@@ -13,30 +13,30 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT CounterLimited : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    CounterLimited();
+    class SLXIO_APIEXPORT CounterLimited : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        CounterLimited();
 
-    /** Default Destructor */
-    ~CounterLimited();
+        /** Default Destructor */
+        ~CounterLimited();
 
-    const std::string& GetUplimit() const;
-    void SetUplimit(const std::string& value);
+        const std::string& GetUplimit() const;
+        void SetUplimit(const std::string& value);
 
-    const std::string& GetTsamp() const;
-    void SetTsamp(const std::string& value);
+        const std::string& GetTsamp() const;
+        void SetTsamp(const std::string& value);
 
-private:
-    std::string m_Uplimit;
+    private:
+        std::string m_Uplimit;
 
-    std::string m_Tsamp;
-};
+        std::string m_Tsamp;
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // COUNTERLIMITED_H

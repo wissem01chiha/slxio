@@ -20,12 +20,21 @@ function(add_internal_tests library_name)
     get_filename_component(test_source_name "${test_source}" NAME_WE)
     add_executable(${test_source_name} ${test_source})
     target_link_libraries(${test_source_name} PRIVATE ${library_name})
+    target_include_directories(
+      ${test_source_name}
+      PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/../Private)
     add_dependencies(${test_source_name} ${library_name})
     doctest_discover_tests(${test_source_name} WORKING_DIRECTORY
                            ${CMAKE_CURRENT_BINARY_DIR} PROPERTIES LABELS "unit")
   endforeach()
-  if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/data")
-    file(COPY "${CMAKE_CURRENT_SOURCE_DIR}/data"
-         DESTINATION "${CMAKE_CURRENT_BINARY_DIR}")
-  endif()
+endfunction()
+
+function(add_internal_tests_data)
+  foreach(test_data_source IN LISTS ARGN)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${test_data_source}")
+      file(COPY "${CMAKE_CURRENT_SOURCE_DIR}/${test_data_source}"
+           DESTINATION "${CMAKE_CURRENT_BINARY_DIR}")
+    endif()
+  endforeach()
 endfunction()

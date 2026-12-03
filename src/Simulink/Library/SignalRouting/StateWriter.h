@@ -13,30 +13,30 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT StateWriter : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    StateWriter();
+    class SLXIO_APIEXPORT StateWriter : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        StateWriter();
 
-    /** Default Destructor */
-    ~StateWriter();
+        /** Default Destructor */
+        ~StateWriter();
 
-    const std::string& GetStateownerblock() const;
-    void SetStateownerblock(const std::string& value);
+        const std::string& GetStateownerblock() const;
+        void SetStateownerblock(const std::string& value);
 
-    const std::string& GetStatename() const;
-    void SetStatename(const std::string& value);
+        const std::string& GetStatename() const;
+        void SetStatename(const std::string& value);
 
-private:
-    std::string m_Stateownerblock;
+    private:
+        std::string m_Stateownerblock;
 
-    std::string m_Statename;
-};
+        std::string m_Statename;
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // STATEWRITER_H

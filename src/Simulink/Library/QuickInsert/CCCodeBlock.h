@@ -13,21 +13,21 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT CCCodeBlock : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    CCCodeBlock();
+    class SLXIO_APIEXPORT CCCodeBlock : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        CCCodeBlock();
 
-    /** Default Destructor */
-    ~CCCodeBlock();
+        /** Default Destructor */
+        ~CCCodeBlock();
 
-private:
-};
+    private:
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // CCCODEBLOCK_H

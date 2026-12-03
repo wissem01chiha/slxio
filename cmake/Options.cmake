@@ -12,7 +12,7 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-include(Macro)
+include(CMakeHelpers)
 include(GNUInstallDirs)
 
 # Option to enable/disable global Link Time Optimization. Note that this might
@@ -70,25 +70,18 @@ cmake_dependent_option(SLXIO_INSTALL_EXAMPLES "Install example scripts" OFF
 # Option to enable the Python bindings interface.
 advanced_option(SLXIO_PYTHON "Build Python interface" OFF)
 
-# Enable all sanitizers globally when the compiler and platform support them
-advanced_option(SLXIO_SANITIZERS "Enable all available sanitizers" OFF)
-
 # Option to enable AddressSanitizer on supported platforms and compilers.
-advanced_dependent_option(SLXIO_ASAN "Enable AddressSanitizer" OFF
-                          SLXIO_SANITIZERS ON)
+advanced_option(SLXIO_ASAN "Enable AddressSanitizer" OFF)
 
 # Option to enable MemorySanitizer  on supported platforms and compilers.
-advanced_dependent_option(SLXIO_MSAN "Enable MemorySanitizer" OFF
-                          SLXIO_SANITIZERS ON)
+advanced_option(SLXIO_MSAN "Enable MemorySanitizer" OFF)
 
 # Option to enable ThreadSanitizer  on supported platforms and compilers.
-advanced_dependent_option(SLXIO_TSAN "Enable ThreadSanitizer" OFF
-                          SLXIO_SANITIZERS ON)
+advanced_option(SLXIO_TSAN "Enable ThreadSanitizer" OFF)
 
 # Option to enable UndefinedBehaviorSanitizer on supported platforms and
 # compilers.
-advanced_dependent_option(SLXIO_UBSAN "Enable UndefinedBehaviorSanitizer" OFF
-                          SLXIO_SANITIZERS ON)
+advanced_option(SLXIO_UBSAN "Enable UndefinedBehaviorSanitizer" OFF)
 
 # Option to enable *.mat file support
 advanced_configure_option(SLXIO_MAT "MATLAB MAT file support" OFF)
@@ -149,18 +142,6 @@ advanced_option(SLXIO_ENABLE_PKGCONFIG "Generate pkg-config files" OFF)
 
 # Override default build type
 option(SLXIO_DEFAULT_BUILD_TYPE "Default build type" Release)
-
-# Set the build type when the user didn't specify one for single-config
-# generators
-if(NOT DEFINED CMAKE_BUILD_TYPE AND NOT IS_MULTI)
-  set(CMAKE_BUILD_TYPE ${SLXIO_DEFAULT_BUILD_TYPE})
-endif()
-
-# Change this variable to add a prefix before each compiled CMake static targets
-set(CMAKE_STATIC_LIBRARY_PREFIX "")
-
-# same as above but for shared libraries
-set(CMAKE_SHARED_LIBRARY_PREFIX "")
 
 # Treat warnings as errors
 advanced_option(SLXIO_WERROR "Treat warnings as errors" OFF)

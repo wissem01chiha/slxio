@@ -13,21 +13,21 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT ExtractDiagonal : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    ExtractDiagonal();
+    class SLXIO_APIEXPORT ExtractDiagonal : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        ExtractDiagonal();
 
-    /** Default Destructor */
-    ~ExtractDiagonal();
+        /** Default Destructor */
+        ~ExtractDiagonal();
 
-private:
-};
+    private:
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // EXTRACTDIAGONAL_H

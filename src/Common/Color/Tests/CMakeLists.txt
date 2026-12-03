@@ -12,4 +12,4 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-add_internal_tests(Color TestColor.cpp)
+add_internal_tests(CommonColor TestColor.cpp)

@@ -12,10 +12,7 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-include(TestHelpers)
-
 add_subdirectory(ThirdParty)
-add_subdirectory(Core)
 add_subdirectory(Common)
 add_subdirectory(Math)
 add_subdirectory(Simulink)
@@ -33,6 +30,10 @@ endif()
 
 add_library(SLXIO INTERFACE)
 add_library(SLXIO::SLXIO ALIAS SLXIO)
+target_include_directories(
+  SLXIO
+  INTERFACE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/Public>
+            $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/slxio>)
 target_link_libraries(
   SLXIO
   INTERFACE SimulinkCore
@@ -42,7 +43,13 @@ target_link_libraries(
             SimulinkData
             SimulinkAnnotation
             SimulinkLayout
-  Public Core Color Math Archive Import System)
+            Public 
+            CommonCore
+            CommonColor
+            MathCommon
+            CommonArchive
+            ImportCommon
+            CommonSystem)
 if(SLXIO_MDL)
-  target_link_libraries(SLXIO INTERFACE Mdl)
+  target_link_libraries(SLXIO INTERFACE IOExportMDL)
 endif()

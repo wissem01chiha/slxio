@@ -2,15 +2,15 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-DecrementRealWorld::DecrementRealWorld()
-{
-}
+    DecrementRealWorld::DecrementRealWorld()
+    {
+    }
 
-DecrementRealWorld::~DecrementRealWorld()
-{
-}
+    DecrementRealWorld::~DecrementRealWorld()
+    {
+    }
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 }; // namespace slxio

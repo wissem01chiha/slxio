@@ -9,8 +9,7 @@ namespace slxio
     {
         SimulinkFile file;
 
-        const pugi::xml_parse_result result =
-            file.m_coreProperties.load_file("data/coreProperties.xml");
+        const pugi::xml_parse_result result = file.m_coreProperties.load_file("coreProperties.xml");
 
         REQUIRE(result);
         auto root = file.m_coreProperties.child("cp:coreProperties");
@@ -23,7 +22,7 @@ namespace slxio
         CHECK_EQ(version, "R2019a");
 
         const pugi::xml_parse_result resultmw =
-            file.m_mwcoreProperties.load_file("data/mwcoreProperties.xml");
+            file.m_mwcoreProperties.load_file("mwcoreProperties.xml");
         REQUIRE(resultmw);
         auto rootmw = file.m_mwcoreProperties.child("mwcoreProperties");
         REQUIRE(rootmw);
@@ -47,7 +46,7 @@ namespace slxio
         yyjson_read_err err{};
         yyjson_read_flag flg = YYJSON_READ_ALLOW_COMMENTS | YYJSON_READ_ALLOW_TRAILING_COMMAS;
         const std::string path =
-            (fs::current_path() / "data/2024b/CAP/simulink/graphicalInterface.json").string();
+            (fs::current_path() / "2024b/CAP/simulink/graphicalInterface.json").string();
         yyjson_doc* result = yyjson_read_file(path.c_str(), flg, nullptr, &err);
         INFO("json error code: " << static_cast<int>(err.code));
         CHECK(result != nullptr);
@@ -63,7 +62,7 @@ namespace slxio
     {
         SimulinkFile file;
         const pugi::xml_parse_result result =
-            file.m_graphicalInterface.load_file("data/graphicalInterface.xml");
+            file.m_graphicalInterface.load_file("graphicalInterface.xml");
         REQUIRE(result);
 
         const SimulinkFileInfo info = GetInfo(file);

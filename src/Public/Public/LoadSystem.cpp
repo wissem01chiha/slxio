@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "Public.h"
+#include "Common.h"
 #include "SimulinkModel.h"
 #include "SimulinkModelBuilder.h"
 #include "Archive.h"

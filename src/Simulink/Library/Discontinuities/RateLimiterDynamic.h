@@ -13,21 +13,21 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT RateLimiterDynamic : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    RateLimiterDynamic();
+    class SLXIO_APIEXPORT RateLimiterDynamic : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        RateLimiterDynamic();
 
-    /** Default Destructor */
-    ~RateLimiterDynamic();
+        /** Default Destructor */
+        ~RateLimiterDynamic();
 
-private:
-};
+    private:
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // RATELIMITERDYNAMIC_H

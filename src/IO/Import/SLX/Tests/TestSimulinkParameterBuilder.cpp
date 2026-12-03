@@ -24,7 +24,7 @@ namespace slxio
         REQUIRE(result.m_error == ErrorCode::Ok);
         auto output = std::dynamic_pointer_cast<SimulinkParameter>(result.m_output);
         REQUIRE(output != nullptr);
-  
+
         CHECK(output->GetValue() == "windows-1252");
         CHECK(output->GetSimulinkDataType() == SimulinkDataType::Double);
     }
@@ -41,7 +41,7 @@ namespace slxio
         REQUIRE(result.m_error == ErrorCode::Ok);
         auto output = std::dynamic_pointer_cast<SimulinkParameter>(result.m_output);
         REQUIRE(output != nullptr);
-  
+
         CHECK(output->GetSimulinkDataType() == SimulinkDataType::Auto);
     }
 

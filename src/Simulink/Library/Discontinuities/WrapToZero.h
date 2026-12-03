@@ -13,25 +13,25 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT WrapToZero : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    WrapToZero();
+    class SLXIO_APIEXPORT WrapToZero : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        WrapToZero();
 
-    /** Default Destructor */
-    ~WrapToZero();
+        /** Default Destructor */
+        ~WrapToZero();
 
-    const std::string& GetThreshold() const;
-    void SetThreshold(const std::string& value);
+        const std::string& GetThreshold() const;
+        void SetThreshold(const std::string& value);
 
-private:
-    std::string m_Threshold;
-};
+    private:
+        std::string m_Threshold;
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // WRAPTOZERO_H

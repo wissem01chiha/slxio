@@ -13,21 +13,21 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT BusToVector : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    BusToVector();
+    class SLXIO_APIEXPORT BusToVector : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        BusToVector();
 
-    /** Default Destructor */
-    ~BusToVector();
+        /** Default Destructor */
+        ~BusToVector();
 
-private:
-};
+    private:
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // BUSTOVECTOR_H

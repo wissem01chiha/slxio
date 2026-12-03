@@ -12,7 +12,7 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-add_module(
+add_internal_module(
   System
   Tempdir.cpp
   SimulinkFileLoader.cpp
@@ -20,10 +20,12 @@ add_module(
   Filesystem.cpp
   SimulinkFile.cpp
   SimulinkFileInfo.cpp)
-module_link_libraries(System Core Archive pugixml)
+module_link_libraries(System CommonCore CommonArchive pugixml)
 if(SIMULINK_COMPATIBILTY_2024)
   module_link_libraries(System yyjson)
 endif()
-module_include_directories(
-  System ${PROJECT_EXTERN_SOURCE_DIR}/doctest
-  ${PROJECT_EXTERN_SOURCE_DIR}/pugixml ${PROJECT_EXTERN_SOURCE_DIR}/yyjson)
+target_include_directories(
+  System
+  PUBLIC ${PROJECT_EXTERN_SOURCE_DIR}/doctest
+         ${PROJECT_EXTERN_SOURCE_DIR}/pugixml
+         ${PROJECT_EXTERN_SOURCE_DIR}/yyjson)

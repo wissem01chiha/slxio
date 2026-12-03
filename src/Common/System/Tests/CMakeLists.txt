@@ -12,4 +12,5 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-add_internal_tests(System TestTempdir.cpp TestFilesystem.cpp)
+add_internal_tests(CommonSystem TestTempdir.cpp TestFilesystem.cpp)
+add_internal_tests_data(CommonSystem blockdiagram.xml coreProperties.xml)

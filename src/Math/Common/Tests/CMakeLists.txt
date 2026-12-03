@@ -12,4 +12,4 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-add_internal_tests(Math TestOrientation.cpp)
+add_internal_tests(MathCommon TestOrientation.cpp)

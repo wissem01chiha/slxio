@@ -13,30 +13,31 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT TriggerBasedLinearization : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    TriggerBasedLinearization();
+    class SLXIO_APIEXPORT TriggerBasedLinearization : public IBlockParameters,
+                                                      public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        TriggerBasedLinearization();
 
-    /** Default Destructor */
-    ~TriggerBasedLinearization();
+        /** Default Destructor */
+        ~TriggerBasedLinearization();
 
-    const std::string& GetTriggertype() const;
-    void SetTriggertype(const std::string& value);
+        const std::string& GetTriggertype() const;
+        void SetTriggertype(const std::string& value);
 
-    const std::string& GetSampletime() const;
-    void SetSampletime(const std::string& value);
+        const std::string& GetSampletime() const;
+        void SetSampletime(const std::string& value);
 
-private:
-    std::string m_Triggertype;
+    private:
+        std::string m_Triggertype;
 
-    std::string m_Sampletime;
-};
+        std::string m_Sampletime;
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // TRIGGERBASEDLINEARIZATION_H

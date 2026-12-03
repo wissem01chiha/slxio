@@ -2,55 +2,55 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-CompareToConstant::CompareToConstant()
-{
-}
+    CompareToConstant::CompareToConstant()
+    {
+    }
 
-CompareToConstant::~CompareToConstant()
-{
-}
+    CompareToConstant::~CompareToConstant()
+    {
+    }
 
-const std::string& CompareToConstant::GetRelop() const
-{
-    return m_Relop;
-}
+    const std::string& CompareToConstant::GetRelop() const
+    {
+        return m_Relop;
+    }
 
-void CompareToConstant::SetRelop(const std::string& value)
-{
-    m_Relop = value;
-}
+    void CompareToConstant::SetRelop(const std::string& value)
+    {
+        m_Relop = value;
+    }
 
-const std::string& CompareToConstant::GetConst() const
-{
-    return m_Const;
-}
+    const std::string& CompareToConstant::GetConst() const
+    {
+        return m_Const;
+    }
 
-void CompareToConstant::SetConst(const std::string& value)
-{
-    m_Const = value;
-}
+    void CompareToConstant::SetConst(const std::string& value)
+    {
+        m_Const = value;
+    }
 
-const std::string& CompareToConstant::GetOutdatatypestr() const
-{
-    return m_Outdatatypestr;
-}
+    const std::string& CompareToConstant::GetOutdatatypestr() const
+    {
+        return m_Outdatatypestr;
+    }
 
-void CompareToConstant::SetOutdatatypestr(const std::string& value)
-{
-    m_Outdatatypestr = value;
-}
+    void CompareToConstant::SetOutdatatypestr(const std::string& value)
+    {
+        m_Outdatatypestr = value;
+    }
 
-const std::string& CompareToConstant::GetZerocross() const
-{
-    return m_Zerocross;
-}
+    const std::string& CompareToConstant::GetZerocross() const
+    {
+        return m_Zerocross;
+    }
 
-void CompareToConstant::SetZerocross(const std::string& value)
-{
-    m_Zerocross = value;
-}
+    void CompareToConstant::SetZerocross(const std::string& value)
+    {
+        m_Zerocross = value;
+    }
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 }; // namespace slxio

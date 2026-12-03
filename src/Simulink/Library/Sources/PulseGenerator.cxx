@@ -2,95 +2,95 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-PulseGenerator::PulseGenerator()
-{
-}
+    PulseGenerator::PulseGenerator()
+    {
+    }
 
-PulseGenerator::~PulseGenerator()
-{
-}
+    PulseGenerator::~PulseGenerator()
+    {
+    }
 
-const std::string& PulseGenerator::GetPulsetype() const
-{
-    return m_Pulsetype;
-}
+    const std::string& PulseGenerator::GetPulsetype() const
+    {
+        return m_Pulsetype;
+    }
 
-void PulseGenerator::SetPulsetype(const std::string& value)
-{
-    m_Pulsetype = value;
-}
+    void PulseGenerator::SetPulsetype(const std::string& value)
+    {
+        m_Pulsetype = value;
+    }
 
-const std::string& PulseGenerator::GetTimesource() const
-{
-    return m_Timesource;
-}
+    const std::string& PulseGenerator::GetTimesource() const
+    {
+        return m_Timesource;
+    }
 
-void PulseGenerator::SetTimesource(const std::string& value)
-{
-    m_Timesource = value;
-}
+    void PulseGenerator::SetTimesource(const std::string& value)
+    {
+        m_Timesource = value;
+    }
 
-const std::string& PulseGenerator::GetAmplitude() const
-{
-    return m_Amplitude;
-}
+    const std::string& PulseGenerator::GetAmplitude() const
+    {
+        return m_Amplitude;
+    }
 
-void PulseGenerator::SetAmplitude(const std::string& value)
-{
-    m_Amplitude = value;
-}
+    void PulseGenerator::SetAmplitude(const std::string& value)
+    {
+        m_Amplitude = value;
+    }
 
-const std::string& PulseGenerator::GetPeriod() const
-{
-    return m_Period;
-}
+    const std::string& PulseGenerator::GetPeriod() const
+    {
+        return m_Period;
+    }
 
-void PulseGenerator::SetPeriod(const std::string& value)
-{
-    m_Period = value;
-}
+    void PulseGenerator::SetPeriod(const std::string& value)
+    {
+        m_Period = value;
+    }
 
-const std::string& PulseGenerator::GetPulsewidth() const
-{
-    return m_Pulsewidth;
-}
+    const std::string& PulseGenerator::GetPulsewidth() const
+    {
+        return m_Pulsewidth;
+    }
 
-void PulseGenerator::SetPulsewidth(const std::string& value)
-{
-    m_Pulsewidth = value;
-}
+    void PulseGenerator::SetPulsewidth(const std::string& value)
+    {
+        m_Pulsewidth = value;
+    }
 
-const std::string& PulseGenerator::GetPhasedelay() const
-{
-    return m_Phasedelay;
-}
+    const std::string& PulseGenerator::GetPhasedelay() const
+    {
+        return m_Phasedelay;
+    }
 
-void PulseGenerator::SetPhasedelay(const std::string& value)
-{
-    m_Phasedelay = value;
-}
+    void PulseGenerator::SetPhasedelay(const std::string& value)
+    {
+        m_Phasedelay = value;
+    }
 
-const std::string& PulseGenerator::GetSampletime() const
-{
-    return m_Sampletime;
-}
+    const std::string& PulseGenerator::GetSampletime() const
+    {
+        return m_Sampletime;
+    }
 
-void PulseGenerator::SetSampletime(const std::string& value)
-{
-    m_Sampletime = value;
-}
+    void PulseGenerator::SetSampletime(const std::string& value)
+    {
+        m_Sampletime = value;
+    }
 
-const std::string& PulseGenerator::GetVectorparams1d() const
-{
-    return m_Vectorparams1d;
-}
+    const std::string& PulseGenerator::GetVectorparams1d() const
+    {
+        return m_Vectorparams1d;
+    }
 
-void PulseGenerator::SetVectorparams1d(const std::string& value)
-{
-    m_Vectorparams1d = value;
-}
+    void PulseGenerator::SetVectorparams1d(const std::string& value)
+    {
+        m_Vectorparams1d = value;
+    }
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 }; // namespace slxio

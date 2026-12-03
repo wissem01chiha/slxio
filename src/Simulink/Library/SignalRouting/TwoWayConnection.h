@@ -13,21 +13,21 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT TwoWayConnection : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    TwoWayConnection();
+    class SLXIO_APIEXPORT TwoWayConnection : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        TwoWayConnection();
 
-    /** Default Destructor */
-    ~TwoWayConnection();
+        /** Default Destructor */
+        ~TwoWayConnection();
 
-private:
-};
+    private:
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // TWOWAYCONNECTION_H

@@ -12,6 +12,7 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
+add_subdirectory(Core)
 add_subdirectory(System)
 add_subdirectory(Archive)
 add_subdirectory(Color)

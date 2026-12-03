@@ -13,25 +13,25 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT ManualVariantSink : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    ManualVariantSink();
+    class SLXIO_APIEXPORT ManualVariantSink : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        ManualVariantSink();
 
-    /** Default Destructor */
-    ~ManualVariantSink();
+        /** Default Destructor */
+        ~ManualVariantSink();
 
-    const std::string& GetNumchoices() const;
-    void SetNumchoices(const std::string& value);
+        const std::string& GetNumchoices() const;
+        void SetNumchoices(const std::string& value);
 
-private:
-    std::string m_Numchoices;
-};
+    private:
+        std::string m_Numchoices;
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // MANUALVARIANTSINK_H

@@ -12,7 +12,6 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-add_module(Color Color.cpp)
-module_link_libraries(Color Core)
-
+add_internal_module(CommonColor)
+module_link_libraries(CommonColor CommonCore)
 add_subdirectory(Tests)

@@ -1,0 +1,7 @@
+{
+  "name": "slxio",
+  "version": "0.1.0",
+  "description": "SIMULINK SLX File I/O Library",
+  "homepage": "https://github.com/wissem01chiha/slxio",
+  "license": "Apache-2.0"
+}

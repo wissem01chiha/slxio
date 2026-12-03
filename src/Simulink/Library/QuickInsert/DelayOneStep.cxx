@@ -2,195 +2,195 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-DelayOneStep::DelayOneStep()
-{
-}
+    DelayOneStep::DelayOneStep()
+    {
+    }
 
-DelayOneStep::~DelayOneStep()
-{
-}
+    DelayOneStep::~DelayOneStep()
+    {
+    }
 
-const std::string& DelayOneStep::GetDelaylengthsource() const
-{
-    return m_Delaylengthsource;
-}
+    const std::string& DelayOneStep::GetDelaylengthsource() const
+    {
+        return m_Delaylengthsource;
+    }
 
-void DelayOneStep::SetDelaylengthsource(const std::string& value)
-{
-    m_Delaylengthsource = value;
-}
+    void DelayOneStep::SetDelaylengthsource(const std::string& value)
+    {
+        m_Delaylengthsource = value;
+    }
 
-const std::string& DelayOneStep::GetDelaylength() const
-{
-    return m_Delaylength;
-}
+    const std::string& DelayOneStep::GetDelaylength() const
+    {
+        return m_Delaylength;
+    }
 
-void DelayOneStep::SetDelaylength(const std::string& value)
-{
-    m_Delaylength = value;
-}
+    void DelayOneStep::SetDelaylength(const std::string& value)
+    {
+        m_Delaylength = value;
+    }
 
-const std::string& DelayOneStep::GetDelaylengthupperlimit() const
-{
-    return m_Delaylengthupperlimit;
-}
+    const std::string& DelayOneStep::GetDelaylengthupperlimit() const
+    {
+        return m_Delaylengthupperlimit;
+    }
 
-void DelayOneStep::SetDelaylengthupperlimit(const std::string& value)
-{
-    m_Delaylengthupperlimit = value;
-}
+    void DelayOneStep::SetDelaylengthupperlimit(const std::string& value)
+    {
+        m_Delaylengthupperlimit = value;
+    }
 
-const std::string& DelayOneStep::GetInitialconditionsource() const
-{
-    return m_Initialconditionsource;
-}
+    const std::string& DelayOneStep::GetInitialconditionsource() const
+    {
+        return m_Initialconditionsource;
+    }
 
-void DelayOneStep::SetInitialconditionsource(const std::string& value)
-{
-    m_Initialconditionsource = value;
-}
+    void DelayOneStep::SetInitialconditionsource(const std::string& value)
+    {
+        m_Initialconditionsource = value;
+    }
 
-const std::string& DelayOneStep::GetInitialcondition() const
-{
-    return m_Initialcondition;
-}
+    const std::string& DelayOneStep::GetInitialcondition() const
+    {
+        return m_Initialcondition;
+    }
 
-void DelayOneStep::SetInitialcondition(const std::string& value)
-{
-    m_Initialcondition = value;
-}
+    void DelayOneStep::SetInitialcondition(const std::string& value)
+    {
+        m_Initialcondition = value;
+    }
 
-const std::string& DelayOneStep::GetExternalreset() const
-{
-    return m_Externalreset;
-}
+    const std::string& DelayOneStep::GetExternalreset() const
+    {
+        return m_Externalreset;
+    }
 
-void DelayOneStep::SetExternalreset(const std::string& value)
-{
-    m_Externalreset = value;
-}
+    void DelayOneStep::SetExternalreset(const std::string& value)
+    {
+        m_Externalreset = value;
+    }
 
-const std::string& DelayOneStep::GetShowenableport() const
-{
-    return m_Showenableport;
-}
+    const std::string& DelayOneStep::GetShowenableport() const
+    {
+        return m_Showenableport;
+    }
 
-void DelayOneStep::SetShowenableport(const std::string& value)
-{
-    m_Showenableport = value;
-}
+    void DelayOneStep::SetShowenableport(const std::string& value)
+    {
+        m_Showenableport = value;
+    }
 
-const std::string& DelayOneStep::GetPreventdirectfeedthrough() const
-{
-    return m_Preventdirectfeedthrough;
-}
+    const std::string& DelayOneStep::GetPreventdirectfeedthrough() const
+    {
+        return m_Preventdirectfeedthrough;
+    }
 
-void DelayOneStep::SetPreventdirectfeedthrough(const std::string& value)
-{
-    m_Preventdirectfeedthrough = value;
-}
+    void DelayOneStep::SetPreventdirectfeedthrough(const std::string& value)
+    {
+        m_Preventdirectfeedthrough = value;
+    }
 
-const std::string& DelayOneStep::GetDiagnosticfordelaylength() const
-{
-    return m_Diagnosticfordelaylength;
-}
+    const std::string& DelayOneStep::GetDiagnosticfordelaylength() const
+    {
+        return m_Diagnosticfordelaylength;
+    }
 
-void DelayOneStep::SetDiagnosticfordelaylength(const std::string& value)
-{
-    m_Diagnosticfordelaylength = value;
-}
+    void DelayOneStep::SetDiagnosticfordelaylength(const std::string& value)
+    {
+        m_Diagnosticfordelaylength = value;
+    }
 
-const std::string& DelayOneStep::GetRemovedelaylengthcheckingeneratedcode() const
-{
-    return m_Removedelaylengthcheckingeneratedcode;
-}
+    const std::string& DelayOneStep::GetRemovedelaylengthcheckingeneratedcode() const
+    {
+        return m_Removedelaylengthcheckingeneratedcode;
+    }
 
-void DelayOneStep::SetRemovedelaylengthcheckingeneratedcode(const std::string& value)
-{
-    m_Removedelaylengthcheckingeneratedcode = value;
-}
+    void DelayOneStep::SetRemovedelaylengthcheckingeneratedcode(const std::string& value)
+    {
+        m_Removedelaylengthcheckingeneratedcode = value;
+    }
 
-const std::string& DelayOneStep::GetInputprocessing() const
-{
-    return m_Inputprocessing;
-}
+    const std::string& DelayOneStep::GetInputprocessing() const
+    {
+        return m_Inputprocessing;
+    }
 
-void DelayOneStep::SetInputprocessing(const std::string& value)
-{
-    m_Inputprocessing = value;
-}
+    void DelayOneStep::SetInputprocessing(const std::string& value)
+    {
+        m_Inputprocessing = value;
+    }
 
-const std::string& DelayOneStep::GetUsecircularbuffer() const
-{
-    return m_Usecircularbuffer;
-}
+    const std::string& DelayOneStep::GetUsecircularbuffer() const
+    {
+        return m_Usecircularbuffer;
+    }
 
-void DelayOneStep::SetUsecircularbuffer(const std::string& value)
-{
-    m_Usecircularbuffer = value;
-}
+    void DelayOneStep::SetUsecircularbuffer(const std::string& value)
+    {
+        m_Usecircularbuffer = value;
+    }
 
-const std::string& DelayOneStep::GetSampletime() const
-{
-    return m_Sampletime;
-}
+    const std::string& DelayOneStep::GetSampletime() const
+    {
+        return m_Sampletime;
+    }
 
-void DelayOneStep::SetSampletime(const std::string& value)
-{
-    m_Sampletime = value;
-}
+    void DelayOneStep::SetSampletime(const std::string& value)
+    {
+        m_Sampletime = value;
+    }
 
-const std::string& DelayOneStep::GetStatename() const
-{
-    return m_Statename;
-}
+    const std::string& DelayOneStep::GetStatename() const
+    {
+        return m_Statename;
+    }
 
-void DelayOneStep::SetStatename(const std::string& value)
-{
-    m_Statename = value;
-}
+    void DelayOneStep::SetStatename(const std::string& value)
+    {
+        m_Statename = value;
+    }
 
-const std::string& DelayOneStep::GetStatemustresolvetosignalobject() const
-{
-    return m_Statemustresolvetosignalobject;
-}
+    const std::string& DelayOneStep::GetStatemustresolvetosignalobject() const
+    {
+        return m_Statemustresolvetosignalobject;
+    }
 
-void DelayOneStep::SetStatemustresolvetosignalobject(const std::string& value)
-{
-    m_Statemustresolvetosignalobject = value;
-}
+    void DelayOneStep::SetStatemustresolvetosignalobject(const std::string& value)
+    {
+        m_Statemustresolvetosignalobject = value;
+    }
 
-const std::string& DelayOneStep::GetStatesignalobject() const
-{
-    return m_Statesignalobject;
-}
+    const std::string& DelayOneStep::GetStatesignalobject() const
+    {
+        return m_Statesignalobject;
+    }
 
-void DelayOneStep::SetStatesignalobject(const std::string& value)
-{
-    m_Statesignalobject = value;
-}
+    void DelayOneStep::SetStatesignalobject(const std::string& value)
+    {
+        m_Statesignalobject = value;
+    }
 
-const std::string& DelayOneStep::GetStatestorageclass() const
-{
-    return m_Statestorageclass;
-}
+    const std::string& DelayOneStep::GetStatestorageclass() const
+    {
+        return m_Statestorageclass;
+    }
 
-void DelayOneStep::SetStatestorageclass(const std::string& value)
-{
-    m_Statestorageclass = value;
-}
+    void DelayOneStep::SetStatestorageclass(const std::string& value)
+    {
+        m_Statestorageclass = value;
+    }
 
-const std::string& DelayOneStep::GetCodegenstatestoragetypequalifier() const
-{
-    return m_Codegenstatestoragetypequalifier;
-}
+    const std::string& DelayOneStep::GetCodegenstatestoragetypequalifier() const
+    {
+        return m_Codegenstatestoragetypequalifier;
+    }
 
-void DelayOneStep::SetCodegenstatestoragetypequalifier(const std::string& value)
-{
-    m_Codegenstatestoragetypequalifier = value;
-}
+    void DelayOneStep::SetCodegenstatestoragetypequalifier(const std::string& value)
+    {
+        m_Codegenstatestoragetypequalifier = value;
+    }
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 }; // namespace slxio

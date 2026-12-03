@@ -24,6 +24,16 @@ endif()
 
 add_subdirectory(src)
 
+if(SLXIO_STATIC_LIBS)
+  set(ZLIB ZLIB::ZLIBSTATIC)
+else()
+  set(ZLIB ZLIB::ZLIB)
+endif()
+
+set(ZLIB_BUILD_SHARED ${ZLIB_BUILD_SHARED} PARENT_SCOPE)
+set(ZLIB_BUILD_STATIC ${ZLIB_BUILD_STATIC} PARENT_SCOPE)
+set(ZLIB ${ZLIB} PARENT_SCOPE)
+
 if(ZLIB_BUILD_STATIC)
   export(TARGETS zlibstatic FILE ZLIBTargets.cmake)
 endif()

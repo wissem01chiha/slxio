@@ -2,35 +2,35 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-MinmaxRunningResettable::MinmaxRunningResettable()
-{
-}
+    MinmaxRunningResettable::MinmaxRunningResettable()
+    {
+    }
 
-MinmaxRunningResettable::~MinmaxRunningResettable()
-{
-}
+    MinmaxRunningResettable::~MinmaxRunningResettable()
+    {
+    }
 
-const std::string& MinmaxRunningResettable::GetFunction() const
-{
-    return m_Function;
-}
+    const std::string& MinmaxRunningResettable::GetFunction() const
+    {
+        return m_Function;
+    }
 
-void MinmaxRunningResettable::SetFunction(const std::string& value)
-{
-    m_Function = value;
-}
+    void MinmaxRunningResettable::SetFunction(const std::string& value)
+    {
+        m_Function = value;
+    }
 
-const std::string& MinmaxRunningResettable::GetVinit() const
-{
-    return m_Vinit;
-}
+    const std::string& MinmaxRunningResettable::GetVinit() const
+    {
+        return m_Vinit;
+    }
 
-void MinmaxRunningResettable::SetVinit(const std::string& value)
-{
-    m_Vinit = value;
-}
+    void MinmaxRunningResettable::SetVinit(const std::string& value)
+    {
+        m_Vinit = value;
+    }
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 }; // namespace slxio

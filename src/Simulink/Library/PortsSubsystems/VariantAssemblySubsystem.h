@@ -13,21 +13,22 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT VariantAssemblySubsystem : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    VariantAssemblySubsystem();
+    class SLXIO_APIEXPORT VariantAssemblySubsystem : public IBlockParameters,
+                                                     public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        VariantAssemblySubsystem();
 
-    /** Default Destructor */
-    ~VariantAssemblySubsystem();
+        /** Default Destructor */
+        ~VariantAssemblySubsystem();
 
-private:
-};
+    private:
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // VARIANTASSEMBLYSUBSYSTEM_H

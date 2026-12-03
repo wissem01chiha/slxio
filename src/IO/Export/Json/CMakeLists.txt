@@ -12,5 +12,7 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-add_module(IOExportJson)
+add_internal_module(IOExportJson)
+module_link_libraries(IOExportJson IOExportCommon SimulinkConfiguration
+                      SimulinkCore)
 add_subdirectory(Tests)

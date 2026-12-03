@@ -39,8 +39,7 @@ namespace slxio
         CHECK(output->GetDimension() == "1*1");
         REQUIRE(output->GetChildren().size() == 1);
 
-        auto object =
-            std::dynamic_pointer_cast<SimulinkObject>(output->GetChildren().front());
+        auto object = std::dynamic_pointer_cast<SimulinkObject>(output->GetChildren().front());
         REQUIRE(object != nullptr);
         CHECK(object->GetIndex() == "6");
         CHECK(object->GetName() == "item");
@@ -75,7 +74,7 @@ namespace slxio
         REQUIRE(result.m_error == ErrorCode::Ok);
         auto output = std::dynamic_pointer_cast<SimulinkArray>(result.m_output);
         REQUIRE(output != nullptr);
-    
+
         CHECK(output->GetChildren().empty());
     }
 

@@ -13,21 +13,21 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT AtomicSubsystem : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    AtomicSubsystem();
+    class SLXIO_APIEXPORT AtomicSubsystem : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        AtomicSubsystem();
 
-    /** Default Destructor */
-    ~AtomicSubsystem();
+        /** Default Destructor */
+        ~AtomicSubsystem();
 
-private:
-};
+    private:
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // ATOMICSUBSYSTEM_H

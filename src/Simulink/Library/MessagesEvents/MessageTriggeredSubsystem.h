@@ -13,21 +13,22 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT MessageTriggeredSubsystem : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    MessageTriggeredSubsystem();
+    class SLXIO_APIEXPORT MessageTriggeredSubsystem : public IBlockParameters,
+                                                      public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        MessageTriggeredSubsystem();
 
-    /** Default Destructor */
-    ~MessageTriggeredSubsystem();
+        /** Default Destructor */
+        ~MessageTriggeredSubsystem();
 
-private:
-};
+    private:
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // MESSAGETRIGGEREDSUBSYSTEM_H

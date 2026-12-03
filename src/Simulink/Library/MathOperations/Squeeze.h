@@ -13,21 +13,21 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT Squeeze : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    Squeeze();
+    class SLXIO_APIEXPORT Squeeze : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        Squeeze();
 
-    /** Default Destructor */
-    ~Squeeze();
+        /** Default Destructor */
+        ~Squeeze();
 
-private:
-};
+    private:
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // SQUEEZE_H

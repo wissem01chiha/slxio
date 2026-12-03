@@ -13,21 +13,22 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT ArrayProcessingSubsystem : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    ArrayProcessingSubsystem();
+    class SLXIO_APIEXPORT ArrayProcessingSubsystem : public IBlockParameters,
+                                                     public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        ArrayProcessingSubsystem();
 
-    /** Default Destructor */
-    ~ArrayProcessingSubsystem();
+        /** Default Destructor */
+        ~ArrayProcessingSubsystem();
 
-private:
-};
+    private:
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // ARRAYPROCESSINGSUBSYSTEM_H

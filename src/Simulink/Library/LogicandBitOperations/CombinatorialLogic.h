@@ -13,30 +13,30 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT CombinatorialLogic : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    CombinatorialLogic();
+    class SLXIO_APIEXPORT CombinatorialLogic : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        CombinatorialLogic();
 
-    /** Default Destructor */
-    ~CombinatorialLogic();
+        /** Default Destructor */
+        ~CombinatorialLogic();
 
-    const std::string& GetTruthtable() const;
-    void SetTruthtable(const std::string& value);
+        const std::string& GetTruthtable() const;
+        void SetTruthtable(const std::string& value);
 
-    const std::string& GetSampletime() const;
-    void SetSampletime(const std::string& value);
+        const std::string& GetSampletime() const;
+        void SetSampletime(const std::string& value);
 
-private:
-    std::string m_Truthtable;
+    private:
+        std::string m_Truthtable;
 
-    std::string m_Sampletime;
-};
+        std::string m_Sampletime;
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // COMBINATORIALLOGIC_H

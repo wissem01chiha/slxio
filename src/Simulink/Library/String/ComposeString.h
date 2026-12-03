@@ -13,30 +13,30 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT ComposeString : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    ComposeString();
+    class SLXIO_APIEXPORT ComposeString : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        ComposeString();
 
-    /** Default Destructor */
-    ~ComposeString();
+        /** Default Destructor */
+        ~ComposeString();
 
-    const std::string& GetFormat() const;
-    void SetFormat(const std::string& value);
+        const std::string& GetFormat() const;
+        void SetFormat(const std::string& value);
 
-    const std::string& GetOutdatatypestr() const;
-    void SetOutdatatypestr(const std::string& value);
+        const std::string& GetOutdatatypestr() const;
+        void SetOutdatatypestr(const std::string& value);
 
-private:
-    std::string m_Format;
+    private:
+        std::string m_Format;
 
-    std::string m_Outdatatypestr;
-};
+        std::string m_Outdatatypestr;
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // COMPOSESTRING_H

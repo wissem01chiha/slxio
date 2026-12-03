@@ -2,25 +2,25 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-Ishermitian::Ishermitian()
-{
-}
+    Ishermitian::Ishermitian()
+    {
+    }
 
-Ishermitian::~Ishermitian()
-{
-}
+    Ishermitian::~Ishermitian()
+    {
+    }
 
-const std::string& Ishermitian::GetMode() const
-{
-    return m_Mode;
-}
+    const std::string& Ishermitian::GetMode() const
+    {
+        return m_Mode;
+    }
 
-void Ishermitian::SetMode(const std::string& value)
-{
-    m_Mode = value;
-}
+    void Ishermitian::SetMode(const std::string& value)
+    {
+        m_Mode = value;
+    }
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 }; // namespace slxio

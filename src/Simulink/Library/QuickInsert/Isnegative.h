@@ -13,35 +13,35 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT Isnegative : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    Isnegative();
+    class SLXIO_APIEXPORT Isnegative : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        Isnegative();
 
-    /** Default Destructor */
-    ~Isnegative();
+        /** Default Destructor */
+        ~Isnegative();
 
-    const std::string& GetRelop() const;
-    void SetRelop(const std::string& value);
+        const std::string& GetRelop() const;
+        void SetRelop(const std::string& value);
 
-    const std::string& GetOutdatatypestr() const;
-    void SetOutdatatypestr(const std::string& value);
+        const std::string& GetOutdatatypestr() const;
+        void SetOutdatatypestr(const std::string& value);
 
-    const std::string& GetZerocross() const;
-    void SetZerocross(const std::string& value);
+        const std::string& GetZerocross() const;
+        void SetZerocross(const std::string& value);
 
-private:
-    std::string m_Relop;
+    private:
+        std::string m_Relop;
 
-    std::string m_Outdatatypestr;
+        std::string m_Outdatatypestr;
 
-    std::string m_Zerocross;
-};
+        std::string m_Zerocross;
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // ISNEGATIVE_H

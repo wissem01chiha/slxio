@@ -13,21 +13,21 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT DecrementStoredInteger : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    DecrementStoredInteger();
+    class SLXIO_APIEXPORT DecrementStoredInteger : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        DecrementStoredInteger();
 
-    /** Default Destructor */
-    ~DecrementStoredInteger();
+        /** Default Destructor */
+        ~DecrementStoredInteger();
 
-private:
-};
+    private:
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // DECREMENTSTOREDINTEGER_H

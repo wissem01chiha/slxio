@@ -13,21 +13,21 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT DataTypeScalingStrip : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    DataTypeScalingStrip();
+    class SLXIO_APIEXPORT DataTypeScalingStrip : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        DataTypeScalingStrip();
 
-    /** Default Destructor */
-    ~DataTypeScalingStrip();
+        /** Default Destructor */
+        ~DataTypeScalingStrip();
 
-private:
-};
+    private:
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // DATATYPESCALINGSTRIP_H

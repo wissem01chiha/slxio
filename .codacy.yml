@@ -1,4 +1,4 @@
 ---
 exclude_paths:
-  - "src/3rdparty/**"
-  - "**/test/**"
+  - "src/ThirdParty/**"
+  - "**/Tests/**"

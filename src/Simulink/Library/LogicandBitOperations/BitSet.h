@@ -13,25 +13,25 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT BitSet : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    BitSet();
+    class SLXIO_APIEXPORT BitSet : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        BitSet();
 
-    /** Default Destructor */
-    ~BitSet();
+        /** Default Destructor */
+        ~BitSet();
 
-    const std::string& GetIbit() const;
-    void SetIbit(const std::string& value);
+        const std::string& GetIbit() const;
+        void SetIbit(const std::string& value);
 
-private:
-    std::string m_Ibit;
-};
+    private:
+        std::string m_Ibit;
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // BITSET_H

@@ -1,4 +1,4 @@
-#include "Public.h"
+#include "Common.h"
 #include "SimulinkModelInfo.h"
 #include <doctest.h>
 

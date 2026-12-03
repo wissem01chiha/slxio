@@ -13,35 +13,35 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT Goto : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    Goto();
+    class SLXIO_APIEXPORT Goto : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        Goto();
 
-    /** Default Destructor */
-    ~Goto();
+        /** Default Destructor */
+        ~Goto();
 
-    const std::string& GetGototag() const;
-    void SetGototag(const std::string& value);
+        const std::string& GetGototag() const;
+        void SetGototag(const std::string& value);
 
-    const std::string& GetIcondisplay() const;
-    void SetIcondisplay(const std::string& value);
+        const std::string& GetIcondisplay() const;
+        void SetIcondisplay(const std::string& value);
 
-    const std::string& GetTagvisibility() const;
-    void SetTagvisibility(const std::string& value);
+        const std::string& GetTagvisibility() const;
+        void SetTagvisibility(const std::string& value);
 
-private:
-    std::string m_Gototag;
+    private:
+        std::string m_Gototag;
 
-    std::string m_Icondisplay;
+        std::string m_Icondisplay;
 
-    std::string m_Tagvisibility;
-};
+        std::string m_Tagvisibility;
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // GOTO_H

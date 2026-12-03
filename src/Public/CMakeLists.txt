@@ -12,28 +12,17 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-add_module(
-  Public
-  AddAnnotation.cpp
-  Gcbh.cpp
-  GetSimulinkBlockHandle.cpp
-  LoadSystem.cpp
-  ModelInfo.cpp
-  NewSystem.cpp
-  OpenSystem.cpp
-  GetDescription.cpp
-  GetCallbackAnnotation.cpp
-  GetCurrentAnnotation.cpp)
+add_internal_module(Public)
 module_link_libraries(
   Public
-  Core
-  Archive
-  System
-  Import
+  CommonCore
+  CommonArchive
+  CommonSystem
+  IOImportCommon
+  IOImportMDL
   SimulinkCore
   SimulinkMisc
   SimulinkConfiguration
   SimulinkAnnotation
   SimulinkStateflow)
-
 add_subdirectory(Tests)

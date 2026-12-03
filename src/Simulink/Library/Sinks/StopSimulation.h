@@ -13,21 +13,21 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT StopSimulation : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    StopSimulation();
+    class SLXIO_APIEXPORT StopSimulation : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        StopSimulation();
 
-    /** Default Destructor */
-    ~StopSimulation();
+        /** Default Destructor */
+        ~StopSimulation();
 
-private:
-};
+    private:
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // STOPSIMULATION_H

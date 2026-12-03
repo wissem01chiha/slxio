@@ -13,30 +13,30 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT Level2MatlabSFunction : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    Level2MatlabSFunction();
+    class SLXIO_APIEXPORT Level2MatlabSFunction : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        Level2MatlabSFunction();
 
-    /** Default Destructor */
-    ~Level2MatlabSFunction();
+        /** Default Destructor */
+        ~Level2MatlabSFunction();
 
-    const std::string& GetFunctionname() const;
-    void SetFunctionname(const std::string& value);
+        const std::string& GetFunctionname() const;
+        void SetFunctionname(const std::string& value);
 
-    const std::string& GetParameters() const;
-    void SetParameters(const std::string& value);
+        const std::string& GetParameters() const;
+        void SetParameters(const std::string& value);
 
-private:
-    std::string m_Functionname;
+    private:
+        std::string m_Functionname;
 
-    std::string m_Parameters;
-};
+        std::string m_Parameters;
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // LEVEL2MATLABSFUNCTION_H

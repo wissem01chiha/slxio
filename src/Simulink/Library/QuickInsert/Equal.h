@@ -13,50 +13,50 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT Equal : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    Equal();
+    class SLXIO_APIEXPORT Equal : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        Equal();
 
-    /** Default Destructor */
-    ~Equal();
+        /** Default Destructor */
+        ~Equal();
 
-    const std::string& GetOperator() const;
-    void SetOperator(const std::string& value);
+        const std::string& GetOperator() const;
+        void SetOperator(const std::string& value);
 
-    const std::string& GetInputsamedt() const;
-    void SetInputsamedt(const std::string& value);
+        const std::string& GetInputsamedt() const;
+        void SetInputsamedt(const std::string& value);
 
-    const std::string& GetOutdatatypestr() const;
-    void SetOutdatatypestr(const std::string& value);
+        const std::string& GetOutdatatypestr() const;
+        void SetOutdatatypestr(const std::string& value);
 
-    const std::string& GetZerocross() const;
-    void SetZerocross(const std::string& value);
+        const std::string& GetZerocross() const;
+        void SetZerocross(const std::string& value);
 
-    const std::string& GetSampletime() const;
-    void SetSampletime(const std::string& value);
+        const std::string& GetSampletime() const;
+        void SetSampletime(const std::string& value);
 
-    const std::string& GetRndmeth() const;
-    void SetRndmeth(const std::string& value);
+        const std::string& GetRndmeth() const;
+        void SetRndmeth(const std::string& value);
 
-private:
-    std::string m_Operator;
+    private:
+        std::string m_Operator;
 
-    std::string m_Inputsamedt;
+        std::string m_Inputsamedt;
 
-    std::string m_Outdatatypestr;
+        std::string m_Outdatatypestr;
 
-    std::string m_Zerocross;
+        std::string m_Zerocross;
 
-    std::string m_Sampletime;
+        std::string m_Sampletime;
 
-    std::string m_Rndmeth;
-};
+        std::string m_Rndmeth;
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // EQUAL_H

@@ -2,25 +2,25 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-UnitConversion::UnitConversion()
-{
-}
+    UnitConversion::UnitConversion()
+    {
+    }
 
-UnitConversion::~UnitConversion()
-{
-}
+    UnitConversion::~UnitConversion()
+    {
+    }
 
-const std::string& UnitConversion::GetOutputtype() const
-{
-    return m_Outputtype;
-}
+    const std::string& UnitConversion::GetOutputtype() const
+    {
+        return m_Outputtype;
+    }
 
-void UnitConversion::SetOutputtype(const std::string& value)
-{
-    m_Outputtype = value;
-}
+    void UnitConversion::SetOutputtype(const std::string& value)
+    {
+        m_Outputtype = value;
+    }
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 }; // namespace slxio

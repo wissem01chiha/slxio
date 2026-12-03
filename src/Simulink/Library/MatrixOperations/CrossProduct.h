@@ -13,21 +13,21 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT CrossProduct : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    CrossProduct();
+    class SLXIO_APIEXPORT CrossProduct : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        CrossProduct();
 
-    /** Default Destructor */
-    ~CrossProduct();
+        /** Default Destructor */
+        ~CrossProduct();
 
-private:
-};
+    private:
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // CROSSPRODUCT_H

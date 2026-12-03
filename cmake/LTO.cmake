@@ -12,7 +12,7 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-# check if IPO is supported by the compiler for LTO note replace with
+# Check if IPO is supported by the compiler for LTO note replace with
 # CheckIPOSupported starting from CMake 3.9
 # https://cmake.org/cmake/help/latest/module/CheckIPOSupported.html
 if(SLXIO_LTO)

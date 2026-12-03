@@ -32,6 +32,7 @@ namespace slxio
 
     SimulinkBlock::SimulinkBlock(const SimulinkBlock& origBlock)
     {
+        m_index = origBlock.m_index;
         m_type = origBlock.m_type;
         m_category = origBlock.m_category;
         m_annotations = origBlock.m_annotations;
@@ -92,7 +93,7 @@ namespace slxio
         {
             return ErrorCode::BlockAlreadyExists;
         }
-        m_subBlocks[subBlock.GetIndex()] = subBlock;
+        m_subBlocks[subBlock.GetIndex()] = std::make_shared<SimulinkBlock>(subBlock);
         return ErrorCode::Ok;
     }
 

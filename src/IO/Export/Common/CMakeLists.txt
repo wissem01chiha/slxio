@@ -13,3 +13,4 @@
 # the License.
 
 add_internal_module(IOExportCommon)
+module_link_libraries(IOExportCommon CommonCore SimulinkCore)

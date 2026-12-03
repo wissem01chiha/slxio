@@ -13,21 +13,21 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT DecrementRealWorld : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    DecrementRealWorld();
+    class SLXIO_APIEXPORT DecrementRealWorld : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        DecrementRealWorld();
 
-    /** Default Destructor */
-    ~DecrementRealWorld();
+        /** Default Destructor */
+        ~DecrementRealWorld();
 
-private:
-};
+    private:
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // DECREMENTREALWORLD_H

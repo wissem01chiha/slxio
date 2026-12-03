@@ -12,20 +12,8 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-add_module(
-  SimulinkStateflow
-  StateflowElementBase.cpp
-  StateflowNodeBase.cpp
-  StateflowTransition.cpp
-  StateflowEvent.cpp
-  StateflowBlock.cpp
-  StateflowChart.cpp
-  StateflowJunction.cpp
-  StateflowState.cpp
-  StateflowTarget.cpp
-  StateflowMachine.cpp
-  StateflowBlock.cpp)
-module_link_libraries(SimulinkStateflow Core SimulinkMisc SimulinkConfiguration
-                      SimulinkAnnotation)
+add_internal_module(SimulinkStateflow)
+module_link_libraries(SimulinkStateflow SimulinkCommon CommonCore SimulinkMisc
+                      SimulinkConfiguration SimulinkAnnotation)
 
 add_subdirectory(Tests)

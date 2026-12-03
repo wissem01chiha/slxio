@@ -13,25 +13,25 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT StringToSingle : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    StringToSingle();
+    class SLXIO_APIEXPORT StringToSingle : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        StringToSingle();
 
-    /** Default Destructor */
-    ~StringToSingle();
+        /** Default Destructor */
+        ~StringToSingle();
 
-    const std::string& GetFormat() const;
-    void SetFormat(const std::string& value);
+        const std::string& GetFormat() const;
+        void SetFormat(const std::string& value);
 
-private:
-    std::string m_Format;
-};
+    private:
+        std::string m_Format;
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // STRINGTOSINGLE_H

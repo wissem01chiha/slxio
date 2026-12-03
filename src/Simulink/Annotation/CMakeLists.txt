@@ -12,9 +12,6 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-add_module(
-  SimulinkAnnotation SimulinkAnnotation.cpp SimulinkAnnotationCollection.cpp
-  SimulinkAnnotationStyle.cpp SimulinkColor.cpp)
-module_link_libraries(SimulinkAnnotation Core SimulinkLayout)
-
+add_internal_module(SimulinkAnnotation)
+module_link_libraries(SimulinkAnnotation CommonCore SimulinkLayout)
 add_subdirectory(Tests)

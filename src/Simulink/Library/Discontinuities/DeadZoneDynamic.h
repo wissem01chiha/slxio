@@ -13,21 +13,21 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT DeadZoneDynamic : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    DeadZoneDynamic();
+    class SLXIO_APIEXPORT DeadZoneDynamic : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        DeadZoneDynamic();
 
-    /** Default Destructor */
-    ~DeadZoneDynamic();
+        /** Default Destructor */
+        ~DeadZoneDynamic();
 
-private:
-};
+    private:
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // DEADZONEDYNAMIC_H

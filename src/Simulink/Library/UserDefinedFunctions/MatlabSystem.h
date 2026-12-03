@@ -13,25 +13,25 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT MatlabSystem : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    MatlabSystem();
+    class SLXIO_APIEXPORT MatlabSystem : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        MatlabSystem();
 
-    /** Default Destructor */
-    ~MatlabSystem();
+        /** Default Destructor */
+        ~MatlabSystem();
 
-    const std::string& GetSystem() const;
-    void SetSystem(const std::string& value);
+        const std::string& GetSystem() const;
+        void SetSystem(const std::string& value);
 
-private:
-    std::string m_System;
-};
+    private:
+        std::string m_System;
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // MATLABSYSTEM_H

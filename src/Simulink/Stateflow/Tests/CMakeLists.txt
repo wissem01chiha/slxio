@@ -13,8 +13,5 @@
 # the License.
 
 add_internal_tests(
-  SimulinkStateflow
-  TestStateflowNodebase.cpp
-  TestStateflowChart.cpp
-  TestStateflowEvent.cpp
-  TestStateflowState.cpp)
+  SimulinkStateflow TestStateflowNodebase.cpp TestStateflowChart.cpp
+  TestStateflowEvent.cpp TestStateflowState.cpp)

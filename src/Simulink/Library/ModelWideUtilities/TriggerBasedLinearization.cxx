@@ -2,35 +2,35 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-TriggerBasedLinearization::TriggerBasedLinearization()
-{
-}
+    TriggerBasedLinearization::TriggerBasedLinearization()
+    {
+    }
 
-TriggerBasedLinearization::~TriggerBasedLinearization()
-{
-}
+    TriggerBasedLinearization::~TriggerBasedLinearization()
+    {
+    }
 
-const std::string& TriggerBasedLinearization::GetTriggertype() const
-{
-    return m_Triggertype;
-}
+    const std::string& TriggerBasedLinearization::GetTriggertype() const
+    {
+        return m_Triggertype;
+    }
 
-void TriggerBasedLinearization::SetTriggertype(const std::string& value)
-{
-    m_Triggertype = value;
-}
+    void TriggerBasedLinearization::SetTriggertype(const std::string& value)
+    {
+        m_Triggertype = value;
+    }
 
-const std::string& TriggerBasedLinearization::GetSampletime() const
-{
-    return m_Sampletime;
-}
+    const std::string& TriggerBasedLinearization::GetSampletime() const
+    {
+        return m_Sampletime;
+    }
 
-void TriggerBasedLinearization::SetSampletime(const std::string& value)
-{
-    m_Sampletime = value;
-}
+    void TriggerBasedLinearization::SetSampletime(const std::string& value)
+    {
+        m_Sampletime = value;
+    }
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 }; // namespace slxio

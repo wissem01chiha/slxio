@@ -18,10 +18,8 @@ namespace slxio
         BuildResult result = builder.Build(input);
 
         REQUIRE(result.m_error == ErrorCode::Ok);
-        auto output =
-            std::dynamic_pointer_cast<SimulinkConfigSetComponent>(result.m_output);
+        auto output = std::dynamic_pointer_cast<SimulinkConfigSetComponent>(result.m_output);
         REQUIRE(output != nullptr);
-
 
         CHECK(output->GetComponentClassName() == "Simulink.HardwareCC");
         CHECK(output->GetParams().size() == 3);

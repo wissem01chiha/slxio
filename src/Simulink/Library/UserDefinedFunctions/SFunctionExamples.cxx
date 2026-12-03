@@ -2,15 +2,15 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-SFunctionExamples::SFunctionExamples()
-{
-}
+    SFunctionExamples::SFunctionExamples()
+    {
+    }
 
-SFunctionExamples::~SFunctionExamples()
-{
-}
+    SFunctionExamples::~SFunctionExamples()
+    {
+    }
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 }; // namespace slxio

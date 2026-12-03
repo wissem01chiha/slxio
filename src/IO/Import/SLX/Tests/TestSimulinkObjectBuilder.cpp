@@ -42,7 +42,7 @@ namespace slxio
 
         auto count = output->GetParameter("4");
         REQUIRE(count != nullptr);
-        
+
         CHECK(count->GetValue() == "4");
         CHECK(count->GetSimulinkDataType() == SimulinkDataType::UInt32);
 
@@ -55,8 +55,7 @@ namespace slxio
         REQUIRE(nestedParameter != nullptr);
         CHECK(nestedParameter->GetValue() == "child");
 
-        const auto array =
-            std::dynamic_pointer_cast<SimulinkArray>(output->GetChildren()[1]);
+        const auto array = std::dynamic_pointer_cast<SimulinkArray>(output->GetChildren()[1]);
         REQUIRE(array != nullptr);
         REQUIRE(array->GetChildren().size() == 1);
         const auto arrayObject = std::dynamic_pointer_cast<SimulinkObject>(array->GetChildren()[0]);

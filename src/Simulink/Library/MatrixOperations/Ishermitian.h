@@ -13,25 +13,25 @@
 
 namespace slxio
 {
-SLXIO_ABI_NAMESPACE_BEGIN
+    SLXIO_ABI_NAMESPACE_BEGIN
 
-class SLXIO_APIEXPORT Ishermitian : public IBlockParameters, public IBlockProperties
-{
-public:
-    /** Default Constructor */
-    Ishermitian();
+    class SLXIO_APIEXPORT Ishermitian : public IBlockParameters, public IBlockProperties
+    {
+    public:
+        /** Default Constructor */
+        Ishermitian();
 
-    /** Default Destructor */
-    ~Ishermitian();
+        /** Default Destructor */
+        ~Ishermitian();
 
-    const std::string& GetMode() const;
-    void SetMode(const std::string& value);
+        const std::string& GetMode() const;
+        void SetMode(const std::string& value);
 
-private:
-    std::string m_Mode;
-};
+    private:
+        std::string m_Mode;
+    };
 
-SLXIO_ABI_NAMESPACE_END
+    SLXIO_ABI_NAMESPACE_END
 } // namespace slxio
 
 #endif // ISHERMITIAN_H

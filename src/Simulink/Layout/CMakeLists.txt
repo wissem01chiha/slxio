@@ -12,6 +12,7 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-add_module(SimulinkLayout SimulinkPortLayout.cpp SimulinkAnnotationLayout.cpp
-           RectangleLayoutBase.cpp)
-module_link_libraries(SimulinkLayout Core Color Math)
+add_internal_module(SimulinkLayout SimulinkPortLayout.cpp
+                    SimulinkAnnotationLayout.cpp RectangleLayoutBase.cpp)
+module_link_libraries(SimulinkLayout CommonCore CommonColor MathCommon
+                      MathGeometry)

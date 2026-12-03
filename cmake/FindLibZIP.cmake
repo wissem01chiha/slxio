@@ -1,7 +1,6 @@
-#[=======================================================================[.rst:
-FindLibZIP
------------
-#]=======================================================================]
+# 
+# This module try to find libzip library 
+# 
 find_package(ZLIB REQUIRED)
 
 find_path(LIBZIP_INCLUDE_DIR NAMES zip.h)

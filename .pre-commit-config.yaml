@@ -4,4 +4,4 @@ repos:
     hooks:
       - id: clang-format
         args: [--style=file]   
-        exclude: ^src/3rdparty/.*|^build/.*|^documentation/.*|^scripts/.*
+        exclude: ^src/ThirdParty/.*|^build/.*|^docs/.*|^test/.*|^vcpkg/.*

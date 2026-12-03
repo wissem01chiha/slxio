@@ -9,7 +9,7 @@ namespace slxio
         // get the full path to the test data directory data/
         fs::path TestDataDir()
         {
-            return fs::path(__FILE__).parent_path().parent_path() / "archive/data";
+            return fs::path(__FILE__).parent_path().parent_path() / "Tests/data";
         }
 
         fs::path TempDir(const std::string& name)

@@ -1,5 +1,6 @@
-target_sources(SimulinkLibrary
-    PRIVATE
+target_sources(
+  SimulinkLibrary
+  PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/Accumulator.cxx
     ${CMAKE_CURRENT_SOURCE_DIR}/Acos.cxx
     ${CMAKE_CURRENT_SOURCE_DIR}/Acosh.cxx
@@ -135,7 +136,6 @@ target_sources(SimulinkLibrary
     ${CMAKE_CURRENT_SOURCE_DIR}/UserDefinedFunctions.cxx
     ${CMAKE_CURRENT_SOURCE_DIR}/Xor.cxx
     ${CMAKE_CURRENT_SOURCE_DIR}/Zero.cxx
-
     ${CMAKE_CURRENT_SOURCE_DIR}/Accumulator.h
     ${CMAKE_CURRENT_SOURCE_DIR}/Acos.h
     ${CMAKE_CURRENT_SOURCE_DIR}/Acosh.h
@@ -270,5 +270,4 @@ target_sources(SimulinkLibrary
     ${CMAKE_CURRENT_SOURCE_DIR}/Transpose.h
     ${CMAKE_CURRENT_SOURCE_DIR}/UserDefinedFunctions.h
     ${CMAKE_CURRENT_SOURCE_DIR}/Xor.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/Zero.h
-)
+    ${CMAKE_CURRENT_SOURCE_DIR}/Zero.h)
