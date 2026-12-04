@@ -14,3 +14,4 @@
 
 add_internal_tests(IOExportMDL TestMdlfile.cpp TestMdlfilewriter.cpp
                    TestMdlsection.cpp)
+add_internal_tests_data(IOExportMDL data/CAP.mdl)

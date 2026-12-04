@@ -13,3 +13,4 @@
 # the License.
 
 add_internal_tests(CommonArchive TestArchive.cpp TestArchiveInfo.cpp)
+add_internal_tests_data(CommonArchive data/Asset1.zip data/Asset2.zip data/TestAsset1.zip data/TestAsset12.zip data/TestAsset3.slx)

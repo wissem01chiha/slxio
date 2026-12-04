@@ -2,7 +2,7 @@
 
 namespace slxio
 {
-    TEST_CASE("test satteflow state")
+    TEST_CASE("Stateflow state constructor test")
     {
     }
 

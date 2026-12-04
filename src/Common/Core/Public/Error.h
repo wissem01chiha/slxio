@@ -30,6 +30,7 @@ namespace slxio
         InvalidDataType,
         NotImplemented,
         InvalidSimulinkBlock,
+        InvalidOperation,
         InvalidConfigSet,
         LoadGraphicalInterfaceFail,
         LoadCorePropertiesFail,

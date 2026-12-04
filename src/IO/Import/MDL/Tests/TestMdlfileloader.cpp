@@ -4,7 +4,7 @@
 namespace slxio
 {
 
-    TEST_CASE("Mdl file loader loads file return code test")
+    TEST_CASE("MDL file loader loads file return code test")
     {
     }
 } // namespace slxio

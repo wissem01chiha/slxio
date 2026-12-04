@@ -26,9 +26,51 @@ namespace slxio
     {
     }
 
+    SimulinkModel::SimulinkModel(SimulinkModelType type, std::string name)
+        : m_type(type), m_name(name)
+    {
+    }
     std::string SimulinkModel::ToString() const
     {
         std::ostringstream oss;
+        oss << "SimulinkModel[Name=" << m_name << ", OriginId=" << m_originId
+            << ", Type=" << slxio::ToString(m_type);
+
+        oss << ", Blocks=[";
+        bool first = true;
+        for (const auto& block : m_blocks)
+        {
+            if (block != nullptr)
+            {
+                oss << (first ? "" : ", ") << block->ToString();
+                first = false;
+            }
+        }
+        oss << "]";
+
+        oss << ", ConfigSets=[";
+        first = true;
+        for (const auto& config : m_configurations)
+        {
+            if (config != nullptr)
+            {
+                oss << (first ? "" : ", ") << config->GetName();
+                first = false;
+            }
+        }
+        oss << "]";
+
+        oss << ", Parameters=[";
+        first = true;
+        for (const auto& [key, value] : m_parameters)
+        {
+            if (value != nullptr)
+            {
+                oss << (first ? "" : ", ") << key << "=" << value->ToString();
+                first = false;
+            }
+        }
+        oss << "]]";
 
         return oss.str();
     }
@@ -43,19 +85,60 @@ namespace slxio
         return m_children;
     }
 
+    SimulinkParameterPtr SimulinkModel::GetTypeBlockDefaultParameter(SimulinkBlockType type,
+                                                                     std::string name) const
+    {
+        if (name.empty())
+        {
+            return nullptr;
+        }
+        return SimulinkParameterPtr();
+    }
+
+    void SimulinkModel::SetBlockDefaultParameter(std::string name, SimulinkParameter& value)
+    {
+        if (name.empty())
+        {
+            return;
+        }
+        for (auto block : m_blocks)
+        {
+            if (block)
+            {
+                block->SetDefaultParameter(name, value);
+            }
+        }
+    }
+
     std::set<std::string> SimulinkModel::GetBlockDefaultParameterNames() const
     {
-        return std::set<std::string>();
+        std::set<std::string> s;
+        for (auto block : m_blocks)
+        {
+            if (block)
+            {
+                s.insert(block->GetName());
+            }
+        }
+        return s;
     }
 
     std::set<std::string> SimulinkModel::GetBlockDefaultParameterNames(SimulinkBlockType type) const
     {
-        return std::set<std::string>();
+        std::set<std::string> s;
+        for (auto block : m_blocks)
+        {
+            if (block && block->GetType() == type)
+            {
+                s.insert(block->GetName());
+            }
+        }
+        return s;
     }
 
     NODISCARD ErrorCode SimulinkModel::SetParent(const SimulinkBlockPtr parent)
     {
-        return ErrorCode::Ok;
+        return ErrorCode::InvalidOperation;
     }
 
     SimulinkParameterPtr SimulinkModel::GetConfigSetDefaultParameter(std::string name) const
@@ -65,7 +148,7 @@ namespace slxio
 
     StateflowMachinePtr SimulinkModel::GetStateflowMachine() const
     {
-        return StateflowMachinePtr();
+        return m_machine;
     }
 
     SimulinkModelType SimulinkModel::GetModelType() const
@@ -81,6 +164,11 @@ namespace slxio
     std::string SimulinkModel::GetModelName() const
     {
         return m_name;
+    }
+
+    SimulinkModelInfo SimulinkModel::GetInfo() const
+    {
+        return m_info;
     }
 
     SimulinkConfigSetPtr SimulinkModel::GetConfigSet(const std::string& name) const
@@ -158,6 +246,10 @@ namespace slxio
 
     SimulinkParameterPtr SimulinkModel::GetAnnotationDefaultParameter(std::string name) const
     {
+        if (name.empty())
+        {
+            return nullptr;
+        }
         return SimulinkParameterPtr();
     }
 
@@ -168,10 +260,18 @@ namespace slxio
 
     SimulinkBlockPtr SimulinkModel::GetBlock(std::string blockId) const
     {
+        if (blockId.empty())
+        {
+            return nullptr;
+        }
         return SimulinkBlockPtr();
     }
     SimulinkParameterPtr SimulinkModel::GetBlockDefaultParameter(std::string name) const
     {
+        if (name.empty())
+        {
+            return nullptr;
+        }
         return SimulinkParameterPtr();
     }
 }; // namespace slxio

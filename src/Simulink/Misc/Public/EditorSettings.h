@@ -24,7 +24,6 @@ namespace slxio
     {
         std::string m_libraryLinkDisplay;
         std::string m_portDataTypeDisplayFormat;
-
         bool m_sampleTimeColors;
         bool m_sampleTimeAnnotations;
         bool m_wideLines;

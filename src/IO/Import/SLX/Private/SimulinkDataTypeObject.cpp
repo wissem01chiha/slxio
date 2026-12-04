@@ -32,5 +32,4 @@ namespace slxio
         return m_value;
     }
 
-   
 }; // namespace slxio

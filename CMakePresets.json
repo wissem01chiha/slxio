@@ -82,7 +82,8 @@
                 "CMAKE_INSTALL_PREFIX": "${sourceDir}/build/install/${presetName}",
                 "CMAKE_C_COMPILER": "C:/TDM-GCC-64/bin/gcc.exe",
                 "CMAKE_CXX_COMPILER": "C:/TDM-GCC-64/bin/g++.exe",
-                "CMAKE_BUILD_TYPE": "Debug"
+                "CMAKE_BUILD_TYPE": "Debug",
+                "SLXIO_MDL": "ON"
             }
         },
         {

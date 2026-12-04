@@ -2,7 +2,7 @@
 
 namespace slxio
 {
-    TEST_CASE("g")
+    TEST_CASE("Simulink parameter writer test")
     {
     }
 } // namespace slxio

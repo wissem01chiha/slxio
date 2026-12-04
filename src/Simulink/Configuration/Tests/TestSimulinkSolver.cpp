@@ -1,8 +1,9 @@
 #include <doctest.h>
+#include "SimulinkSolver.h"
 
 namespace slxio
 {
-    TEST_CASE("test simulink solver")
+    TEST_CASE("Simulink solver test")
     {
     }
 

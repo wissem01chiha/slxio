@@ -38,10 +38,10 @@ namespace slxio
          * destination ports. A line is considered connected if both the source and
          * destination ports are non-null (set during creation).
          */
-        bool IsConnected();
+        bool IsConnected() const;
 
-        std::shared_ptr<SimulinkInPort> GetSourcePort();
-        std::shared_ptr<SimulinkOutPort> GetDestPort();
+        std::shared_ptr<SimulinkInPort> GetSourcePort() const;
+        std::shared_ptr<SimulinkOutPort> GetDestPort() const;
 
         std::string ToString() const;
 

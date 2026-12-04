@@ -93,7 +93,7 @@ jobs:
           run: cmake --build build --config ${{ matrix.configuration }}
 
         - name: Run Tests
-          run: ctest -C ${{ matrix.configuration }} --output-on-failure --max-width 150
+          run: ctest -C ${{ matrix.configuration }} -j8 --output-on-failure --max-width 150
           working-directory: build
 
         

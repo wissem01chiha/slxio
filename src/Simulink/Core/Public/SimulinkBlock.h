@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CommonPCH.h"
+#include "Compiler.h"
 #include "Error.h"
 #include "SimulinkElement.h"
 #include "SimulinkBlockType.h"
@@ -28,6 +29,9 @@ namespace slxio
     class SimulinkOutPort;
     class SimulinkAnnotation;
     class SimulinkModel;
+    class SimulinkParameter;
+
+    using SimulinkParameterPtr = std::shared_ptr<SimulinkParameter>;
 
     class SimulinkBlock : public SimulinkElement
     {
@@ -40,9 +44,11 @@ namespace slxio
 
         std::shared_ptr<SimulinkModel> GetModel() const override;
 
-        ErrorCode AddSubBlock(const SimulinkBlock& subBlock);
+        NODISCARD ErrorCode AddSubBlock(const SimulinkBlock& subBlock);
 
         virtual ErrorCode SetParent(const std::shared_ptr<SimulinkBlock> parent);
+
+        void SetDefaultParameter(std::string name, SimulinkParameter& value);
 
         /**
          * If this block is of type 'Reference' this returns
@@ -57,11 +63,14 @@ namespace slxio
          */
         std::shared_ptr<SimulinkBlock> GetSubBlock(const std::string& name);
 
+        /**
+         * Returns copies of the direct sub blocks, ordered by block index.
+         * Copies share their own sub blocks, ports and parameters with the originals.
+         */
         std::set<SimulinkBlock> GetSubBlocks() const;
 
-        SimulinkBlockType GetType() const;
-
-        std::string GetIndex() const;
+        /** Orders blocks by their index, matching how sub blocks are keyed. */
+        bool operator<(const SimulinkBlock& other) const;
 
         SimulinkBlockCategory GetBlockCategory() const;
 
@@ -81,15 +90,20 @@ namespace slxio
         void Detach();
 
         std::string ToString() const override;
+        std::string GetName() const;
+        SimulinkBlockType GetType() const;
+        std::string GetIndex() const;
 
         ~SimulinkBlock();
 
     private:
         std::string m_index;
+        std::string m_name;
         SimulinkBlockType m_type;
         SimulinkBlockCategory m_category;
         std::shared_ptr<SimulinkModel> m_model;
         std::vector<SimulinkAnnotation> m_annotations;
+        std::unordered_map<std::string, SimulinkParameterPtr> m_parameters;
         std::unordered_map<std::string, std::shared_ptr<SimulinkBlock>> m_subBlocks;
         std::unordered_map<std::string, std::shared_ptr<SimulinkInPort>> m_inPorts;
         std::unordered_map<std::string, std::shared_ptr<SimulinkOutPort>> m_outPorts;

@@ -18,6 +18,7 @@
 #include "SimulinkInPort.h"
 #include "SimulinkOutPort.h"
 #include "SimulinkAnnotation.h"
+#include "SimulinkParameter.h"
 
 namespace slxio
 {
@@ -33,10 +34,15 @@ namespace slxio
     SimulinkBlock::SimulinkBlock(const SimulinkBlock& origBlock)
     {
         m_index = origBlock.m_index;
+        m_name = origBlock.m_name;
         m_type = origBlock.m_type;
         m_category = origBlock.m_category;
         m_annotations = origBlock.m_annotations;
         m_model = origBlock.m_model;
+        m_parameters = origBlock.m_parameters;
+        m_subBlocks = origBlock.m_subBlocks;
+        m_inPorts = origBlock.m_inPorts;
+        m_outPorts = origBlock.m_outPorts;
     }
 
     std::string SimulinkBlock::GetResolvedType()
@@ -46,12 +52,30 @@ namespace slxio
 
     std::shared_ptr<SimulinkBlock> SimulinkBlock::GetSubBlock(const std::string& name)
     {
-        return std::shared_ptr<SimulinkBlock>();
+        for(const auto& [key,value] : m_subBlocks){
+            if(key==name){
+                return value;
+            }
+        }
+        return nullptr;
     }
 
     std::set<SimulinkBlock> SimulinkBlock::GetSubBlocks() const
     {
-        return std::set<SimulinkBlock>();
+        std::set<SimulinkBlock> subBlocks;
+        for (const auto& [index, subBlock] : m_subBlocks)
+        {
+            if (subBlock != nullptr)
+            {
+                subBlocks.insert(*subBlock);
+            }
+        }
+        return subBlocks;
+    }
+
+    bool SimulinkBlock::operator<(const SimulinkBlock& other) const
+    {
+        return m_index < other.m_index;
     }
 
     SimulinkBlockType SimulinkBlock::GetType() const
@@ -106,13 +130,50 @@ namespace slxio
         return parent->AddSubBlock(*this);
     }
 
+    void SimulinkBlock::SetDefaultParameter(std::string name, SimulinkParameter& value)
+    {
+    }
+
     void SimulinkBlock::Detach()
     {
-        return;
+        m_model.reset();
     }
+
     std::string SimulinkBlock::ToString() const
     {
-        return "";
+        std::ostringstream oss;
+
+        oss << "SimulinkBlock[Index=" << m_index << ", Name=" << m_name
+            << ", Type=" << slxio::ToString(m_type) << ", Category=" << slxio::ToString(m_category)
+            << ", InPorts=" << m_inPorts.size() << ", OutPorts=" << m_outPorts.size();
+
+        oss << ", Parameters=[";
+        bool first = true;
+        for (const auto& [name, value] : m_parameters)
+        {
+            oss << (first ? "" : ", ") << name;
+            first = false;
+        }
+        oss << "]";
+
+        oss << ", SubBlocks=[";
+        first = true;
+        for (const auto& [index, subBlock] : m_subBlocks)
+        {
+            if (subBlock != nullptr)
+            {
+                oss << (first ? "" : ", ") << subBlock->ToString();
+                first = false;
+            }
+        }
+        oss << "]]";
+
+        return oss.str();
+    }
+
+    std::string SimulinkBlock::GetName() const
+    {
+        return m_name;
     }
     SimulinkBlock::~SimulinkBlock()
     {

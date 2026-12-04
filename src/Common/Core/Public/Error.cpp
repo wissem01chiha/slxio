@@ -75,6 +75,8 @@ namespace slxio
             return "failed to load scheduleCore.xml";
         case ErrorCode::NotImplemented:
             return "operation is not implemented";
+        case ErrorCode::InvalidOperation:
+            return "invalid operation or operation not allowed";
         default:
             return "unknown error";
         }

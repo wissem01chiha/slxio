@@ -19,10 +19,14 @@ module_link_libraries(
   CommonArchive
   CommonSystem
   IOImportCommon
-  IOImportMDL
   SimulinkCore
   SimulinkMisc
   SimulinkConfiguration
   SimulinkAnnotation
   SimulinkStateflow)
+if(SLXIO_MDL)
+  module_link_libraries(
+    Public
+    IOImportMDL)
+endif()
 add_subdirectory(Tests)

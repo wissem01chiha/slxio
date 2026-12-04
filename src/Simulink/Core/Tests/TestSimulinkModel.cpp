@@ -43,5 +43,21 @@ namespace slxio
         CHECK(ssolver != nullptr);
         CHECK(ssolver->GetSimulinkDataType() == SimulinkDataType::String);
     }
+    TEST_CASE("Simulink model string serialisation not empty test")
+    {
+        auto mdl = std::make_shared<SimulinkModel>(SimulinkModelType::Library, "MyModel");
+        INFO(mdl->ToString());
+        CHECK(mdl->ToString().empty() == false);
+    }
+
+    // the block do not exisit in the model so trying to set a paramete to an empty-block model
+    // will do anything
+    TEST_CASE("Simulink model set/get block default null parameter test")
+    {
+        auto mdl = std::make_shared<SimulinkModel>(SimulinkModelType::Library, "MyModel");
+        SimulinkParameter parameter("slxCompressionType");
+        CHECK_NOTHROW(mdl->SetBlockDefaultParameter("CompressionType", parameter));
+        CHECK(mdl->GetBlockDefaultParameter("CompressionType") == nullptr);
+    }
 
 }; // namespace slxio

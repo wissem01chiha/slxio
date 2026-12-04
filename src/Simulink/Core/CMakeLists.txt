@@ -12,27 +12,7 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-add_internal_module(
-  SimulinkCore
-  SimulinkDataType.cpp
-  SimulinkSignal.cpp
-  SimulinkParameterInfo.cpp
-  SimulinkParameter.cpp
-  SimulinkBlockType.cpp
-  SimulinkModelType.cpp
-  SimulinkInPort.cpp
-  SimulinkOutPort.cpp
-  SimulinkPortType.cpp
-  SimulinkBlockCategory.cpp
-  SimulinkPortBase.cpp
-  SimulinkBlock.cpp
-  SimulinkElement.cpp
-  SimulinkElementBase.cpp
-  SimulinkModel.cpp
-  SimulinkObject.cpp
-  SimulinkArray.cpp
-  SimulinkLine.cpp
-  SimulinkModelInfo.cpp)
+add_internal_module(SimulinkCore)
 module_link_libraries(
   SimulinkCore
   CommonCore
@@ -41,5 +21,4 @@ module_link_libraries(
   SimulinkConfiguration
   SimulinkAnnotation
   SimulinkStateflow)
-
 add_subdirectory(Tests)

@@ -13,5 +13,10 @@
 # the License.
 
 add_subdirectory(Common)
-add_subdirectory(MDL)
+if(SLXIO_MDL)
+    add_subdirectory(MDL)
+endif()
+if(SLXIO_MAT)
+    add_subdirectory(MAT)
+endif()
 # add_subdirectory(SLX)

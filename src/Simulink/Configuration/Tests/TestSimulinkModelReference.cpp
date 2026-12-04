@@ -3,7 +3,7 @@
 
 namespace slxio
 {
-    TEST_CASE("tets modle rference")
+    TEST_CASE("Simulink model reference global test")
     {
     }
 

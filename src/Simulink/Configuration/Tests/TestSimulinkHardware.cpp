@@ -1,4 +1,5 @@
 #include <doctest.h>
+#include "SimulinkHardware.h"
 
 namespace slxio
 {

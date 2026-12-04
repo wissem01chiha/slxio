@@ -1,8 +1,9 @@
 #include <doctest.h>
+#include "StateflowNodeBase.h"
 
 namespace slxio
 {
-    TEST_CASE("test stateflow nodebase")
+    TEST_CASE("Stateflow node base basic test")
     {
     }
 

@@ -26,49 +26,51 @@
 namespace
 {
 
-QFrame* CreateTemplateCard(const TemplateInfo& info, int variant)
-{
-    auto* card = new QFrame;
-    card->setObjectName("templateCard");
-    card->setFrameShape(QFrame::StyledPanel);
-    card->setStyleSheet(
-        "QFrame#templateCard { background: white; border: 1px solid #c8c8c8; }"
-        "QLabel#templateTitle { background: #f4f4f4; border-top: 1px solid #c8c8c8;"
-        " padding: 7px 10px; font-weight: normal; }");
-    card->setAccessibleName(info.title);
+    QFrame* CreateTemplateCard(const TemplateInfo& info, int variant)
+    {
+        auto* card = new QFrame;
+        card->setObjectName("templateCard");
+        card->setFrameShape(QFrame::StyledPanel);
+        card->setStyleSheet(
+            "QFrame#templateCard { background: white; border: 1px solid #c8c8c8; }"
+            "QLabel#templateTitle { background: #f4f4f4; border-top: 1px solid #c8c8c8;"
+            " padding: 7px 10px; font-weight: normal; }");
+        card->setAccessibleName(info.title);
 
-    auto* layout = new QVBoxLayout(card);
-    layout->setContentsMargins(0, 0, 0, 0);
-    layout->setSpacing(0);
-    layout->addWidget(new DiagramPreview(variant, card));
+        auto* layout = new QVBoxLayout(card);
+        layout->setContentsMargins(0, 0, 0, 0);
+        layout->setSpacing(0);
+        layout->addWidget(new DiagramPreview(variant, card));
 
-    auto* title = new QLabel(info.title, card);
-    title->setObjectName("templateTitle");
-    layout->addWidget(title);
-    return card;
-}
+        auto* title = new QLabel(info.title, card);
+        title->setObjectName("templateTitle");
+        layout->addWidget(title);
+        return card;
+    }
 
-QWidget* CreateMessagePage(const QString& heading, const QString& message)
-{
-    auto* page = new QWidget;
-    auto* layout = new QVBoxLayout(page);
-    layout->setContentsMargins(0, 0, 0, 0);
-    layout->setSpacing(12);
+    QWidget* CreateMessagePage(const QString& heading, const QString& message)
+    {
+        auto* page = new QWidget;
+        auto* layout = new QVBoxLayout(page);
+        layout->setContentsMargins(0, 0, 0, 0);
+        layout->setSpacing(12);
 
-    auto* title = new QLabel(heading, page);
-    title->setStyleSheet("font-size: 18pt; color: #004073; font-weight: 600;");
-    auto* description = new QLabel(message, page);
-    description->setWordWrap(true);
-    description->setStyleSheet("color: #666666;");
-    layout->addWidget(title);
-    layout->addWidget(description);
-    layout->addStretch();
-    return page;
-}
+        auto* title = new QLabel(heading, page);
+        title->setStyleSheet("font-size: 18pt; color: #004073; font-weight: 600;");
+        auto* description = new QLabel(message, page);
+        description->setWordWrap(true);
+        description->setStyleSheet("color: #666666;");
+        layout->addWidget(title);
+        layout->addWidget(description);
+        layout->addStretch();
+        return page;
+    }
 
 } // namespace
 
-void MainWindowBuilder::Build(QMainWindow* window, QWidget* centralWidget, MainWindowActions* actions)
+void MainWindowBuilder::Build(QMainWindow* window,
+                              QWidget* centralWidget,
+                              MainWindowActions* actions)
 {
     window->setWindowTitle(QMainWindow::tr("Simcraft Start Page"));
     window->setMinimumSize(900, 600);
@@ -97,12 +99,11 @@ void MainWindowBuilder::Build(QMainWindow* window, QWidget* centralWidget, MainW
     tabBar->addTab(QMainWindow::tr("New"));
     tabBar->addTab(QMainWindow::tr("Examples"));
     tabBar->addTab(QMainWindow::tr("Learn"));
-    tabBar->setStyleSheet(
-        "QTabBar::tab { background: #e3e3e3; color: #444444; min-width: 115px;"
-        " padding: 12px 18px; margin-right: 5px; border-top-left-radius: 7px;"
-        " border-top-right-radius: 7px; }"
-        "QTabBar::tab:selected { background: white; color: #004073; }"
-        "QTabBar::tab:hover:!selected { background: #f2f2f2; }");
+    tabBar->setStyleSheet("QTabBar::tab { background: #e3e3e3; color: #444444; min-width: 115px;"
+                          " padding: 12px 18px; margin-right: 5px; border-top-left-radius: 7px;"
+                          " border-top-right-radius: 7px; }"
+                          "QTabBar::tab:selected { background: white; color: #004073; }"
+                          "QTabBar::tab:hover:!selected { background: #f2f2f2; }");
     headerLayout->addWidget(tabBar, 0, Qt::AlignBottom);
     headerLayout->addStretch();
     rootLayout->addWidget(header);
@@ -121,7 +122,8 @@ void MainWindowBuilder::Build(QMainWindow* window, QWidget* centralWidget, MainW
     sidebarLayout->setSpacing(12);
 
     auto* openButton = new QPushButton(window->style()->standardIcon(QStyle::SP_DialogOpenButton),
-                                       QMainWindow::tr("Open a model..."), sidebar);
+                                       QMainWindow::tr("Open a model..."),
+                                       sidebar);
     openButton->setIconSize(QSize(20, 20));
     openButton->setMinimumHeight(42);
     openButton->setCursor(Qt::PointingHandCursor);
@@ -137,7 +139,8 @@ void MainWindowBuilder::Build(QMainWindow* window, QWidget* centralWidget, MainW
     recentHeading->setStyleSheet("font-size: 12pt; font-weight: 600; margin-top: 10px;");
     sidebarLayout->addWidget(recentHeading);
 
-    auto* recentMessage = new QLabel(QMainWindow::tr("Recently opened models will appear here."), sidebar);
+    auto* recentMessage =
+        new QLabel(QMainWindow::tr("Recently opened models will appear here."), sidebar);
     recentMessage->setWordWrap(true);
     recentMessage->setStyleSheet("color: #777777;");
     sidebarLayout->addWidget(recentMessage);
@@ -223,27 +226,31 @@ void MainWindowBuilder::Build(QMainWindow* window, QWidget* centralWidget, MainW
     newPageLayout->addWidget(scrollArea, 1);
 
     auto* showMore = new QPushButton(QMainWindow::tr("Show more"), newPage);
-    showMore->setStyleSheet("QPushButton { border: none; color: #004073; text-align: left; padding: 0; }");
+    showMore->setStyleSheet(
+        "QPushButton { border: none; color: #004073; text-align: left; padding: 0; }");
     showMore->setProperty("expanded", false);
     newPageLayout->addWidget(showMore, 0, Qt::AlignLeft);
     pages->addWidget(newPage);
-    pages->addWidget(CreateMessagePage(QMainWindow::tr("Examples"),
-                                       QMainWindow::tr("Example projects will be available here.")));
-    pages->addWidget(CreateMessagePage(QMainWindow::tr("Learn"),
-                                       QMainWindow::tr("Guides and learning resources will be available here.")));
+    pages->addWidget(CreateMessagePage(
+        QMainWindow::tr("Examples"), QMainWindow::tr("Example projects will be available here.")));
+    pages->addWidget(CreateMessagePage(
+        QMainWindow::tr("Learn"),
+        QMainWindow::tr("Guides and learning resources will be available here.")));
     mainLayout->addWidget(pages, 1);
     bodyLayout->addWidget(mainArea, 1);
     rootLayout->addWidget(body, 1);
 
     QObject::connect(tabBar, &QTabBar::currentChanged, pages, &QStackedWidget::setCurrentIndex);
     actions->ConfigureTemplateFilter(searchInput, categoryFilter, showMore, cards, templates);
-    QObject::connect(showMore, &QPushButton::clicked,
-                     actions, &MainWindowActions::ToggleTemplateExpansion);
-    QObject::connect(searchInput, &QLineEdit::textChanged,
-                     actions, &MainWindowActions::FilterTemplates);
-    QObject::connect(categoryFilter, QOverload<int>::of(&QComboBox::currentIndexChanged),
-                     actions, &MainWindowActions::FilterTemplates);
-    QObject::connect(searchButton, &QPushButton::clicked,
-                     actions, &MainWindowActions::FilterTemplates);
+    QObject::connect(
+        showMore, &QPushButton::clicked, actions, &MainWindowActions::ToggleTemplateExpansion);
+    QObject::connect(
+        searchInput, &QLineEdit::textChanged, actions, &MainWindowActions::FilterTemplates);
+    QObject::connect(categoryFilter,
+                     QOverload<int>::of(&QComboBox::currentIndexChanged),
+                     actions,
+                     &MainWindowActions::FilterTemplates);
+    QObject::connect(
+        searchButton, &QPushButton::clicked, actions, &MainWindowActions::FilterTemplates);
     actions->FilterTemplates();
 }

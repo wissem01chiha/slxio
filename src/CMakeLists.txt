@@ -51,5 +51,5 @@ target_link_libraries(
             ImportCommon
             CommonSystem)
 if(SLXIO_MDL)
-  target_link_libraries(SLXIO INTERFACE IOExportMDL)
+  target_link_libraries(SLXIO INTERFACE IOExportMDL IOImportMDL)
 endif()

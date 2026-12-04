@@ -13,7 +13,7 @@ namespace slxio
         CHECK(info.m_version.empty());
 
         MDLFile file_;
-        file_.m_content = ReadFile("data/CAP.mdl");
+        file_.m_content = ReadFile("CAP.mdl");
         REQUIRE(!file_.m_content.empty());
 
         SimulinkFileInfo info_ = GetInfo(file_);

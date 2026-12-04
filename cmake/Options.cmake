@@ -54,11 +54,6 @@ advanced_dependent_option(SLXIO_REGRESSION_TESTS "Enable building regression
 cmake_dependent_option(SLXIO_COVERAGE "Enable code coverage for libraries
  and programs" OFF "SLXIO_TESTS" OFF)
 
-# Option to control building of fuzz test module sources. This is separate from
-# the SLXIO_TESTS option, so fuzz pipelines can be built independently to save
-# build time.
-advanced_option(SLXIO_FUZZ_TESTS "Enable building fuzz tests" OFF)
-
 # Option to enable building example scripts
 option(SLXIO_EXAMPLES "Enable building example scripts" OFF)
 

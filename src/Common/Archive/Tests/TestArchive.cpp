@@ -23,7 +23,7 @@ namespace slxio
 
     TEST_CASE("Archive explicit constructor test")
     {
-        fs::path file = fs::current_path() / "data" / "Asset1.zip";
+        fs::path file = TestDataDir() / "Asset1.zip";
         Archive archive(file);
         ArchiveInfo info = archive.GetArchiveInfo();
         CHECK(!info.m_empty);

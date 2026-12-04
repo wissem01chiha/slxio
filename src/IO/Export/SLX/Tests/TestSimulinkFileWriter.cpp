@@ -2,7 +2,7 @@
 
 namespace slxio
 {
-    TEST_CASE("test simulink file writer")
+    TEST_CASE("SImulink file writer test")
     {
     }
 

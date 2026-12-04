@@ -19,6 +19,7 @@
 #include "CommonPCH.h"
 #include "Error.h"
 #include "SimulinkModelType.h"
+#include "SimulinkModelInfo.h"
 #include "SimulinkBlock.h"
 #include "Compiler.h"
 #include "SimulinkBlockType.h"
@@ -39,8 +40,9 @@ namespace slxio
     public:
         SimulinkModel();
         SimulinkModel(const SimulinkModel&) = default;
-        SimulinkModel(SimulinkModelType type, std::string originId);
+        SimulinkModel(SimulinkModelType type, std::string name);
 
+        // Retrun nullptr
         std::shared_ptr<SimulinkModel> GetModel() const override;
         std::vector<std::shared_ptr<ISimulinkElement>> GetChildren() const override;
 
@@ -85,7 +87,7 @@ namespace slxio
         // Get all default parameter names for a given type.
         std::set<std::string> GetBlockDefaultParameterNames(SimulinkBlockType type) const;
 
-        // This throws an exception as models cannot have parents.
+        // This return an erro code InvalidOperation as models cannot have parents.
         NODISCARD ErrorCode SetParent(const SimulinkBlockPtr parent) override;
 
         // Get a configuration default parameter.
@@ -112,6 +114,7 @@ namespace slxio
         SimulinkModelType GetModelType() const;
         std::string GetOriginId() const;
         std::string GetModelName() const;
+        SimulinkModelInfo GetInfo() const;
         std::string ToString() const;
 
         ~SimulinkModel() = default;
@@ -120,6 +123,8 @@ namespace slxio
         std::string m_name;
         std::string m_originId;
         SimulinkModelType m_type;
+        SimulinkModelInfo m_info;
+        StateflowMachinePtr m_machine;
         std::vector<SimulinkBlockPtr> m_blocks;
         std::unordered_map<std::string, SimulinkParameterPtr> m_parameters;
         std::vector<SimulinkConfigSetPtr> m_configurations;

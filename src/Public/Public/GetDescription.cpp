@@ -20,6 +20,10 @@ namespace slxio
 {
     std::string GetDescription(const fs::path& path)
     {
+        if (path.empty())
+        {
+            return "";
+        }
         return std::string();
     }
 

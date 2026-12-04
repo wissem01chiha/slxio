@@ -24,7 +24,7 @@ namespace slxio
     {
     }
 
-    std::shared_ptr<StateflowChart> StateflowBlock::GetChart()
+    std::shared_ptr<StateflowChart> StateflowBlock::GetChart() const
     {
         return m_chart;
     }

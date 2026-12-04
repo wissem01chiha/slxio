@@ -13,11 +13,14 @@
 # the License.
 
 function(add_internal_module module_name)
-  set(SLXIO_INSTALL_INCLUDEDIR "${CMAKE_INSTALL_INCLUDEDIR}/slxio")
   set(sources "")
-  _internal_module_sources(sources)
+  if(NOT ARGN)
+    _internal_module_sources(sources)
+  else()
+    set(sources ${ARGN})
+  endif()
   set(_compilable ${sources})
-  list(FILTER _compilable INCLUDE REGEX "\.(cpp|cc|cxx)$")
+  list(FILTER _compilable INCLUDE REGEX "\\.cpp$")
   if(NOT _compilable)
     add_library(${module_name} INTERFACE)
     add_library(SLXIO::${module_name} ALIAS ${module_name})
@@ -26,10 +29,6 @@ function(add_internal_module module_name)
       INTERFACE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/Public>
                 $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}>
                 $<INSTALL_INTERFACE:${SLXIO_INSTALL_INCLUDEDIR}>)
-    install(TARGETS ${module_name})
-    install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/Public/
-            DESTINATION ${SLXIO_INSTALL_INCLUDEDIR}
-            FILES_MATCHING PATTERN "*.h" PATTERN "*.hpp")
     return()
   endif()
   if(SLXIO_SHARED_LIBS)
@@ -62,27 +61,7 @@ function(add_internal_module module_name)
              $<INSTALL_INTERFACE:${SLXIO_INSTALL_INCLUDEDIR}>
       PRIVATE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/Private>)
   endif()
-
-  if(SLXIO_STATIC_LIBS OR SLXIO_SHARED_LIBS)
-    install(TARGETS ${module_name}
-            ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
-            LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-            RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-            INCLUDES DESTINATION ${SLXIO_INSTALL_INCLUDEDIR})
-  endif()
-  if(SLXIO_SHARED_AND_STATIC_LIBS)
-    install(TARGETS ${module_name}_s
-            ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
-            INCLUDES DESTINATION ${SLXIO_INSTALL_INCLUDEDIR})
-    install(TARGETS ${module_name}
-            LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-            RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-            INCLUDES DESTINATION ${SLXIO_INSTALL_INCLUDEDIR})
-  endif()
-
-  install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/Public/
-          DESTINATION ${SLXIO_INSTALL_INCLUDEDIR}
-          FILES_MATCHING PATTERN "*.h" PATTERN "*.hpp")
+  _internal_module_install(${module_name} ${_compilable})
 endfunction()
 
 function(module_link_libraries module_name)
@@ -121,4 +100,34 @@ function(_internal_module_sources sources)
   set(${sources}
       ${_sources}
       PARENT_SCOPE)
+endfunction()
+
+function(_internal_module_install module_name is_compilable)
+  set(SLXIO_INSTALL_INCLUDEDIR "${CMAKE_INSTALL_INCLUDEDIR}/slxio")
+  if(NOT ${is_compilable})
+      install(TARGETS ${module_name})
+      install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/Public/
+          DESTINATION ${SLXIO_INSTALL_INCLUDEDIR}
+          FILES_MATCHING PATTERN "*.h" PATTERN "*.hpp")
+    return()
+  endif()
+  if(SLXIO_STATIC_LIBS OR SLXIO_SHARED_LIBS)
+    install(TARGETS ${module_name}
+            ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+            LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+            RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+            INCLUDES DESTINATION ${SLXIO_INSTALL_INCLUDEDIR})
+  endif()
+  if(SLXIO_SHARED_AND_STATIC_LIBS)
+    install(TARGETS ${module_name}_s
+            ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+            INCLUDES DESTINATION ${SLXIO_INSTALL_INCLUDEDIR})
+    install(TARGETS ${module_name}
+            LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+            RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+            INCLUDES DESTINATION ${SLXIO_INSTALL_INCLUDEDIR})
+  endif()
+  install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/Public/
+          DESTINATION ${SLXIO_INSTALL_INCLUDEDIR}
+          FILES_MATCHING PATTERN "*.h" PATTERN "*.hpp")
 endfunction()

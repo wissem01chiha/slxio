@@ -36,17 +36,17 @@ namespace slxio
         return std::string();
     }
 
-    bool SimulinkLine::IsConnected()
+    bool SimulinkLine::IsConnected() const
     {
         return m_destPort != nullptr && m_sourcePort != nullptr;
     }
 
-    std::shared_ptr<SimulinkInPort> SimulinkLine::GetSourcePort()
+    std::shared_ptr<SimulinkInPort> SimulinkLine::GetSourcePort() const
     {
         return std::shared_ptr<SimulinkInPort>();
     }
 
-    std::shared_ptr<SimulinkOutPort> SimulinkLine::GetDestPort()
+    std::shared_ptr<SimulinkOutPort> SimulinkLine::GetDestPort() const
     {
         return std::shared_ptr<SimulinkOutPort>();
     }

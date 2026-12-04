@@ -1,6 +1,10 @@
 #include <doctest.h>
 #include "StateflowChart.h"
 
-TEST_CASE("test statrlfow char")
+namespace slxio
 {
-}
+
+    TEST_CASE("Stateflow chart constructor test")
+    {
+    }
+} // namespace slxio

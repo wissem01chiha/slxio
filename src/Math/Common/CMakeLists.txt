@@ -12,6 +12,6 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-add_internal_module(MathCommon Orientation.cpp)
+add_internal_module(MathCommon)
 module_link_libraries(MathCommon CommonCore)
 add_subdirectory(Tests)

@@ -12,6 +12,10 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-add_internal_module(IOCommon)
+if(SLXIO_MDL)
+    add_internal_module(IOCommon)
+else()
+    add_internal_module(IOCommon Public/SimulinkFile.cpp Public/SimulinkFileInfo.cpp)
+endif()
 module_link_libraries(IOCommon CommonCore pugixml SimulinkMisc yyjson)
 add_subdirectory(Tests)
