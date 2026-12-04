@@ -96,7 +96,14 @@
                 "CMAKE_INSTALL_PREFIX": "${sourceDir}/install/${presetName}",
                 "CMAKE_C_COMPILER": "/usr/bin/gcc",
                 "CMAKE_CXX_COMPILER": "/usr/bin/g++",
-                "CMAKE_BUILD_TYPE": "Debug"
+                "CMAKE_BUILD_TYPE": "Debug",
+                "SLXIO_MDL": "ON",
+                "SLXIO_MAT": "ON",
+                "SLXIO_TESTS": "ON",
+                "SLXIO_ASAN": "ON",
+                "SLXIO_UBSAN": "ON",
+                "SLXIO_MSAN": "OFF",
+                "SLXIO_TSAN": "OFF"
             }
         },
         {

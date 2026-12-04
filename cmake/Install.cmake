@@ -16,6 +16,19 @@ include(CMakePackageConfigHelpers)
 
 set(PKGCONFIG_INSTALL_DIR lib/pkgconfig)
 
+string(TOLOWER "${PROJECT_NAME}" _project_license_dir)
+set(_default_license_dir
+    "${CMAKE_INSTALL_DATAROOTDIR}/licenses/${_project_license_dir}")
+if(NOT CMAKE_DEFAULT_LICENSEDIR OR CMAKE_DEFAULT_LICENSEDIR STREQUAL "ON")
+  set(CMAKE_DEFAULT_LICENSEDIR
+      "${_default_license_dir}"
+      CACHE STRING "Default license installation directory" FORCE)
+else()
+  set(CMAKE_DEFAULT_LICENSEDIR
+      "${CMAKE_DEFAULT_LICENSEDIR}"
+      CACHE STRING "Default license installation directory")
+endif()
+
 if(SLXIO_ENABLE_PKGCONFIG)
   find_package(PkgConfig REQUIRED)
   configure_file(${PROJECT_SOURCE_DIR}/slxio.pc.in

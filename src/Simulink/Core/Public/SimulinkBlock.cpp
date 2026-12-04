@@ -52,8 +52,10 @@ namespace slxio
 
     std::shared_ptr<SimulinkBlock> SimulinkBlock::GetSubBlock(const std::string& name)
     {
-        for(const auto& [key,value] : m_subBlocks){
-            if(key==name){
+        for (const auto& [key, value] : m_subBlocks)
+        {
+            if (key == name)
+            {
                 return value;
             }
         }

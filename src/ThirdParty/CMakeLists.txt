@@ -12,9 +12,6 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-include_directories("${PROJECT_EXTERN_SOURCE_DIR}/zlib/src")
-include_directories("${CMAKE_CURRENT_BINARY_DIR}/zlib/src")
-
 add_subdirectory(cxxopts)
 if(SLXIO_TESTS)
   add_subdirectory(doctest)
