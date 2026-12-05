@@ -16,14 +16,13 @@
 
 #pragma once
 
+#include "Color.h"
 #include "CommonPCH.h"
 #include "IObject.h"
+#include "Point.h"
 
 namespace slxio
 {
-    class Color;
-    class Point;
-
     // Encapsulates all information required for layouting a port
     // (relative to its parent's canvas).
     class SimulinkPortLayout final : public IObject
@@ -41,8 +40,8 @@ namespace slxio
         Color GetColor();
 
     private:
-        Point& position;
-        Color& color;
+        Point position;
+        Color color;
         double direction = (double)0.0;
     };
 

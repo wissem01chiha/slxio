@@ -25,7 +25,7 @@ configuration:
 build_script:
   - echo Running cmake...
   - cmake -S . -B build -G "%CMAKE_GENERATOR%" -A %PLATFORM%
-  - cmake --build build --config %CONFIG%
+  - cmake --build build --config %CONFIGURATION%
 
 test_script:
-  - ctest  -C %CONFIG% --output-on-failure --timeout 500 -E parallel_for
+  - ctest -C %CONFIGURATION% --output-on-failure --timeout 500 -E parallel_for

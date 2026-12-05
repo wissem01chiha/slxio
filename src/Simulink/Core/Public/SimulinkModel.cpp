@@ -110,6 +110,12 @@ namespace slxio
         }
     }
 
+    void SimulinkModel::SetBlockTypeDefaultParameter(SimulinkBlockType type,
+                                                     std::string name,
+                                                     SimulinkParameter& value)
+    {
+    }
+
     std::set<std::string> SimulinkModel::GetBlockDefaultParameterNames() const
     {
         std::set<std::string> s;
@@ -141,9 +147,14 @@ namespace slxio
         return ErrorCode::InvalidOperation;
     }
 
-    SimulinkParameterPtr SimulinkModel::GetConfigSetDefaultParameter(std::string name) const
+    SimulinkParameterPtr SimulinkModel::GetConfigSetDefaultParameter(std::string config, std::string name) const
     {
-        return SimulinkParameterPtr();
+        if(name.empty())
+        {
+            return nullptr;
+        }
+        SimulinkParameterPtr parameter = GetConfigSetParameter(config, name);
+        return parameter;
     }
 
     StateflowMachinePtr SimulinkModel::GetStateflowMachine() const
@@ -200,7 +211,7 @@ namespace slxio
         return ErrorCode::Ok;
     }
 
-    SimulinkParameterPtr SimulinkModel::GetConfigSetParameter(std::string config, std::string name)
+    SimulinkParameterPtr SimulinkModel::GetConfigSetParameter(std::string config, std::string name) const
     {
         if (config.empty() || name.empty())
         {
@@ -242,6 +253,10 @@ namespace slxio
 
     void SimulinkModel::SetLineDefaultParameter(std::string name, SimulinkParameter& value)
     {
+        if(name.empty())
+        {
+            return;
+        }
     }
 
     SimulinkParameterPtr SimulinkModel::GetAnnotationDefaultParameter(std::string name) const

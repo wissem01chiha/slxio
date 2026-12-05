@@ -19,6 +19,7 @@
 #include "CommonPCH.h"
 #include "Error.h"
 #include "IObject.h"
+#include "BuildObject.h"
 
 namespace slxio
 {

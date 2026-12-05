@@ -40,7 +40,7 @@ namespace slxio
     class StateflowEvent;
     class StateflowData;
     class StateflowFunction;
-    class SimulinkModelInfo;
+    struct SimulinkModelInfo;
 
     // Handles and Paths
 

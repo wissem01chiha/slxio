@@ -13,5 +13,5 @@
 # the License.
 
 add_internal_module(IOImportCommon)
-module_link_libraries(IOImportCommon CommonCore SimulinkCore)
+module_link_libraries(IOImportCommon CommonCore SimulinkCore Threads::Threads)
 add_subdirectory(Tests)

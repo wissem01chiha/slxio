@@ -12,6 +12,12 @@ namespace slxio
         CHECK(mdl->GetOriginId().empty() == true);
         CHECK(mdl != nullptr);
         CHECK(mdl->GetModel() == nullptr);
+        CHECK(mdl->GetModelType() == SimulinkModelType::Model);
+        CHECK(mdl->GetChildren().empty() == true);
+        CHECK(mdl->GetBlockDefaultParameterNames().empty() == true);
+        CHECK(mdl->GetBlockDefaultParameterNames(SimulinkBlockType::Abs).empty() == true);
+        CHECK(mdl->GetAnnotationDefaultParameterNames().empty() == true);
+        CHECK(mdl->GetStateflowMachine() == nullptr);
     }
 
     TEST_CASE("Add a config set to a model test")
@@ -50,7 +56,7 @@ namespace slxio
         CHECK(mdl->ToString().empty() == false);
     }
 
-    // the block do not exisit in the model so trying to set a paramete to an empty-block model
+    // The block do not exist in the model so trying to set a paramete to an empty-block model
     // will do anything
     TEST_CASE("Simulink model set/get block default null parameter test")
     {

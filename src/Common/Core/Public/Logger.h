@@ -21,8 +21,8 @@
 
 namespace slxio
 {
-    class LoggerOptions;
-    class Diagnostic;
+    struct LoggerOptions;
+    struct Diagnostic;
 
     class Logger final
     {

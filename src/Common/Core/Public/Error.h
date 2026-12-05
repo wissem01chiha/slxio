@@ -63,7 +63,7 @@ namespace slxio
         std::string message(int ev) const override;
     };
 
-    /// Convert an slxio::ErrorCode to std::error_code.
+    /// Convert an ErrorCode to std::error_code.
     NODISCARD std::error_code make_error_code(ErrorCode error) noexcept;
 
     /// Return a reference to an error_category for custom error codes

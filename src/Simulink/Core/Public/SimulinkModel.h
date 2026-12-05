@@ -84,14 +84,14 @@ namespace slxio
         // Get names of block default parameters.
         std::set<std::string> GetBlockDefaultParameterNames() const;
 
-        // Get all default parameter names for a given type.
+        // Get all the parameter names for a given block type.
         std::set<std::string> GetBlockDefaultParameterNames(SimulinkBlockType type) const;
 
         // This return an erro code InvalidOperation as models cannot have parents.
         NODISCARD ErrorCode SetParent(const SimulinkBlockPtr parent) override;
 
-        // Get a configuration default parameter.
-        SimulinkParameterPtr GetConfigSetDefaultParameter(std::string name) const;
+        // Get the configuration default parameter value by name, returns nullptr if not found.
+        SimulinkParameterPtr GetConfigSetDefaultParameter(std::string config, std::string name) const;
 
         // Get a configuration by it's name
         SimulinkConfigSetPtr GetConfigSet(const std::string& name) const;
@@ -106,7 +106,7 @@ namespace slxio
                                                   SimulinkParameterPtr value);
 
         // Get the value of a given parameter in a given configuration
-        SimulinkParameterPtr GetConfigSetParameter(std::string config, std::string name);
+        SimulinkParameterPtr GetConfigSetParameter(std::string config, std::string name) const;
 
         // Get Stateflow machine of this model (may be nullptr).
         StateflowMachinePtr GetStateflowMachine() const;
@@ -120,6 +120,9 @@ namespace slxio
         ~SimulinkModel() = default;
 
     private:
+
+        friend class SimulinkModelBuilder;
+
         std::string m_name;
         std::string m_originId;
         SimulinkModelType m_type;
