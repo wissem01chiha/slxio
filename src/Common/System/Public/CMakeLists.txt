@@ -21,7 +21,7 @@ add_internal_module(
   SimulinkFile.cpp
   SimulinkFileInfo.cpp)
 module_link_libraries(System CommonCore CommonArchive pugixml)
-if(SIMULINK_COMPATIBILTY_2024)
+if(SIMULINK_2024)
   module_link_libraries(System yyjson)
 endif()
 target_include_directories(

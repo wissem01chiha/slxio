@@ -16,6 +16,12 @@ set(_compiler_warning_flags "")
 
 if(MSVC)
   list(APPEND _compiler_warning_flags /W3)
+  list(APPEND _compiler_warning_flags /wd4005)
+endif()
+
+if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang|AppleClang"
+   OR CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang|AppleClang")
+  list(APPEND _compiler_warning_flags -Wno-macro-redefined)
 endif()
 
 add_compile_options(${_compiler_warning_flags})

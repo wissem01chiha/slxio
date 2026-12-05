@@ -144,7 +144,7 @@ namespace slxio
             return std::string();
         }
 
-#if SIMULINK_COMPATIBILTY_2024
+#if SIMULINK_2024
         GraphicalInterfaceInfo GetGraphicalInterfaceInfo(const SimulinkFile& file)
         {
             GraphicalInterfaceInfo info;

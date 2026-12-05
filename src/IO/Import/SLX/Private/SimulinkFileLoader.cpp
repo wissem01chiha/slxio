@@ -25,7 +25,7 @@
 namespace slxio
 {
 
-#if SIMULINK_COMPATIBILTY_2024
+#if SIMULINK_2024
 
     NODISCARD ErrorCode SimulinkFileLoader::LoadGraphicalInterface(SimulinkFile& file,
                                                                    const fs::path& directory)

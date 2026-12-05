@@ -38,7 +38,7 @@ namespace slxio
         CHECK_EQ(info.m_contentType, "application/vnd.mathworks.simulink.model");
     }
 
-#if SIMULINK_COMPATIBILTY_2024
+#if SIMULINK_2024
 
     TEST_CASE("Get simulink graphical interface info test")
     {

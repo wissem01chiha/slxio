@@ -7,7 +7,7 @@
 namespace slxio
 {
 
-#if SIMULINK_COMPATIBILTY_2019
+#if SIMULINK_2019
     TEST_CASE("Load a simulink file from directory basic test")
     {
         ErrorCode ec = ErrorCode::Ok;
@@ -53,7 +53,7 @@ namespace slxio
     }
 #endif
 
-#if SIMULINK_COMPATIBILTY_2024
+#if SIMULINK_2024
     TEST_CASE("Load a simulink file from directory basic test")
     {
         ErrorCode ec24 = ErrorCode::Ok;

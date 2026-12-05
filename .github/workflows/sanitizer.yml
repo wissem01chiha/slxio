@@ -17,25 +17,26 @@ jobs:
             os: ubuntu-latest
             compiler: gcc
             cxx-compiler: g++
-            cmake-args: -DCMAKE_CXX_STANDARD=17 -DSLXIO_SANITIZERS=ON -DSLXIO_UBSAN=ON
+            cmake-args: -DCMAKE_CXX_STANDARD=17 -DSLXIO_UBSAN=ON
 
           - name: GCC AddressSanitizer 
             os: ubuntu-latest
             compiler: gcc
             cxx-compiler: g++
-            cmake-args: -DCMAKE_CXX_STANDARD=17 -DSLXIO_SANITIZERS=ON -DSLXIO_ASAN=ON
+            cmake-args: -DCMAKE_CXX_STANDARD=17 -DSLXIO_ASAN=ON
 
           - name: GCC ThreadSanitizer
             os: ubuntu-latest
             compiler: gcc
             cxx-compiler: g++
-            cmake-args: -DCMAKE_CXX_STANDARD=17 -DSLXIO_SANITIZERS=ON  -DSLXIO_TSAN=ON
+            cmake-args: -DCMAKE_CXX_STANDARD=17 -DSLXIO_TSAN=ON
 
-          - name: GCC MemorySanitizer
+          - name: Clang MemorySanitizer
             os: ubuntu-latest
-            compiler: gcc
-            cxx-compiler: g++
-            cmake-args: -DCMAKE_CXX_STANDARD=17 -DSLXIO_SANITIZERS=ON  -DSLXIO_MSAN=ON
+            compiler: clang
+            cxx-compiler: clang++
+            packages: clang libc++-dev libc++abi-dev
+            cmake-args: -DCMAKE_CXX_STANDARD=17 -DSLXIO_MSAN=ON
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
@@ -54,7 +55,6 @@ jobs:
         env:
           CC: ${{ matrix.compiler }}
           CXX: ${{ matrix.cxx-compiler }}
-          CFLAGS: ${{ matrix.cflags }}
 
       - name: Compile
         run: cmake --build build

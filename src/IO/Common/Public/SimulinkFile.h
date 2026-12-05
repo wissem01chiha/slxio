@@ -20,7 +20,7 @@
 #include "CommonPCH.h"
 #include "Config.h"
 #include "Error.h"
-#if SIMULINK_COMPATIBILTY_2024
+#if SIMULINK_2024
 #include "yyjson.h"
 #endif
 
@@ -40,7 +40,7 @@ namespace slxio
         pugi::xml_document m_bddefaults;
         pugi::xml_document m_scheduleEditor;
         pugi::xml_document m_scheduleCore;
-#if SIMULINK_COMPATIBILTY_2024
+#if SIMULINK_2024
         yyjson_doc* m_graphicalInterface = nullptr;
 #else
         pugi::xml_document m_graphicalInterface;
