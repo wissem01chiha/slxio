@@ -40,6 +40,9 @@ advanced_option(SLXIO_STATIC_LIBS "Build static libraries" ON)
 # Enable unit and integration testing globally
 option(SLXIO_TESTS "Enable unit and integration testing" ON)
 
+# Option to enable building example programs. 
+option(SLXIO_PROGRAMS "Enable build programs" OFF)
+
 # Enable coverage reports when SLXIO_TESTS, SLXIO_UNIT_TESTS or
 # SLXIO_INTEGRATION_TESTS is enabled
 cmake_dependent_option(SLXIO_COVERAGE "Enable code coverage for libraries
@@ -83,21 +86,13 @@ advanced_option(SLXIO_INSTALL "Installation after build" ON)
 advanced_dependent_option(SLXIO_INSTALL_LICENSES "Install third-party licenses"
                           ON "SLXIO_INSTALL" ON)
 
-# Option to control installation of example scripts. This is only relevant if
-# example scripts are being built and the global installation option is enabled.
-cmake_dependent_option(SLXIO_INSTALL_EXAMPLES "Install example scripts" OFF
-                       "SLXIO_EXAMPLES" OFF)
-
 # Option to install software licenses; requires SLXIO_INSTALL enabled
 advanced_option(CMAKE_INSTALL_LICENSEDIR "Install license directory" ON)
 
 # Generate a .pc file from a template during the build if pkg-config was found
 # on the host machine. Requires pkg-config installed, see
 # https://people.freedesktop.org/~dbn/pkg-config-guide.html
-advanced_option(SLXIO_ENABLE_PKGCONFIG "Generate pkg-config files" OFF)
-
-# Override default build type
-option(SLXIO_DEFAULT_BUILD_TYPE "Default build type" Release)
+advanced_option(SLXIO_PKGCONFIG "Generate pkg-config files" OFF)
 
 # Treat warnings as errors
 advanced_option(SLXIO_WERROR "Treat warnings as errors" OFF)
@@ -114,7 +109,7 @@ advanced_configure_option(SLXIO_OPENMP "OpenMP support" OFF)
 # Specify the directory where third-party dependencies
 set(PROJECT_EXTERN_SOURCE_DIR ${PROJECT_SOURCE_DIR}/src/ThirdParty)
 
-# Simulink Compatibilty related options for supported versions
+# Simulink compatibilty related options for supported versions
 advanced_configure_option(SIMULINK_2019 "Simulink 2019" ON)
 advanced_configure_option(SIMULINK_2020 "Simulink 2020" OFF)
 advanced_configure_option(SIMULINK_2021 "Simulink 2021" OFF)

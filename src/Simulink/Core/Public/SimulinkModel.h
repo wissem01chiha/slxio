@@ -115,7 +115,7 @@ namespace slxio
         std::string GetOriginId() const;
         std::string GetModelName() const;
         SimulinkModelInfo GetInfo() const;
-        std::string ToString() const;
+        std::string ToString() const override;
 
         ~SimulinkModel() = default;
 

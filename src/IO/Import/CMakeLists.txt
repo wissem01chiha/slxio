@@ -14,9 +14,9 @@
 
 add_subdirectory(Common)
 if(SLXIO_MDL)
-    add_subdirectory(MDL)
+  add_subdirectory(MDL)
 endif()
 if(SLXIO_MAT)
-    add_subdirectory(MAT)
+  add_subdirectory(MAT)
 endif()
 # add_subdirectory(SLX)

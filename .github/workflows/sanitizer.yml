@@ -17,19 +17,19 @@ jobs:
             os: ubuntu-latest
             compiler: gcc
             cxx-compiler: g++
-            cmake-args: -DCMAKE_CXX_STANDARD=17 -DSLXIO_TESTS=ON -DSLXIO_UBSAN=ON
+            cmake-args: -DCMAKE_CXX_STANDARD=17 -DSLXIO_TESTS=ON -DSLXIO_UBSAN=ON -DSLXIO_MDL=ON
 
           - name: GCC AddressSanitizer 
             os: ubuntu-latest
             compiler: gcc
             cxx-compiler: g++
-            cmake-args: -DCMAKE_CXX_STANDARD=17 -DSLXIO_TESTS=ON -DSLXIO_ASAN=ON
+            cmake-args: -DCMAKE_CXX_STANDARD=17 -DSLXIO_TESTS=ON -DSLXIO_ASAN=ON -DSLXIO_MDL=ON
 
           - name: GCC ThreadSanitizer
             os: ubuntu-latest
             compiler: gcc
             cxx-compiler: g++
-            cmake-args: -DCMAKE_CXX_STANDARD=17 -DSLXIO_TESTS=ON-DSLXIO_TSAN=ON
+            cmake-args: -DCMAKE_CXX_STANDARD=17 -DSLXIO_TESTS=ON -DSLXIO_TSAN=ON -DSLXIO_MDL=ON
 
           - name: Clang MemorySanitizer
             os: ubuntu-latest

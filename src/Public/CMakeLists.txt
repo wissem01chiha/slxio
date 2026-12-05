@@ -25,8 +25,6 @@ module_link_libraries(
   SimulinkAnnotation
   SimulinkStateflow)
 if(SLXIO_MDL)
-  module_link_libraries(
-    Public
-    IOImportMDL)
+  module_link_libraries(Public IOImportMDL)
 endif()
 add_subdirectory(Tests)

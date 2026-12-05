@@ -24,16 +24,12 @@ endif()
 if(SLXIO_PROGRAMS)
   add_subdirectory(Programs)
 endif()
-if(SLXIO_QT)
-  add_subdirectory(GUISupport)
-endif()
 
 add_library(SLXIO INTERFACE)
 add_library(SLXIO::SLXIO ALIAS SLXIO)
 target_include_directories(
-  SLXIO
-  INTERFACE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/Public>
-            $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/slxio>)
+  SLXIO INTERFACE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/Public>
+                  $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/slxio>)
 target_link_libraries(
   SLXIO
   INTERFACE SimulinkCore
@@ -43,13 +39,8 @@ target_link_libraries(
             SimulinkData
             SimulinkAnnotation
             SimulinkLayout
-            Public 
-            CommonCore
-            CommonColor
-            MathCommon
-            CommonArchive
-            ImportCommon
-            CommonSystem)
+  Public CommonCore CommonColor MathCommon CommonArchive ImportCommon
+         CommonSystem)
 if(SLXIO_MDL)
   target_link_libraries(SLXIO INTERFACE IOExportMDL IOImportMDL)
 endif()

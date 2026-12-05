@@ -13,9 +13,10 @@
 # the License.
 
 if(SLXIO_MDL)
-    add_internal_module(IOCommon)
+  add_internal_module(IOCommon)
 else()
-    add_internal_module(IOCommon Public/SimulinkFile.cpp Public/SimulinkFileInfo.cpp)
+  add_internal_module(IOCommon Public/SimulinkFile.cpp
+                      Public/SimulinkFileInfo.cpp)
 endif()
 module_link_libraries(IOCommon CommonCore pugixml SimulinkMisc yyjson)
 add_subdirectory(Tests)

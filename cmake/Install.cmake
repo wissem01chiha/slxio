@@ -29,7 +29,7 @@ else()
       CACHE STRING "Default license installation directory")
 endif()
 
-if(SLXIO_ENABLE_PKGCONFIG)
+if(SLXIO_PKGCONFIG)
   find_package(PkgConfig REQUIRED)
   configure_file(${PROJECT_SOURCE_DIR}/slxio.pc.in
                  ${PROJECT_BINARY_DIR}/slxio.pc @ONLY)
