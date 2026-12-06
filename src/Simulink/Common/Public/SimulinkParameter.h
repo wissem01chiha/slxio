@@ -29,6 +29,7 @@ namespace slxio
     public:
         SimulinkParameter();
         explicit SimulinkParameter(const std::string& value);
+        SimulinkParameter(const SimulinkParameter& other);
 
         std::string GetValue();
         uint16_t GetValueAsInt() const;

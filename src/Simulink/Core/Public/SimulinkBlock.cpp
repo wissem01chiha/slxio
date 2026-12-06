@@ -40,61 +40,8 @@ namespace slxio
     {
     }
 
-    std::string SimulinkBlock::GetResolvedType()
+    SimulinkBlock::~SimulinkBlock()
     {
-        return std::string();
-    }
-
-    std::shared_ptr<SimulinkBlock> SimulinkBlock::GetSubBlock(const std::string& name)
-    {
-        for (const auto& [key, value] : m_subBlocks)
-        {
-            if (key == name)
-            {
-                return value;
-            }
-        }
-        return nullptr;
-    }
-
-    std::set<SimulinkBlock> SimulinkBlock::GetSubBlocks() const
-    {
-        std::set<SimulinkBlock> subBlocks;
-        for (const auto& [index, subBlock] : m_subBlocks)
-        {
-            if (subBlock != nullptr)
-            {
-                subBlocks.insert(*subBlock);
-            }
-        }
-        return subBlocks;
-    }
-
-    bool SimulinkBlock::operator<(const SimulinkBlock& other) const
-    {
-        return m_index < other.m_index;
-    }
-
-    SimulinkBlockType SimulinkBlock::GetType() const
-    {
-        return m_type;
-    }
-    std::string SimulinkBlock::GetIndex() const
-    {
-        return m_index;
-    }
-    SimulinkBlockCategory SimulinkBlock::GetBlockCategory() const
-    {
-        return m_category;
-    }
-    bool SimulinkBlock::HasSubBlocks() const
-    {
-        return !m_subBlocks.empty();
-    }
-
-    void SimulinkBlock::Remove()
-    {
-        return;
     }
 
     std::vector<std::shared_ptr<ISimulinkElement>> SimulinkBlock::GetChildren() const
@@ -105,35 +52,6 @@ namespace slxio
     std::shared_ptr<SimulinkModel> SimulinkBlock::GetModel() const
     {
         return m_model;
-    }
-
-    ErrorCode SimulinkBlock::AddSubBlock(const SimulinkBlock& subBlock)
-    {
-        auto it = m_subBlocks.find(subBlock.GetIndex());
-        if (it != m_subBlocks.end())
-        {
-            return ErrorCode::BlockAlreadyExists;
-        }
-        m_subBlocks[subBlock.GetIndex()] = std::make_shared<SimulinkBlock>(subBlock);
-        return ErrorCode::Ok;
-    }
-
-    ErrorCode SimulinkBlock::SetParent(const std::shared_ptr<SimulinkBlock> parent)
-    {
-        if (parent == nullptr)
-        {
-            return ErrorCode::InvalidSimulinkBlock;
-        }
-        return parent->AddSubBlock(*this);
-    }
-
-    void SimulinkBlock::SetDefaultParameter(const std::string& name, SimulinkParameter& value)
-    {
-    }
-
-    void SimulinkBlock::Detach()
-    {
-        m_model.reset();
     }
 
     std::string SimulinkBlock::ToString() const
@@ -172,8 +90,105 @@ namespace slxio
     {
         return m_name;
     }
-    SimulinkBlock::~SimulinkBlock()
+
+    SimulinkBlockType SimulinkBlock::GetType() const
     {
+        return m_type;
+    }
+
+    std::string SimulinkBlock::GetIndex() const
+    {
+        return m_index;
+    }
+
+    SimulinkBlockCategory SimulinkBlock::GetBlockCategory() const
+    {
+        return m_category;
+    }
+
+    std::string SimulinkBlock::GetResolvedType()
+    {
+        return std::string();
+    }
+
+    bool SimulinkBlock::HasSubBlocks() const
+    {
+        return !m_subBlocks.empty();
+    }
+
+    bool SimulinkBlock::operator<(const SimulinkBlock& other) const
+    {
+        return m_index < other.m_index;
+    }
+
+    void SimulinkBlock::SetType(const SimulinkBlockType& type)
+    {
+        m_type = type;
+    }
+
+    void SimulinkBlock::SetDefaultParameter(const std::string& name, SimulinkParameter& value)
+    {
+        m_parameters.insert({name, std::make_shared<SimulinkParameter>(value)});
+    }
+
+    void SimulinkBlock::SetDefaultParameter(const std::string& name, SimulinkParameterPtr value)
+    {
+        m_parameters.insert({name, std::move(value)});
+    }
+
+    ErrorCode SimulinkBlock::AddSubBlock(const SimulinkBlock& subBlock)
+    {
+        auto it = m_subBlocks.find(subBlock.GetIndex());
+        if (it != m_subBlocks.end())
+        {
+            return ErrorCode::BlockAlreadyExists;
+        }
+        m_subBlocks[subBlock.GetIndex()] = std::make_shared<SimulinkBlock>(subBlock);
+        return ErrorCode::Ok;
+    }
+
+    ErrorCode SimulinkBlock::SetParent(const std::shared_ptr<SimulinkBlock> parent)
+    {
+        if (parent == nullptr)
+        {
+            return ErrorCode::InvalidSimulinkBlock;
+        }
+        return parent->AddSubBlock(*this);
+    }
+
+    std::shared_ptr<SimulinkBlock> SimulinkBlock::GetSubBlock(const std::string& name)
+    {
+        for (const auto& [key, value] : m_subBlocks)
+        {
+            if (key == name)
+            {
+                return value;
+            }
+        }
+        return nullptr;
+    }
+
+    std::set<SimulinkBlock> SimulinkBlock::GetSubBlocks() const
+    {
+        std::set<SimulinkBlock> subBlocks;
+        for (const auto& [index, subBlock] : m_subBlocks)
+        {
+            if (subBlock != nullptr)
+            {
+                subBlocks.insert(*subBlock);
+            }
+        }
+        return subBlocks;
+    }
+
+    void SimulinkBlock::Remove()
+    {
+        return;
+    }
+
+    void SimulinkBlock::Detach()
+    {
+        m_model.reset();
     }
 
 }; // namespace slxio

@@ -53,7 +53,8 @@ namespace slxio
         ArchiveAddFailed,
         ArchiveRemoveFailed,
         ArchiveCloseFailed,
-        InvalidXMLDocument
+        InvalidXMLDocument,
+        TypeCastFailed
     };
 
     /// Define a custom error category for  error codes

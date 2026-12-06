@@ -39,16 +39,17 @@ namespace slxio
         SimulinkBlock();
         explicit SimulinkBlock(const SimulinkBlockType& type);
         SimulinkBlock(const SimulinkBlock& origBlock);
+        ~SimulinkBlock();
 
+        // overrides
         std::vector<std::shared_ptr<ISimulinkElement>> GetChildren() const override;
-
         std::shared_ptr<SimulinkModel> GetModel() const override;
+        std::string ToString() const override;
 
-        NODISCARD ErrorCode AddSubBlock(const SimulinkBlock& subBlock);
-
-        virtual ErrorCode SetParent(const std::shared_ptr<SimulinkBlock> parent);
-
-        void SetDefaultParameter(const std::string& name, SimulinkParameter& value);
+        std::string GetName() const;
+        SimulinkBlockType GetType() const;
+        std::string GetIndex() const;
+        SimulinkBlockCategory GetBlockCategory() const;
 
         /**
          * If this block is of type 'Reference' this returns
@@ -56,7 +57,19 @@ namespace slxio
          * this just returns the type of the block.
          */
         std::string GetResolvedType();
+        bool HasSubBlocks() const;
 
+        /** Orders blocks by their index, matching how sub blocks are keyed. */
+        bool operator<(const SimulinkBlock& other) const;
+
+        void SetType(const SimulinkBlockType& type);
+
+        void SetDefaultParameter(const std::string& name, SimulinkParameter& value);
+        void SetDefaultParameter(const std::string& name, SimulinkParameterPtr value);
+
+        NODISCARD ErrorCode AddSubBlock(const SimulinkBlock& subBlock);
+        virtual ErrorCode SetParent(const std::shared_ptr<SimulinkBlock> parent);
+        
         /**
          * Get named sub block or nullptr if no sub block with the given
          * name is present.
@@ -68,15 +81,7 @@ namespace slxio
          * Copies share their own sub blocks, ports and parameters with the originals.
          */
         std::set<SimulinkBlock> GetSubBlocks() const;
-
-        /** Orders blocks by their index, matching how sub blocks are keyed. */
-        bool operator<(const SimulinkBlock& other) const;
-
-        SimulinkBlockCategory GetBlockCategory() const;
-
-        /** Returns whether this block has subBlocks. */
-        bool HasSubBlocks() const;
-
+        
         /**
          * Unlinks this object from the simulink tree. Also removes all sub-blocks,
          * ports and annotations
@@ -88,13 +93,6 @@ namespace slxio
          * not unlink sub-blocks, ports and annotations.
          */
         void Detach();
-
-        std::string ToString() const override;
-        std::string GetName() const;
-        SimulinkBlockType GetType() const;
-        std::string GetIndex() const;
-
-        ~SimulinkBlock();
 
     private:
         std::string m_index;

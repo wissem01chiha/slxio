@@ -16,16 +16,7 @@ namespace slxio
     TEST_CASE("Object builder parsing test")
     {
         pugi::xml_document document;
-        REQUIRE(document.load_string(
-            "<Object ObjectID=\"2\" PropName=\"container\" ClassName=\"Example\" Version=\"1\">"
-            "<P Name=\"Count\" Class=\"uint32\">4</P>"
-            "<Object ObjectID=\"3\" PropName=\"nested\">"
-            "<P Name=\"Name\" Class=\"char\">child</P>"
-            "</Object>"
-            "<Array PropName=\"items\" Type=\"Cell\" Dimension=\"1*1\">"
-            "<Object ObjectID=\"4\"/>"
-            "</Array>"
-            "</Object>"));
+        REQUIRE(document.load_file("data/Object.xml"));
 
         SimulinkObjectSLXBuilder builder;
         SLXSection input(document.child("Object"));

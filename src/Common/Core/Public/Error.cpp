@@ -79,6 +79,8 @@ namespace slxio
             return "invalid operation or operation not allowed";
         case ErrorCode::InvalidXMLDocument:
             return "invalid XML document";
+        case ErrorCode::TypeCastFailed:
+            return "data type cast failed";
         default:
             return "unknown error";
         }

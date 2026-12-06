@@ -1,5 +1,6 @@
 #include <doctest.h>
 #include "SimulinkParameter.h"
+#include "SimulinkParameterInfo.h"
 
 namespace slxio
 {
@@ -46,6 +47,21 @@ namespace slxio
         param.SetSimulinkDataType(SimulinkDataType::Double);
 
         CHECK(param.GetSimulinkDataType() == SimulinkDataType::Double);
+    }
+
+    TEST_CASE("Simulink parameter copy constructor test")
+    {
+        SimulinkParameter param("123");
+        param.SetSimulinkDataType(SimulinkDataType::Double);
+        param.GetSimulinkParameterInfo().SetDescription("source");
+
+        SimulinkParameter copy(param);
+        copy.GetSimulinkParameterInfo().SetDescription("copy");
+
+        CHECK(copy.GetValue() == "123");
+        CHECK(copy.GetSimulinkDataType() == SimulinkDataType::Double);
+        CHECK(copy.GetSimulinkParameterInfo().GetDescription() == "copy");
+        CHECK(param.GetSimulinkParameterInfo().GetDescription() == "source");
     }
 
 }; // namespace slxio

@@ -35,6 +35,9 @@ namespace slxio
         pugi::xml_node modelNode = doc.child(SLXParameter::SECTION_ModelInformation);
         RETURN_IF_EMPTY(modelNode, {ErrorCode::InvalidXMLDocument, nullptr, {}});
 
+        pugi::xml_node modelSection = modelNode.child(SLXParameter::SECTION_Model);
+        RETURN_IF_EMPTY(modelSection, {ErrorCode::InvalidXMLDocument, nullptr, {}});
+
         std::shared_ptr<SimulinkModel> model = std::make_shared<SimulinkModel>();
 
         return BuildObject{ErrorCode::Ok, model, {}};

@@ -1,0 +1,19 @@
+<Block BlockType="Reference" Name="AWGN&#xA;Channel" SID="1">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[755, 39, 835, 81]</P>
+    <P Name="ZOrder">-1</P>
+    <P Name="SourceBlock">commchan2/AWGN Channel</P>
+    <P Name="SourceType">AWGN Channel</P>
+    <InstanceData>
+        <P Name="ShowPortLabels">on</P>
+        <P Name="seed">67</P>
+        <P Name="noiseMode">Signal to noise ratio  (Eb/No)</P>
+        <P Name="EbNodB">7</P>
+        <P Name="EsNodB">10</P>
+        <P Name="SNRdB">10</P>
+        <P Name="bitsPerSym">1</P>
+        <P Name="Ps">1</P>
+        <P Name="Tsym">1</P>
+        <P Name="variance">1</P>
+    </InstanceData>
+</Block>

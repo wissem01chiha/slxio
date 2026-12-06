@@ -29,6 +29,12 @@ namespace slxio
     {
     }
 
+    SimulinkParameter::SimulinkParameter(const SimulinkParameter& other)
+        : m_value(other.m_value), m_dataType(other.m_dataType),
+          m_information(std::make_unique<SimulinkParameterInfo>(*other.m_information))
+    {
+    }
+
     SimulinkParameter::~SimulinkParameter() = default;
 
     std::string SimulinkParameter::GetValue()

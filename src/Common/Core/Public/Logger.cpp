@@ -17,9 +17,7 @@
 #include "CommonPCH.h"
 #include "Logger.h"
 #include "LoggerOptions.h"
-#include <spdlog/async.h>
-#include <spdlog/sinks/basic_file_sink.h>
-#include <spdlog/spdlog.h>
+#include <spdlog.h>
 #include "Diagnostic.h"
 
 namespace slxio
@@ -54,6 +52,11 @@ namespace slxio
         {
             std::cout << diagnostic.message;
         }
+    }
+
+    void Logger::Info(const char* message)
+    {
+        spdlog::info("{}", message);
     }
 
     void Logger::Flush() const

@@ -26,6 +26,7 @@
 #endif
 #include "Archive.h"
 #include "Tempdir.h"
+#include "Logger.h"
 
 namespace slxio
 {
@@ -34,6 +35,7 @@ namespace slxio
     {
         if (path.empty() || !fs::exists(path))
         {
+            Logger::Info("file do not exists");
             return nullptr;
         }
         // create a temporary directory to extract the archive
