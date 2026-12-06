@@ -147,9 +147,10 @@ namespace slxio
         return ErrorCode::InvalidOperation;
     }
 
-    SimulinkParameterPtr SimulinkModel::GetConfigSetDefaultParameter(std::string config, std::string name) const
+    SimulinkParameterPtr SimulinkModel::GetConfigSetDefaultParameter(std::string config,
+                                                                     std::string name) const
     {
-        if(name.empty())
+        if (name.empty())
         {
             return nullptr;
         }
@@ -211,7 +212,8 @@ namespace slxio
         return ErrorCode::Ok;
     }
 
-    SimulinkParameterPtr SimulinkModel::GetConfigSetParameter(std::string config, std::string name) const
+    SimulinkParameterPtr SimulinkModel::GetConfigSetParameter(std::string config,
+                                                              std::string name) const
     {
         if (config.empty() || name.empty())
         {
@@ -253,7 +255,7 @@ namespace slxio
 
     void SimulinkModel::SetLineDefaultParameter(std::string name, SimulinkParameter& value)
     {
-        if(name.empty())
+        if (name.empty())
         {
             return;
         }

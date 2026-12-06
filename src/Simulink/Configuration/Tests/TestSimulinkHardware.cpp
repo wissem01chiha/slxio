@@ -3,7 +3,7 @@
 
 namespace slxio
 {
-    TEST_CASE("simulink hardware")
+    TEST_CASE("Simulink hardware test")
     {
     }
 

@@ -91,7 +91,8 @@ namespace slxio
         NODISCARD ErrorCode SetParent(const SimulinkBlockPtr parent) override;
 
         // Get the configuration default parameter value by name, returns nullptr if not found.
-        SimulinkParameterPtr GetConfigSetDefaultParameter(std::string config, std::string name) const;
+        SimulinkParameterPtr GetConfigSetDefaultParameter(std::string config,
+                                                          std::string name) const;
 
         // Get a configuration by it's name
         SimulinkConfigSetPtr GetConfigSet(const std::string& name) const;
@@ -120,7 +121,6 @@ namespace slxio
         ~SimulinkModel() = default;
 
     private:
-
         friend class SimulinkModelBuilder;
 
         std::string m_name;

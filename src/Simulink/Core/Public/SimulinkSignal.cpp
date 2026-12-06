@@ -38,7 +38,12 @@ namespace slxio
 
     void SimulinkSignal::SetDataType(const char* type)
     {
-        m_dataType = ParseSimulinkDataType(std::string(type));
+        if (type == nullptr)
+            return;
+
+        const auto parsedDataType = ParseSimulinkDataType(std::string(type));
+        if (parsedDataType)
+            m_dataType = *parsedDataType;
     }
     void SimulinkSignal::SetComplexityType(const char* complexityType)
     {

@@ -16,7 +16,10 @@
 
 #include "Common.h"
 #include "SimulinkModel.h"
-#include "SimulinkModelBuilder.h"
+#include "SimulinkModelSLXBuilder.h"
+#if SLXIO_MDL
+#include "SimulinkModelMDLBuilder.h"
+#endif
 #include "Archive.h"
 #include "Tempdir.h"
 
@@ -29,7 +32,7 @@ namespace slxio
         {
             return nullptr;
         }
-        SimulinkModelBuilder mdlbuilder;
+        SimulinkModelSLXBuilder mdlbuilder;
 
         return new SimulinkModel();
     }

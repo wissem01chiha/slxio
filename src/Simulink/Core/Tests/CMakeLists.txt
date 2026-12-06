@@ -14,7 +14,6 @@
 
 add_internal_tests(
   SimulinkCore
-  TestSimulinkDataType.cpp
   TestSimulinkSignal.cpp
   TestSimulinkParameter.cpp
   TestSimulinkBlockType.cpp

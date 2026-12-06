@@ -34,12 +34,12 @@ namespace slxio
     // Append the outcome from many builders into a single outcome
     BuildObject Aggregate(const std::vector<BuildObject>& objects);
 
-    // Provide a way to log the build outcome from collected error codes, 
+    // Provide a way to log the build outcome from collected error codes,
     // this only logs the error code and message, it does not log the output object.
     // forward to message function in error category
     std::string Message(const BuildObject& object);
 
-    // Return the first non-ok BuildObject and it's error code, if 
+    // Return the first non-ok BuildObject and it's error code, if
     // all BuildObjects are ok, return a BuildObject with ErrorCode::Ok
     BuildObject FirstError(const std::vector<BuildObject>& objects);
 

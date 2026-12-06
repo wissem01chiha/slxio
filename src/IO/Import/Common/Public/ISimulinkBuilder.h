@@ -23,17 +23,12 @@
 
 namespace slxio
 {
-    struct BuildResult
-    {
-        ErrorCode m_error;
-        std::shared_ptr<IObject> m_output;
-    };
 
     class ISimulinkBuilder
     {
     public:
         virtual ~ISimulinkBuilder() = default;
-        virtual BuildResult Build(const IObject& input) = 0;
+        virtual BuildObject Build(const IObject& input) = 0;
     };
 
 }; // namespace slxio

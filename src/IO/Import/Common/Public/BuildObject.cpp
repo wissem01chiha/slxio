@@ -14,16 +14,16 @@
  * limitations under the License.
  */
 
- #include "BuildObject.h"
+#include "BuildObject.h"
 
 namespace slxio
 {
     BuildObject Aggregate(const std::vector<BuildObject>& objects)
     {
         BuildObject result{ErrorCode::Ok, nullptr, {}};
-        for(const auto& obj : objects)
+        for (const auto& obj : objects)
         {
-            if(result.m_error == ErrorCode::Ok && obj.m_error != ErrorCode::Ok)
+            if (result.m_error == ErrorCode::Ok && obj.m_error != ErrorCode::Ok)
             {
                 result.m_error = obj.m_error;
             }
@@ -37,11 +37,11 @@ namespace slxio
         std::ostringstream oss;
         const std::error_code ec = make_error_code(object.m_error);
         oss << "[" << ec.value() << ", " << ec.message();
-        if(!object.m_children.empty())
+        if (!object.m_children.empty())
         {
             oss << ", [";
             bool first = true;
-            for(const auto& child : object.m_children)
+            for (const auto& child : object.m_children)
             {
                 oss << (first ? "" : ", ") << Message(child);
                 first = false;
@@ -55,14 +55,14 @@ namespace slxio
 
     BuildObject FirstError(const std::vector<BuildObject>& objects)
     {
-        if(objects.empty())
+        if (objects.empty())
         {
             return BuildObject{ErrorCode::Ok, nullptr, {}};
         }
 
-        for(const auto& obj : objects)
+        for (const auto& obj : objects)
         {
-            if(obj.m_error != ErrorCode::Ok)
+            if (obj.m_error != ErrorCode::Ok)
             {
                 return obj;
             }
@@ -71,4 +71,3 @@ namespace slxio
     }
 
 } // namespace slxio
- 

@@ -56,7 +56,7 @@ namespace slxio
         return {};
     }
 
-    SimulinkDataType ParseSimulinkDataType(const std::string& type)
+    std::optional<SimulinkDataType> ParseSimulinkDataType(const std::string& type)
     {
         if (type == "double")
             return SimulinkDataType::Double;
@@ -87,7 +87,7 @@ namespace slxio
         if (type == "auto")
             return SimulinkDataType::Auto;
 
-        throw std::invalid_argument("unknown string: " + type);
+        return std::nullopt;
     }
 
     bool IsNumeric(SimulinkDataType type)

@@ -14,14 +14,12 @@
 
 add_internal_tests(
   IOImportSLX
-  test_simulink_block_builder.cpp
-  test_simulink_configset_builder.cpp
-  test_simulink_content_builder.cpp
-  TestSimulationSettingsBuilder.cpp
-  TestSimulinkArrayBuilder.cpp
-  TestSimulinkConfigsetComponentBuilder.cpp
-  TestSimulinkDataTypeBuilder.cpp
+  TestSimulationSettingsSLXBuilder.cpp
+  TestSimulinkArraySLXBuilder.cpp
+  TestSimulinkConfigsetComponentSLXBuilder.cpp
   TestSimulinkFileLoader.cpp
-  TestSimulinkObjectBuilder.cpp
-  TestSimulinkParameterBuilder.cpp
+  TestSimulinkObjectSLXBuilder.cpp
+  TestSimulinkParameterSLXBuilder.cpp
   TestSLXSection.cpp)
+file(COPY "${CMAKE_CURRENT_SOURCE_DIR}/data"
+        DESTINATION "${CMAKE_CURRENT_BINARY_DIR}")

@@ -20,16 +20,15 @@
 
 namespace slxio
 {
-
     BuildObject ParallelBuilderExecutor::Execute(std::vector<BuilderTask> tasks) const
     {
-        if(tasks.empty())
+        if (tasks.empty())
         {
             return BuildObject{ErrorCode::Ok, nullptr, {}};
         }
-        for(const auto& task : tasks)
+        for (const auto& task : tasks)
         {
-            if(task.m_builder == nullptr || task.m_input == nullptr)
+            if (task.m_builder == nullptr || task.m_input == nullptr)
             {
                 return BuildObject{ErrorCode::InvalidArgument, nullptr, {}};
             }

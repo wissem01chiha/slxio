@@ -16,7 +16,7 @@
 
 #pragma once
 
-#include <pugixml/pugixml.h>
+#include <pugixml.h>
 #include "CommonPCH.h"
 #include "ISection.h"
 

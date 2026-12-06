@@ -22,7 +22,7 @@ namespace slxio
 {
 
     struct SimulinkAnnotationStyle;
-    struct SimulinkAnnotationLayout;
+    class SimulinkAnnotationLayout;
 
     class SimulinkAnnotation final
     {

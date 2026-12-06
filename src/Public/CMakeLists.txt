@@ -23,7 +23,9 @@ module_link_libraries(
   SimulinkMisc
   SimulinkConfiguration
   SimulinkAnnotation
-  SimulinkStateflow)
+  SimulinkStateflow
+  IOImportSLX
+)
 if(SLXIO_MDL)
   module_link_libraries(Public IOImportMDL)
 endif()

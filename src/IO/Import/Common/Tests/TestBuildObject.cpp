@@ -26,12 +26,14 @@ namespace slxio
         BuildObject aggregated = Aggregate(objects);
         std::string message = Message(aggregated);
         INFO(message);
-        const std::string expect = "[2, invalid argument, [[0, success], [2, invalid argument], [3, invalid data type]]]";
+        const std::string expect =
+            "[2, invalid argument, [[0, success], [2, invalid argument], [3, invalid data type]]]";
         CHECK(message == expect);
 
         BuildObject nested{ErrorCode::InvalidOperation, nullptr, {obj1, obj2}};
         std::string nestedMessage = Message(nested);
         INFO(nestedMessage);
-        CHECK(nestedMessage == "[6, invalid operation or operation not allowed, [[0, success], [2, invalid argument]]]");
+        CHECK(nestedMessage == "[6, invalid operation or operation not allowed, [[0, success], [2, "
+                               "invalid argument]]]");
     }
 } // namespace slxio

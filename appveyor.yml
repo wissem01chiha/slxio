@@ -24,8 +24,8 @@ configuration:
 
 build_script:
   - echo Running cmake...
-  - cmake -S . -B build -G "%CMAKE_GENERATOR%" -A %PLATFORM%
+  - cmake -S . -B build -G "%CMAKE_GENERATOR%" -A %PLATFORM% -DSLXIO_TESTS=ON
   - cmake --build build --config %CONFIGURATION%
 
 test_script:
-  - ctest -C %CONFIGURATION% --output-on-failure --timeout 500 -E parallel_for
+  - ctest --test-dir build -C %CONFIGURATION% --output-on-failure --timeout 500 -E parallel_for

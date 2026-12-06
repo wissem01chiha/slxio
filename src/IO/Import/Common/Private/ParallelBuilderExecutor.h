@@ -24,14 +24,13 @@
 
 namespace slxio
 {
-
     struct BuilderTask
     {
         std::unique_ptr<ISimulinkBuilder> m_builder;
         std::shared_ptr<const IObject> m_input;
     };
 
-    class ParallelBuilderExecutor final 
+    class ParallelBuilderExecutor final
     {
     public:
         BuildObject Execute(std::vector<BuilderTask> tasks) const;
