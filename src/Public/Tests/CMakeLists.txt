@@ -13,3 +13,4 @@
 # the License.
 
 add_internal_tests(Public TestLoadSystem.cpp TestModelInfo.cpp)
+add_internal_tests_data(Public data/TestAsset6.slx)

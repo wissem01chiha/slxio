@@ -1,0 +1,33 @@
+<EditorSettings>
+    <P Name="SampleTimeColors">off</P>
+    <P Name="SampleTimeAnnotations">off</P>
+    <P Name="LibraryLinkDisplay">none</P>
+    <P Name="WideLines">off</P>
+    <P Name="ShowLineDimensions">off</P>
+    <P Name="ShowPortDataTypes">off</P>
+    <P Name="ShowAllPropagatedSignalLabels">off</P>
+    <P Name="PortDataTypeDisplayFormat">AliasTypeOnly</P>
+    <P Name="ShowEditTimeErrors">on</P>
+    <P Name="ShowEditTimeWarnings">on</P>
+    <P Name="ShowEditTimeAdvisorChecks">off</P>
+    <P Name="ShowPortUnits">off</P>
+    <P Name="ShowDesignRanges">off</P>
+    <P Name="ShowLoopsOnError">on</P>
+    <P Name="IgnoreBidirectionalLines">off</P>
+    <P Name="ShowStorageClass">off</P>
+    <P Name="ShowTestPointIcons">on</P>
+    <P Name="ShowSignalResolutionIcons">on</P>
+    <P Name="ShowViewerIcons">on</P>
+    <P Name="VariantCondition">off</P>
+    <P Name="ShowLinearizationAnnotations">on</P>
+    <P Name="ShowVisualizeInsertedRTB">on</P>
+    <P Name="ShowMarkup">on</P>
+    <P Name="BlockNameDataTip">off</P>
+    <P Name="BlockParametersDataTip">off</P>
+    <P Name="BlockDescriptionStringDataTip">off</P>
+    <P Name="BlockVariantConditionDataTip">off</P>
+    <P Name="BrowserShowLibraryLinks">off</P>
+    <P Name="FunctionConnectors">off</P>
+    <P Name="BrowserLookUnderMasks">off</P>
+    <P Name="MultiThreadCoSim">on</P>
+</EditorSettings>

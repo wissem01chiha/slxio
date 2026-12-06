@@ -121,8 +121,10 @@ namespace slxio
         ~SimulinkModel() = default;
 
     private:
-        friend class SimulinkModelBuilder;
-
+        friend class SimulinkModelSLXBuilder;
+#if SLXIO_MDL
+        friend class SimulinkModelMDLBuilder;
+#endif
         std::string m_name;
         std::string m_originId;
         SimulinkModelType m_type;
