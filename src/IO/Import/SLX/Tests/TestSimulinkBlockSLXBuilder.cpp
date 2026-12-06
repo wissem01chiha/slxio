@@ -5,34 +5,33 @@
 
 namespace slxio
 {
-    namespace 
+    namespace
     {
-        class OtherObj : public IObject{
-
+        class OtherObj : public IObject
+        {
         };
-    } // namespace 
-    
+    } // namespace
 
     TEST_CASE("Simulink block builder invalid input type test")
     {
-       SimulinkBlockSLXBuilder builder;
-       OtherObj obj;
-       BuildObject result = builder.Build(obj);
-       CHECK(result.m_error != ErrorCode::Ok);
-       CHECK(result.m_children.empty());
-       CHECK(result.m_output==nullptr);
+        SimulinkBlockSLXBuilder builder;
+        OtherObj obj;
+        BuildObject result = builder.Build(obj);
+        CHECK(result.m_error != ErrorCode::Ok);
+        CHECK(result.m_children.empty());
+        CHECK(result.m_output == nullptr);
     }
 
     TEST_CASE("Simulink block builder global parse valid input test")
     {
         pugi::xml_document document;
         REQUIRE(document.load_file("data/Block.xml"));
-        
+
         SimulinkBlockSLXBuilder builder;
         SLXSection input(document.child("Block"));
         BuildObject result = builder.Build(input);
-        CHECK(result.m_error==ErrorCode::Ok);
-        CHECK(result.m_output!=nullptr);
+        CHECK(result.m_error == ErrorCode::Ok);
+        CHECK(result.m_output != nullptr);
         CHECK(!result.m_children.empty());
     }
 

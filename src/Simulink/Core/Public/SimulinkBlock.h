@@ -69,7 +69,7 @@ namespace slxio
 
         NODISCARD ErrorCode AddSubBlock(const SimulinkBlock& subBlock);
         virtual ErrorCode SetParent(const std::shared_ptr<SimulinkBlock> parent);
-        
+
         /**
          * Get named sub block or nullptr if no sub block with the given
          * name is present.
@@ -81,7 +81,7 @@ namespace slxio
          * Copies share their own sub blocks, ports and parameters with the originals.
          */
         std::set<SimulinkBlock> GetSubBlocks() const;
-        
+
         /**
          * Unlinks this object from the simulink tree. Also removes all sub-blocks,
          * ports and annotations
