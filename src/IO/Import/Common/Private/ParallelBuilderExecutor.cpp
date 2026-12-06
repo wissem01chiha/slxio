@@ -20,7 +20,7 @@
 
 namespace slxio
 {
-    BuildObject ParallelBuilderExecutor::Execute(std::vector<BuilderTask> tasks) const
+    BuildObject ParallelBuilderExecutor::Execute(const std::vector<BuilderTask>& tasks) const
     {
         if (tasks.empty())
         {

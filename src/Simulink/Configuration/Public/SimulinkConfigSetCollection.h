@@ -42,7 +42,8 @@ namespace slxio
     public:
         using ConfigSetMap = std::map<std::string, SimulinkConfigSet>;
 
-        ConfigSetCollectionResult Add(SimulinkConfigSet configSet);
+        ConfigSetCollectionResult Add(const SimulinkConfigSet& configSet);
+        ConfigSetCollectionResult Add(SimulinkConfigSet&& configSet);
         ConfigSetCollectionResult Remove(const std::string& name);
         ConfigSetCollectionResult Rename(const std::string& name, std::string newName);
         ConfigSetCollectionResult SetActive(const std::string& name);

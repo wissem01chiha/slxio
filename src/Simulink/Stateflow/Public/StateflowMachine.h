@@ -35,7 +35,7 @@ namespace slxio
         StateflowMachine();
         StateflowMachine(StateflowMachine& orig);
 
-        void AddChart(std::string fqName, StateflowChart& chart);
+        void AddChart(const std::string& fqName, StateflowChart& chart);
         void AddTarget(const StateflowTarget& target);
 
         StateflowChart& GetChart(std::string fqName);

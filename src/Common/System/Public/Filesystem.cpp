@@ -143,7 +143,7 @@ namespace slxio
 
         fs::path path{structure};
 
-        if (!structure.empty() && structure.back() != '/' && structure.back() != '\\')
+        if (structure.back() != '/' && structure.back() != '\\')
         {
             path = path.parent_path();
         }

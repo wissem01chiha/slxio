@@ -19,8 +19,8 @@
 namespace slxio
 {
     StateflowElementBase::StateflowElementBase(const StateflowElementBase& orig)
+        : m_parent(orig.m_parent)
     {
-        m_parent = orig.m_parent;
     }
 
     void StateflowElementBase::SetParent(std::shared_ptr<StateflowElementBase> parent)

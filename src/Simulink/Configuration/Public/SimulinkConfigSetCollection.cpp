@@ -19,17 +19,32 @@
 namespace slxio
 {
 
-    ConfigSetCollectionResult SimulinkConfigSetCollection::Add(SimulinkConfigSet configSet)
+    namespace
     {
-        if (configSet.GetName().empty())
+        template <typename ConfigSet>
+        ConfigSetCollectionResult AddConfigSet(std::map<std::string, SimulinkConfigSet>& configSets,
+                                               ConfigSet&& configSet)
         {
-            return ConfigSetCollectionResult::InvalidName;
-        }
+            if (configSet.GetName().empty())
+            {
+                return ConfigSetCollectionResult::InvalidName;
+            }
 
-        const std::string name = configSet.GetName();
-        const auto inserted = m_configSets.emplace(name, std::move(configSet));
-        return inserted.second ? ConfigSetCollectionResult::Success
-                               : ConfigSetCollectionResult::AlreadyExists;
+            const std::string name = configSet.GetName();
+            const auto inserted = configSets.emplace(name, std::forward<ConfigSet>(configSet));
+            return inserted.second ? ConfigSetCollectionResult::Success
+                                   : ConfigSetCollectionResult::AlreadyExists;
+        }
+    } // namespace
+
+    ConfigSetCollectionResult SimulinkConfigSetCollection::Add(const SimulinkConfigSet& configSet)
+    {
+        return AddConfigSet(m_configSets, configSet);
+    }
+
+    ConfigSetCollectionResult SimulinkConfigSetCollection::Add(SimulinkConfigSet&& configSet)
+    {
+        return AddConfigSet(m_configSets, std::move(configSet));
     }
 
     ConfigSetCollectionResult SimulinkConfigSetCollection::Remove(const std::string& name)

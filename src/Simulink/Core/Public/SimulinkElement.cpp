@@ -28,9 +28,8 @@ namespace slxio
     {
     }
 
-    SimulinkElement::SimulinkElement(const SimulinkElement& element)
+    SimulinkElement::SimulinkElement(const SimulinkElement& element) : m_model(element.GetModel())
     {
-        m_model = element.GetModel();
     }
 
     std::vector<std::shared_ptr<ISimulinkElement>> SimulinkElement::GetChildren() const

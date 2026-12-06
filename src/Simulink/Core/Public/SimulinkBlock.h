@@ -48,7 +48,7 @@ namespace slxio
 
         virtual ErrorCode SetParent(const std::shared_ptr<SimulinkBlock> parent);
 
-        void SetDefaultParameter(std::string name, SimulinkParameter& value);
+        void SetDefaultParameter(const std::string& name, SimulinkParameter& value);
 
         /**
          * If this block is of type 'Reference' this returns

@@ -21,7 +21,7 @@ namespace slxio
 {
     Archive::Archive() = default;
 
-    Archive::Archive(const fs::path& file) : m_file(file)
+    Archive::Archive(const fs::path& file) : m_file(file), m_info{}
     {
     }
 

@@ -40,25 +40,26 @@ namespace slxio
     public:
         SimulinkModel();
         SimulinkModel(const SimulinkModel&) = default;
-        SimulinkModel(SimulinkModelType type, std::string name);
+        SimulinkModel(SimulinkModelType type, const std::string& name);
+        SimulinkModel(SimulinkModelType type, std::string&& name);
 
         // Retrun nullptr
         std::shared_ptr<SimulinkModel> GetModel() const override;
         std::vector<std::shared_ptr<ISimulinkElement>> GetChildren() const override;
 
         //  Set a default parameter for all model blocks.
-        void SetBlockDefaultParameter(std::string name, SimulinkParameter& value);
+        void SetBlockDefaultParameter(const std::string& name, SimulinkParameter& value);
 
         // Set & default parameter for all blocks of a specified type.
         void SetBlockTypeDefaultParameter(SimulinkBlockType type,
-                                          std::string name,
+                                          const std::string& name,
                                           SimulinkParameter& value);
 
         // Set default parameter for lines.
-        void SetLineDefaultParameter(std::string name, SimulinkParameter& value);
+        void SetLineDefaultParameter(const std::string& name, SimulinkParameter& value);
 
         // Get default annotation parameter.
-        SimulinkParameterPtr GetAnnotationDefaultParameter(std::string name) const;
+        SimulinkParameterPtr GetAnnotationDefaultParameter(const std::string& name) const;
 
         // Get names of annotation default parameters.
         std::set<std::string> GetAnnotationDefaultParameterNames() const;
@@ -68,10 +69,10 @@ namespace slxio
          * with the models name. This returns nullptr if the block was not
          * found.
          */
-        SimulinkBlockPtr GetBlock(std::string blockId) const;
+        SimulinkBlockPtr GetBlock(const std::string& blockId) const;
 
         // Get block default parameter.
-        SimulinkParameterPtr GetBlockDefaultParameter(std::string name) const;
+        SimulinkParameterPtr GetBlockDefaultParameter(const std::string& name) const;
 
         /**
          * Get named default parameter for a given type. If a type-specific
@@ -79,7 +80,7 @@ namespace slxio
          *  is returned.
          */
         SimulinkParameterPtr GetTypeBlockDefaultParameter(SimulinkBlockType type,
-                                                          std::string name) const;
+                                                          const std::string& name) const;
 
         // Get names of block default parameters.
         std::set<std::string> GetBlockDefaultParameterNames() const;
@@ -91,8 +92,8 @@ namespace slxio
         NODISCARD ErrorCode SetParent(const SimulinkBlockPtr parent) override;
 
         // Get the configuration default parameter value by name, returns nullptr if not found.
-        SimulinkParameterPtr GetConfigSetDefaultParameter(std::string config,
-                                                          std::string name) const;
+        SimulinkParameterPtr GetConfigSetDefaultParameter(const std::string& config,
+                                                          const std::string& name) const;
 
         // Get a configuration by it's name
         SimulinkConfigSetPtr GetConfigSet(const std::string& name) const;
@@ -102,12 +103,13 @@ namespace slxio
                                          const SimulinkConfigSetPtr& config);
 
         // Set the value of a given parameter in a given configuration
-        NODISCARD ErrorCode SetConfigSetParameter(std::string config,
-                                                  std::string name,
+        NODISCARD ErrorCode SetConfigSetParameter(const std::string& config,
+                                                  const std::string& name,
                                                   SimulinkParameterPtr value);
 
         // Get the value of a given parameter in a given configuration
-        SimulinkParameterPtr GetConfigSetParameter(std::string config, std::string name) const;
+        SimulinkParameterPtr GetConfigSetParameter(const std::string& config,
+                                                   const std::string& name) const;
 
         // Get Stateflow machine of this model (may be nullptr).
         StateflowMachinePtr GetStateflowMachine() const;

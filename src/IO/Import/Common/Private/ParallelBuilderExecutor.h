@@ -33,7 +33,7 @@ namespace slxio
     class ParallelBuilderExecutor final
     {
     public:
-        BuildObject Execute(std::vector<BuilderTask> tasks) const;
+        BuildObject Execute(const std::vector<BuilderTask>& tasks) const;
     };
 
 }; // namespace slxio

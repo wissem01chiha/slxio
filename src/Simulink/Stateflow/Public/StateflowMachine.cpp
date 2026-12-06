@@ -36,7 +36,7 @@ namespace slxio
         // }
     }
 
-    void StateflowMachine::AddChart(std::string fqName, StateflowChart& chart)
+    void StateflowMachine::AddChart(const std::string& fqName, StateflowChart& chart)
     {
         // charts.put(fqName, chart);
         // chart.setParent(this);

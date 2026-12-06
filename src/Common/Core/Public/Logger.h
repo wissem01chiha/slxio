@@ -32,7 +32,7 @@ namespace slxio
         Logger(const Logger&) = delete;
         Logger& operator=(const Logger&) = delete;
         void Init();
-        void Log(const Diagnostic& diagnostic) noexcept;
+        void Log(const Diagnostic& diagnostic);
         void Flush() const;
 
         const LoggerOptions& GetOptions() const;

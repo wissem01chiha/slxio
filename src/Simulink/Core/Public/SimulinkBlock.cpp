@@ -32,17 +32,12 @@ namespace slxio
           m_category(SimulinkBlockCategory::NotSupported) {};
 
     SimulinkBlock::SimulinkBlock(const SimulinkBlock& origBlock)
+        : SimulinkElement(origBlock), m_index(origBlock.m_index), m_name(origBlock.m_name),
+          m_type(origBlock.m_type), m_category(origBlock.m_category), m_model(origBlock.m_model),
+          m_annotations(origBlock.m_annotations), m_parameters(origBlock.m_parameters),
+          m_subBlocks(origBlock.m_subBlocks), m_inPorts(origBlock.m_inPorts),
+          m_outPorts(origBlock.m_outPorts)
     {
-        m_index = origBlock.m_index;
-        m_name = origBlock.m_name;
-        m_type = origBlock.m_type;
-        m_category = origBlock.m_category;
-        m_annotations = origBlock.m_annotations;
-        m_model = origBlock.m_model;
-        m_parameters = origBlock.m_parameters;
-        m_subBlocks = origBlock.m_subBlocks;
-        m_inPorts = origBlock.m_inPorts;
-        m_outPorts = origBlock.m_outPorts;
     }
 
     std::string SimulinkBlock::GetResolvedType()
@@ -132,7 +127,7 @@ namespace slxio
         return parent->AddSubBlock(*this);
     }
 
-    void SimulinkBlock::SetDefaultParameter(std::string name, SimulinkParameter& value)
+    void SimulinkBlock::SetDefaultParameter(const std::string& name, SimulinkParameter& value)
     {
     }
 

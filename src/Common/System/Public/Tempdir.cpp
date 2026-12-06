@@ -30,15 +30,13 @@ namespace slxio
         fs::create_directories(m_root_path);
     }
 
-    Tempdir::Tempdir(fs::path root_path)
+    Tempdir::Tempdir(fs::path root_path) : m_root_path(std::move(root_path))
     {
-        m_root_path = std::move(root_path);
         fs::create_directories(m_root_path);
     }
 
-    Tempdir::Tempdir(fs::path root_path, CleanupOption cleanup)
+    Tempdir::Tempdir(fs::path root_path, CleanupOption cleanup) : m_root_path(std::move(root_path))
     {
-        m_root_path = std::move(root_path);
         m_config.m_cleanup = cleanup;
         fs::create_directories(m_root_path);
     }

@@ -25,7 +25,7 @@ namespace slxio
     struct ArchiveInfo
     {
         std::string m_extension;
-        size_t m_size;
+        size_t m_size = 0;
         bool m_empty = false;
         fs::path m_file;
         bool m_temp = false;

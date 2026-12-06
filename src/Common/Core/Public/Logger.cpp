@@ -35,11 +35,11 @@ namespace slxio
         spdlog::init_thread_pool(m_options->m_queueSize, m_options->m_nthreads);
         auto async_file =
             spdlog::basic_logger_mt<spdlog::async_factory>("logger", m_options->m_logFilePath);
-        spdlog::set_default_logger(async_file);
+        spdlog::set_default_logger(std::move(async_file));
         spdlog::set_level(spdlog::level::info);
     }
 
-    void Logger::Log(const Diagnostic& diagnostic) noexcept
+    void Logger::Log(const Diagnostic& diagnostic)
     {
         if (!m_options || !m_options->m_enableLogging)
         {
