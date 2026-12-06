@@ -15,6 +15,7 @@
  */
 
 #include "SimulinkModelSLXBuilder.h"
+#include "SimulinkConfigSetSLXBuilder.h"
 #include "XMLDocumentObject.h"
 #include "SLXParameter.h"
 #include "CommonMacro.h"

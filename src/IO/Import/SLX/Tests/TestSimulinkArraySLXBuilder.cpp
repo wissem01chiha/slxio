@@ -17,15 +17,7 @@ namespace slxio
     TEST_CASE("Array builder parses metadata and nested elements")
     {
         pugi::xml_document document;
-        REQUIRE(
-            document.load_string("<Array PropName=\"items\" Type=\"Cell\" Dimension=\"1*1\">"
-                                 "<Object ObjectID=\"6\" PropName=\"item\" ClassName=\"Example\">"
-                                 "<P Name=\"Visible\" Class=\"logical\">0</P>"
-                                 "<Array PropName=\"children\" Type=\"Cell\" Dimension=\"1*1\">"
-                                 "<Object ObjectID=\"7\"/>"
-                                 "</Array>"
-                                 "</Object>"
-                                 "</Array>"));
+        REQUIRE(document.load_file("data/Array.xml"));
 
         SimulinkArraySLXBuilder builder;
         SLXSection input(document.child("Array"));
@@ -64,8 +56,7 @@ namespace slxio
     TEST_CASE("Array builder parses arrays without nested elements")
     {
         pugi::xml_document document;
-        REQUIRE(document.load_string(
-            "<Array PropName=\"text\" Type=\"Cell\" Dimension=\"1*1\"><Cell>[]</Cell></Array>"));
+        REQUIRE(document.load_file("data/SArray.xml"));
 
         SimulinkArraySLXBuilder builder;
         SLXSection input(document.child("Array"));

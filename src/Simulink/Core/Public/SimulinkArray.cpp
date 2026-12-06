@@ -58,10 +58,7 @@ namespace slxio
         {
             return;
         }
-        else
-        {
-            m_name = name;
-        }
+
         m_name = name;
     }
 

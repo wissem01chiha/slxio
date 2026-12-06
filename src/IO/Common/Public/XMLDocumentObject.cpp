@@ -18,8 +18,7 @@
 
 namespace slxio
 {
-    XMLDocumentObject::XMLDocumentObject(pugi::xml_document doc) :
-        m_doc(std::move(doc))
+    XMLDocumentObject::XMLDocumentObject(pugi::xml_document&& doc) : m_doc(std::move(doc))
     {
     }
 

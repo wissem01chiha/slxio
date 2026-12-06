@@ -34,6 +34,15 @@ namespace slxio
                                  Color& backgroundColor,
                                  bool borderVisible);
 
+        std::string GetHorizontalAlignment() const;
+        void SetHorizontalAlignment(const std::string& alignment);
+
+        std::string GetVerticalAlignment() const;
+        void SetVerticalAlignment(const std::string& alignment);
+
+        bool IsDropShadow() const;
+        void SetDropShadow(bool dropShadow);
+
     private:
         std::string m_horizontalAlignment;
         std::string m_verticalAlignment;

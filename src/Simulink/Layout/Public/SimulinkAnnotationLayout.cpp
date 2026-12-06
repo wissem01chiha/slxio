@@ -29,4 +29,34 @@ namespace slxio
     {
     }
 
+    std::string SimulinkAnnotationLayout::GetHorizontalAlignment() const
+    {
+        return m_horizontalAlignment;
+    }
+
+    void SimulinkAnnotationLayout::SetHorizontalAlignment(const std::string& alignment)
+    {
+        m_horizontalAlignment = alignment;
+    }
+
+    std::string SimulinkAnnotationLayout::GetVerticalAlignment() const
+    {
+        return m_verticalAlignment;
+    }
+
+    void SimulinkAnnotationLayout::SetVerticalAlignment(const std::string& alignment)
+    {
+        m_verticalAlignment = alignment;
+    }
+
+    bool SimulinkAnnotationLayout::IsDropShadow() const
+    {
+        return m_dropShadow;
+    }
+
+    void SimulinkAnnotationLayout::SetDropShadow(bool dropShadow)
+    {
+        m_dropShadow = dropShadow;
+    }
+
 }; // namespace slxio

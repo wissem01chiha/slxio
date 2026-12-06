@@ -27,7 +27,7 @@ namespace slxio
     {
     public:
         XMLDocumentObject() = default;
-        explicit XMLDocumentObject(pugi::xml_document doc);
+        explicit XMLDocumentObject(pugi::xml_document&& doc);
         XMLDocumentObject(const XMLDocumentObject&) = delete;
         XMLDocumentObject& operator=(const XMLDocumentObject&) = delete;
         XMLDocumentObject(XMLDocumentObject&&) = default;
