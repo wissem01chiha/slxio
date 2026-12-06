@@ -36,4 +36,10 @@ namespace slxio
         return ErrorCode::Ok;
     }
 
+    NODISCARD ErrorCode MDLFileLoader::LoadMwCoreProperties(MDLFile& file,
+                                                            const fs::path& directory)
+    {
+        return ErrorCode::Ok;
+    }
+
 } // namespace slxio

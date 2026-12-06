@@ -17,6 +17,7 @@
 #pragma once
 
 #include "CommonPCH.h"
+#include "Error.h"
 
 namespace slxio
 {
@@ -26,5 +27,41 @@ namespace slxio
 
 /* Define type compare macro */
 #define ASSERT_TYPE_EQUAL(T1, T2) static_assert(std::is_same_v<T1, T2>)
+
+#define RETURN_IF_FALSE(condition, ...)                                                            \
+    do                                                                                             \
+    {                                                                                              \
+        if (condition)                                                                             \
+        {                                                                                          \
+            return __VA_ARGS__;                                                                    \
+        }                                                                                          \
+    } while (false)
+
+#define RETURN_IF_NULL(ptr, ...)                                                                   \
+    do                                                                                             \
+    {                                                                                              \
+        if ((ptr) == nullptr)                                                                      \
+        {                                                                                          \
+            return __VA_ARGS__;                                                                    \
+        }                                                                                          \
+    } while (false)
+
+#define RETURN_IF_EMPTY(node, ...)                                                                 \
+    do                                                                                             \
+    {                                                                                              \
+        if ((node).empty())                                                                        \
+        {                                                                                          \
+            return __VA_ARGS__;                                                                    \
+        }                                                                                          \
+    } while (false)
+
+#define RETURN_IF_ERROR(error, ...)                                                                \
+    do                                                                                             \
+    {                                                                                              \
+        if ((error) != ErrorCode::Ok)                                                              \
+        {                                                                                          \
+            return __VA_ARGS__;                                                                    \
+        }                                                                                          \
+    } while (false)
 
 }; // namespace slxio

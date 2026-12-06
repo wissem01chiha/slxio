@@ -26,9 +26,9 @@ namespace slxio
 
         std::string GetContentType(const SimulinkFile& file)
         {
-            if (file.m_mwcoreProperties)
+            if (!file.m_mwcoreProperties.Empty())
             {
-                auto mwcore = file.m_mwcoreProperties.child("mwcoreProperties");
+                auto mwcore = file.m_mwcoreProperties.GetDocument().child("mwcoreProperties");
                 if (mwcore)
                 {
                     return mwcore.child("contentType").text().as_string();
@@ -39,9 +39,9 @@ namespace slxio
 
         std::string GetContentTypeFriendlyName(const SimulinkFile& file)
         {
-            if (file.m_mwcoreProperties)
+            if (!file.m_mwcoreProperties.Empty())
             {
-                auto mwcore = file.m_mwcoreProperties.child("mwcoreProperties");
+                auto mwcore = file.m_mwcoreProperties.GetDocument().child("mwcoreProperties");
                 if (mwcore)
                 {
                     return mwcore.child("contentTypeFriendlyName").text().as_string();
@@ -52,9 +52,9 @@ namespace slxio
 
         std::string GetMatlabRelease(const SimulinkFile& file)
         {
-            if (file.m_mwcoreProperties)
+            if (!file.m_mwcoreProperties.Empty())
             {
-                auto mwcore = file.m_mwcoreProperties.child("mwcoreProperties");
+                auto mwcore = file.m_mwcoreProperties.GetDocument().child("mwcoreProperties");
                 if (mwcore)
                 {
                     return mwcore.child("matlabRelease").text().as_string();
@@ -65,9 +65,9 @@ namespace slxio
 
         std::string GetCategory(const SimulinkFile& file)
         {
-            if (file.m_coreProperties)
+            if (!file.m_coreProperties.Empty())
             {
-                auto core = file.m_coreProperties.child("cp:coreProperties");
+                auto core = file.m_coreProperties.GetDocument().child("cp:coreProperties");
                 if (core)
                 {
                     return core.child("cp:category").text().as_string();
@@ -78,9 +78,9 @@ namespace slxio
 
         std::string GetCreator(const SimulinkFile& file)
         {
-            if (file.m_coreProperties)
+            if (!file.m_coreProperties.Empty())
             {
-                auto root = file.m_coreProperties.child("cp:coreProperties");
+                auto root = file.m_coreProperties.GetDocument().child("cp:coreProperties");
                 if (root)
                 {
                     const auto creator = root.child("dc:creator");
@@ -95,9 +95,9 @@ namespace slxio
 
         std::string GetVersion(const SimulinkFile& file)
         {
-            if (file.m_coreProperties)
+            if (!file.m_coreProperties.Empty())
             {
-                auto root = file.m_coreProperties.child("cp:coreProperties");
+                auto root = file.m_coreProperties.GetDocument().child("cp:coreProperties");
                 if (root)
                 {
                     const auto version = root.child("cp:version");
@@ -112,9 +112,9 @@ namespace slxio
 
         std::string GetRevision(const SimulinkFile& file)
         {
-            if (file.m_coreProperties)
+            if (!file.m_coreProperties.Empty())
             {
-                auto root = file.m_coreProperties.child("cp:coreProperties");
+                auto root = file.m_coreProperties.GetDocument().child("cp:coreProperties");
                 if (root)
                 {
                     const auto version = root.child("cp:revision");
@@ -129,9 +129,9 @@ namespace slxio
 
         std::string GetModified(const SimulinkFile& file)
         {
-            if (file.m_coreProperties)
+            if (!file.m_coreProperties.Empty())
             {
-                auto root = file.m_coreProperties.child("cp:coreProperties");
+                auto root = file.m_coreProperties.GetDocument().child("cp:coreProperties");
                 if (root)
                 {
                     const auto version = root.child("dcterms:modified");
@@ -180,9 +180,9 @@ namespace slxio
 
         GraphicalInterfaceInfo GetGraphicalInterfaceInfo(const SimulinkFile& file)
         {
-            if (file.m_graphicalInterface)
+            if (!file.m_graphicalInterface.Empty())
             {
-                auto root = file.m_graphicalInterface.child("GraphicalInterface");
+                auto root = file.m_graphicalInterface.GetDocument().child("GraphicalInterface");
                 if (root)
                 {
                     GraphicalInterfaceInfo info;

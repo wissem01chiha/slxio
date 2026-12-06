@@ -14,18 +14,18 @@ namespace slxio
         const SimulinkFile file = SimulinkFileLoader::Load("data/2019b/CAP", ec);
         CHECK(ec == ErrorCode::Ok);
         INFO(make_error_code(ec).message());
-        REQUIRE(file.m_coreProperties);
-        REQUIRE(file.m_mwcoreProperties);
-        REQUIRE(file.m_graphicalInterface);
+        REQUIRE_FALSE(file.m_coreProperties.Empty());
+        REQUIRE_FALSE(file.m_mwcoreProperties.Empty());
+        REQUIRE_FALSE(file.m_graphicalInterface.Empty());
 
-        REQUIRE(file.m_mwcorePropertiesExtension);
-        REQUIRE(file.m_configSetInfo);
-        REQUIRE(file.m_blockdiagram);
-        REQUIRE(file.m_modelDictionary);
-        REQUIRE(file.m_bddefaults);
-        REQUIRE(file.m_scheduleEditor);
-        REQUIRE(file.m_scheduleCore);
-        REQUIRE(file.m_mwcorePropertiesExtension);
+        REQUIRE_FALSE(file.m_mwcorePropertiesExtension.Empty());
+        REQUIRE_FALSE(file.m_configSetInfo.Empty());
+        REQUIRE_FALSE(file.m_blockdiagram.Empty());
+        REQUIRE_FALSE(file.m_modelDictionary.Empty());
+        REQUIRE_FALSE(file.m_bddefaults.Empty());
+        REQUIRE_FALSE(file.m_scheduleEditor.Empty());
+        REQUIRE_FALSE(file.m_scheduleCore.Empty());
+        REQUIRE_FALSE(file.m_mwcorePropertiesExtension.Empty());
 
         const SimulinkFileInfo info = GetInfo(file);
         CHECK_EQ(info.m_creator, "chiha");

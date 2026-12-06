@@ -16,8 +16,8 @@
 
 #pragma once
 
-#include <pugixml.h>
 #include "CommonPCH.h"
+#include "XMLDocumentObject.h"
 #include "Config.h"
 #include "Error.h"
 #if SIMULINK_2024
@@ -34,21 +34,21 @@ namespace slxio
      */
     struct SimulinkFile
     {
-        pugi::xml_document m_blockdiagram;
-        pugi::xml_document m_modelDictionary;
-        pugi::xml_document m_configSetInfo;
-        pugi::xml_document m_bddefaults;
-        pugi::xml_document m_scheduleEditor;
-        pugi::xml_document m_scheduleCore;
+        XMLDocumentObject m_blockdiagram;
+        XMLDocumentObject m_modelDictionary;
+        XMLDocumentObject m_configSetInfo;
+        XMLDocumentObject m_bddefaults;
+        XMLDocumentObject m_scheduleEditor;
+        XMLDocumentObject m_scheduleCore;
 #if SIMULINK_2024
         yyjson_doc* m_graphicalInterface = nullptr;
 #else
-        pugi::xml_document m_graphicalInterface;
+        XMLDocumentObject m_graphicalInterface;
 #endif
-        pugi::xml_document m_coreProperties;
-        pugi::xml_document m_mwcoreProperties;
-        pugi::xml_document m_mwcorePropertiesExtension;
-        std::vector<pugi::xml_document> m_configSets;
+        XMLDocumentObject m_coreProperties;
+        XMLDocumentObject m_mwcoreProperties;
+        XMLDocumentObject m_mwcorePropertiesExtension;
+        std::vector<XMLDocumentObject> m_configSets;
     };
 
     SimulinkFileInfo GetInfo(const SimulinkFile& file);

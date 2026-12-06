@@ -77,6 +77,8 @@ namespace slxio
             return "operation is not implemented";
         case ErrorCode::InvalidOperation:
             return "invalid operation or operation not allowed";
+        case ErrorCode::InvalidXMLDocument:
+            return "invalid XML document";
         default:
             return "unknown error";
         }

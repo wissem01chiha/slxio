@@ -4,7 +4,7 @@
 namespace slxio
 {
 
-      TEST_CASE("Simulink data type numeric type test")
+    TEST_CASE("Simulink data type numeric type test")
     {
         CHECK(IsNumeric(SimulinkDataType::Double));
         CHECK(IsNumeric(SimulinkDataType::Single));
@@ -20,7 +20,7 @@ namespace slxio
         CHECK_FALSE(IsNumeric(SimulinkDataType::Char));
         CHECK_FALSE(IsNumeric(SimulinkDataType::Auto));
     }
-    
+
     TEST_CASE("Parse simulink data type")
     {
         const auto dataType = ParseSimulinkDataType("logical");

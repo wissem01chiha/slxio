@@ -16,7 +16,7 @@ if(SLXIO_MDL)
   add_internal_module(IOCommon)
 else()
   add_internal_module(IOCommon Public/SimulinkFile.cpp
-                      Public/SimulinkFileInfo.cpp)
+                      Public/SimulinkFileInfo.cpp Public/XMLDocumentObject.cpp)
 endif()
 module_link_libraries(IOCommon CommonCore pugixml SimulinkMisc yyjson)
 add_subdirectory(Tests)

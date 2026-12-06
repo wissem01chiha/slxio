@@ -15,13 +15,28 @@
  */
 
 #include "SimulinkModelSLXBuilder.h"
+#include "XMLDocumentObject.h"
+#include "SLXParameter.h"
+#include "CommonMacro.h"
 
 namespace slxio
 {
-
     BuildObject SimulinkModelSLXBuilder::Build(const IObject& input)
     {
-        return BuildObject{};
+        const auto* blockdiagram = dynamic_cast<const XMLDocumentObject*>(&input);
+        RETURN_IF_NULL(blockdiagram, {ErrorCode::InvalidArgument, nullptr, {}});
+
+        const pugi::xml_document& doc = blockdiagram->GetDocument();
+        // check if the document is empty
+        RETURN_IF_EMPTY(doc, {ErrorCode::InvalidXMLDocument, nullptr, {}});
+
+        // check for model information node
+        pugi::xml_node modelNode = doc.child(SLXParameter::SECTION_ModelInformation);
+        RETURN_IF_EMPTY(modelNode, {ErrorCode::InvalidXMLDocument, nullptr, {}});
+
+        std::shared_ptr<SimulinkModel> model = std::make_shared<SimulinkModel>();
+
+        return BuildObject{ErrorCode::Ok, model, {}};
     }
 
 } // namespace slxio

@@ -21,12 +21,12 @@
 
 namespace slxio
 {
-    class SimulinkModelMdlBuilder : public ISimulinkBuilder
+    class SimulinkModelMDLBuilder : public ISimulinkBuilder
     {
     public:
-        SimulinkModelMdlBuilder() = default;
+        SimulinkModelMDLBuilder() = default;
         BuildObject Build(const IObject& input) override;
-        ~SimulinkModelMdlBuilder() override = default;
+        ~SimulinkModelMDLBuilder() override = default;
     };
-    
+
 } // namespace slxio

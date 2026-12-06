@@ -92,9 +92,8 @@ namespace slxio
                 if (child.name() == std::string_view(SLXParameter::SECTION_Object))
                 {
                     auto nestedObject = std::make_shared<SimulinkObject>();
-                    const ErrorCode result =
-                        ReadObjectNode(child, *nestedObject, parameterBuilder, arrayBuilder,
-                                       missingDataType);
+                    const ErrorCode result = ReadObjectNode(
+                        child, *nestedObject, parameterBuilder, arrayBuilder, missingDataType);
                     if (result != ErrorCode::Ok)
                     {
                         return result;
@@ -135,8 +134,8 @@ namespace slxio
         SimulinkParameterSLXBuilder parameterBuilder;
         SimulinkArraySLXBuilder arrayBuilder;
         bool missingDataType = false;
-        const ErrorCode result = ReadObjectNode(sectionInput->GetNode(), *object,
-                                                parameterBuilder, arrayBuilder, missingDataType);
+        const ErrorCode result = ReadObjectNode(
+            sectionInput->GetNode(), *object, parameterBuilder, arrayBuilder, missingDataType);
         if (result != ErrorCode::Ok)
         {
             if (missingDataType)

@@ -53,7 +53,7 @@ namespace slxio
         {
             return ErrorCode::LoadGraphicalInterfaceFail;
         }
-        auto result = file.m_graphicalInterface.load_file(path.c_str());
+        auto result = file.m_graphicalInterface.GetDocument().load_file(path.c_str());
         if (!result)
         {
             return ErrorCode::LoadGraphicalInterfaceFail;
@@ -72,8 +72,9 @@ namespace slxio
             return ErrorCode::LoadCorePropertiesFail;
         }
 
-        file.m_coreProperties.load_file(path.string().c_str());
-        return ErrorCode::Ok;
+        return file.m_coreProperties.GetDocument().load_file(path.string().c_str())
+                   ? ErrorCode::Ok
+                   : ErrorCode::LoadCorePropertiesFail;
     }
 
     NODISCARD ErrorCode SimulinkFileLoader::LoadMwCoreProperties(SimulinkFile& file,
@@ -86,8 +87,9 @@ namespace slxio
             return ErrorCode::LoadMwCorePropertiesFail;
         }
 
-        file.m_mwcoreProperties.load_file(path.string().c_str());
-        return ErrorCode::Ok;
+        return file.m_mwcoreProperties.GetDocument().load_file(path.string().c_str())
+                   ? ErrorCode::Ok
+                   : ErrorCode::LoadMwCorePropertiesFail;
     }
 
     NODISCARD ErrorCode SimulinkFileLoader::LoadMwCorePropertiesExtension(SimulinkFile& file,
@@ -100,8 +102,9 @@ namespace slxio
             return ErrorCode::LoadMwCorePropertiesExtensionFail;
         }
 
-        file.m_mwcorePropertiesExtension.load_file(path.string().c_str());
-        return ErrorCode::Ok;
+        return file.m_mwcorePropertiesExtension.GetDocument().load_file(path.string().c_str())
+                   ? ErrorCode::Ok
+                   : ErrorCode::LoadMwCorePropertiesExtensionFail;
     }
 
     NODISCARD ErrorCode SimulinkFileLoader::LoadConfigSetInfo(SimulinkFile& file,
@@ -114,8 +117,9 @@ namespace slxio
             return ErrorCode::LoadConfigSetInfoFail;
         }
 
-        file.m_configSetInfo.load_file(path.string().c_str());
-        return ErrorCode::Ok;
+        return file.m_configSetInfo.GetDocument().load_file(path.string().c_str())
+                   ? ErrorCode::Ok
+                   : ErrorCode::LoadConfigSetInfoFail;
     }
 
     NODISCARD ErrorCode SimulinkFileLoader::LoadBlockDiagram(SimulinkFile& file,
@@ -128,8 +132,9 @@ namespace slxio
             return ErrorCode::LoadBlockDiagramFail;
         }
 
-        file.m_blockdiagram.load_file(path.string().c_str());
-        return ErrorCode::Ok;
+        return file.m_blockdiagram.GetDocument().load_file(path.string().c_str())
+                   ? ErrorCode::Ok
+                   : ErrorCode::LoadBlockDiagramFail;
     }
 
     NODISCARD ErrorCode SimulinkFileLoader::LoadModelDictionary(SimulinkFile& file,
@@ -142,8 +147,9 @@ namespace slxio
             return ErrorCode::LoadModelDictionaryFail;
         }
 
-        file.m_modelDictionary.load_file(path.string().c_str());
-        return ErrorCode::Ok;
+        return file.m_modelDictionary.GetDocument().load_file(path.string().c_str())
+                   ? ErrorCode::Ok
+                   : ErrorCode::LoadModelDictionaryFail;
     }
 
     NODISCARD ErrorCode SimulinkFileLoader::LoadBdDefaults(SimulinkFile& file,
@@ -156,8 +162,9 @@ namespace slxio
             return ErrorCode::LoadBdDefaultsFail;
         }
 
-        file.m_bddefaults.load_file(path.string().c_str());
-        return ErrorCode::Ok;
+        return file.m_bddefaults.GetDocument().load_file(path.string().c_str())
+                   ? ErrorCode::Ok
+                   : ErrorCode::LoadBdDefaultsFail;
     }
 
     NODISCARD ErrorCode SimulinkFileLoader::LoadScheduleEditor(SimulinkFile& file,
@@ -170,8 +177,9 @@ namespace slxio
             return ErrorCode::LoadScheduleEditorFail;
         }
 
-        file.m_scheduleEditor.load_file(path.string().c_str());
-        return ErrorCode::Ok;
+        return file.m_scheduleEditor.GetDocument().load_file(path.string().c_str())
+                   ? ErrorCode::Ok
+                   : ErrorCode::LoadScheduleEditorFail;
     }
 
     NODISCARD ErrorCode SimulinkFileLoader::LoadScheduleCore(SimulinkFile& file,
@@ -184,8 +192,9 @@ namespace slxio
             return ErrorCode::LoadScheduleCoreFail;
         }
 
-        file.m_scheduleCore.load_file(path.string().c_str());
-        return ErrorCode::Ok;
+        return file.m_scheduleCore.GetDocument().load_file(path.string().c_str())
+                   ? ErrorCode::Ok
+                   : ErrorCode::LoadScheduleCoreFail;
     }
 
     NODISCARD SimulinkFile SimulinkFileLoader::Load(const fs::path& directory, ErrorCode& ec)

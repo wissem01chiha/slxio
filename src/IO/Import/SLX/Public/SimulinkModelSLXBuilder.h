@@ -30,5 +30,5 @@ namespace slxio
         BuildObject Build(const IObject& input) override;
         ~SimulinkModelSLXBuilder() override = default;
     };
-    
+
 }; // namespace slxio

@@ -14,12 +14,12 @@
  * limitations under the License.
  */
 
-#include "SimulinkModelMdlBuilder.h"
+#include "SimulinkModelMDLBuilder.h"
 #include "MDLSection.h"
 
 namespace slxio
 {
-    BuildObject SimulinkModelMdlBuilder::Build(const IObject& input)
+    BuildObject SimulinkModelMDLBuilder::Build(const IObject& input)
     {
         return BuildObject{};
     }

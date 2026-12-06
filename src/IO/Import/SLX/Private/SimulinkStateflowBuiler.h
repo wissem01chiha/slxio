@@ -279,7 +279,8 @@
 //         StateflowDeclContainerBase<P>
 //         determineParent(StateflowDeclBase element) throws SimulinkModelBuildingException
 //         {
-//             StateflowElementBase < ? > relatedElement = getRelatedElement(element, PARAM_linkNode);
+//             StateflowElementBase < ? > relatedElement = getRelatedElement(element,
+//             PARAM_linkNode);
 //                 if (!(relatedElement instanceof StateflowDeclContainerBase<?>))
 //                 {
 //                     throw new SimulinkModelBuildingException(relatedElement +
@@ -291,8 +292,8 @@
 //         /** Build target relation. */
 //         void buildTargetRelation(StateflowTarget element) throws SimulinkModelBuildingException
 //         {
-//             StateflowElementBase < ? > relatedElement = getRelatedElement(element, PARAM_linkNode);
-//             StateflowMachine parent = castToMachine(relatedElement, element);
+//             StateflowElementBase < ? > relatedElement = getRelatedElement(element,
+//             PARAM_linkNode); StateflowMachine parent = castToMachine(relatedElement, element);
 //             parent.addTarget(element);
 //         }
 
@@ -303,8 +304,8 @@
 //             StateflowElementBase < ? > relatedElement =
 //                                          elements.get(element.getParameter(PARAM_machine));
 //             StateflowMachine parent = castToMachine(relatedElement, element);
-//             String fqName = model.getParameter(PARAM_Name) + "/" + element.getParameter(PARAM_name);
-//             parent.addChart(fqName, element);
+//             String fqName = model.getParameter(PARAM_Name) + "/" +
+//             element.getParameter(PARAM_name); parent.addChart(fqName, element);
 //         }
 
 //         /**
@@ -375,7 +376,8 @@
 //          */
 //     private
 //         void
-//         copyIntersection(MDLSection section, String subSectionName, StateflowTransition transition)
+//         copyIntersection(MDLSection section, String subSectionName, StateflowTransition
+//         transition)
 //         {
 //             MDLSection subSection = section.getFirstSubSection(subSectionName);
 //             transition.setParameter(subSectionName + "_" + PARAM_intersection,
@@ -393,7 +395,8 @@
 
 //             if (subSection == null)
 //             {
-//                 throw new SimulinkModelBuildingException("Section " + section + " has no child " +
+//                 throw new SimulinkModelBuildingException("Section " + section + " has no child "
+//                 +
 //                                                          subSectionName);
 //             }
 

@@ -52,7 +52,8 @@ namespace slxio
         ArchiveReplaceFailed,
         ArchiveAddFailed,
         ArchiveRemoveFailed,
-        ArchiveCloseFailed
+        ArchiveCloseFailed,
+        InvalidXMLDocument
     };
 
     /// Define a custom error category for  error codes

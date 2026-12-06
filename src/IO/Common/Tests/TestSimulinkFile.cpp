@@ -9,10 +9,11 @@ namespace slxio
     {
         SimulinkFile file;
 
-        const pugi::xml_parse_result result = file.m_coreProperties.load_file("coreProperties.xml");
+        const pugi::xml_parse_result result =
+            file.m_coreProperties.GetDocument().load_file("coreProperties.xml");
 
         REQUIRE(result);
-        auto root = file.m_coreProperties.child("cp:coreProperties");
+        auto root = file.m_coreProperties.GetDocument().child("cp:coreProperties");
         REQUIRE(root);
         REQUIRE(root.child("dc:creator"));
         const std::string creator = root.child("dc:creator").text().as_string();
@@ -22,9 +23,9 @@ namespace slxio
         CHECK_EQ(version, "R2019a");
 
         const pugi::xml_parse_result resultmw =
-            file.m_mwcoreProperties.load_file("mwcoreProperties.xml");
+            file.m_mwcoreProperties.GetDocument().load_file("mwcoreProperties.xml");
         REQUIRE(resultmw);
-        auto rootmw = file.m_mwcoreProperties.child("mwcoreProperties");
+        auto rootmw = file.m_mwcoreProperties.GetDocument().child("mwcoreProperties");
         REQUIRE(rootmw);
 
         const SimulinkFileInfo info = GetInfo(file);
@@ -62,7 +63,7 @@ namespace slxio
     {
         SimulinkFile file;
         const pugi::xml_parse_result result =
-            file.m_graphicalInterface.load_file("graphicalInterface.xml");
+            file.m_graphicalInterface.GetDocument().load_file("graphicalInterface.xml");
         REQUIRE(result);
 
         const SimulinkFileInfo info = GetInfo(file);
