@@ -12,6 +12,7 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-add_module(SimulinkData DataSourceType.cxx ModelWorkspace.cxx)
+add_internal_module(SimulinkData)
 module_link_libraries(SimulinkData CommonCore SimulinkCore)
-add_subdirectory(test)
+
+add_subdirectory(Tests)

@@ -12,11 +12,11 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
+add_subdirectory(Misc)
 add_subdirectory(Common)
 add_subdirectory(Configuration)
 add_subdirectory(Layout)
 add_subdirectory(Annotation)
-add_subdirectory(Misc)
 add_subdirectory(Stateflow)
 add_subdirectory(Core)
 add_subdirectory(Data)

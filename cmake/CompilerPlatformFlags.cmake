@@ -12,12 +12,15 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-# Enforce strict C++14 compliance on macOS with Apple Clang. By default, Apple
-# Clang only warns when C++17 extensions are used. We promote these warnings to
-# errors to ensure no C++17 features are used across the project. This check can
-# be removed if we upgrade the codebase to C++17.
+set(_compiler_flags "")
+set(_link_options "")
+
 if(APPLE)
   if(CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang")
-    add_compile_options(-Werror=c++17-extensions)
+    list(APPEND _compiler_flags -Werror=c++20-extensions
+         -Werror=c++23-extensions -Werror=c++26-extensions)
   endif()
 endif()
+
+add_compile_options(${_compiler_flags})
+add_link_options(${_link_options})

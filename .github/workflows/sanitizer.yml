@@ -17,28 +17,31 @@ jobs:
             os: ubuntu-latest
             compiler: gcc
             cxx-compiler: g++
-            cmake-args: -DCMAKE_CXX_STANDARD=17 -DSLXIO_SANITIZERS=ON -DSLXIO_UBSAN=ON
+            cmake-args: -DCMAKE_CXX_STANDARD=17 -DSLXIO_TESTS=ON -DSLXIO_UBSAN=ON -DSLXIO_MDL=ON
 
           - name: GCC AddressSanitizer 
             os: ubuntu-latest
             compiler: gcc
             cxx-compiler: g++
-            cmake-args: -DCMAKE_CXX_STANDARD=17 -DSLXIO_SANITIZERS=ON -DSLXIO_ASAN=ON
+            cmake-args: -DCMAKE_CXX_STANDARD=17 -DSLXIO_TESTS=ON -DSLXIO_ASAN=ON -DSLXIO_MDL=ON
 
           - name: GCC ThreadSanitizer
             os: ubuntu-latest
             compiler: gcc
             cxx-compiler: g++
-            cmake-args: -DCMAKE_CXX_STANDARD=17 -DSLXIO_SANITIZERS=ON  -DSLXIO_TSAN=ON
+            cmake-args: -DCMAKE_CXX_STANDARD=17 -DSLXIO_TESTS=ON -DSLXIO_TSAN=ON -DSLXIO_MDL=ON
 
-          - name: GCC MemorySanitizer
+          - name: Clang MemorySanitizer
             os: ubuntu-latest
-            compiler: gcc
-            cxx-compiler: g++
-            cmake-args: -DCMAKE_CXX_STANDARD=17 -DSLXIO_SANITIZERS=ON  -DSLXIO_MSAN=ON
+            compiler: clang
+            cxx-compiler: clang++
+            packages: [clang, libc++-dev, libc++abi-dev]
+            cmake-args: -DCMAKE_CXX_STANDARD=17 -DSLXIO_TESTS=ON -DSLXIO_MSAN=ON
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
+        with:
+          submodules: false
 
       - name: Install packages
         if: ${{ matrix.packages }}
@@ -52,11 +55,10 @@ jobs:
         env:
           CC: ${{ matrix.compiler }}
           CXX: ${{ matrix.cxx-compiler }}
-          CFLAGS: ${{ matrix.cflags }}
 
       - name: Compile
         run: cmake --build build
 
-      - name: Test
+      - name: Run Tests
         run: ctest -j "$(nproc)" --output-on-failure --max-width 150
         working-directory: build

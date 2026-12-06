@@ -1,4 +1,4 @@
-clone_depth: 10
+clone_depth: 1
 version: 0.1.0.{build}
 
 install:
@@ -10,25 +10,22 @@ platform:
   - x64
   - Win32
 
+# https://learn.microsoft.com/en-us/cpp/overview/visual-cpp-language-conformance?view=msvc-170
 environment:
   matrix:
     - APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2022
       CMAKE_GENERATOR: "Visual Studio 17 2022"
-      CONFIG: Release
-    - APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2022
-      CMAKE_GENERATOR: "Visual Studio 17 2022"
-      CONFIG: Debug
-    - APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2022
-      CMAKE_GENERATOR: "Visual Studio 17 2022"
-      CONFIG: RelWithDebInfo
-    - APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2022
-      CMAKE_GENERATOR: "Visual Studio 17 2022"
-      CONFIG: MinSizeRel
+
+    - APPVEYOR_BUILD_WORKER_IMAGE: Visual Studio 2019
+      CMAKE_GENERATOR: "Visual Studio 16 2019"
+
+configuration:
+  - Release
 
 build_script:
   - echo Running cmake...
-  - cmake -S . -B build -G "%CMAKE_GENERATOR%" -A %PLATFORM%
-  - cmake --build build --config %CONFIG%
+  - cmake -S . -B build -G "%CMAKE_GENERATOR%" -A %PLATFORM% -DSLXIO_TESTS=ON
+  - cmake --build build --config %CONFIGURATION%
 
 test_script:
-  - ctest  -C %CONFIG% --output-on-failure --timeout 500 -E parallel_for
+  - ctest --test-dir build -C %CONFIGURATION% --output-on-failure --timeout 500 -E parallel_for

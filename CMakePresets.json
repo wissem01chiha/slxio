@@ -66,8 +66,8 @@
                 "CMAKE_C_COMPILER": "cl.exe",
                 "CMAKE_CXX_COMPILER": "cl.exe",
                 "SLXIO_TESTS": "ON",
-                "SIMULINK_COMPATIBILTY_2019": "OFF",
-                "SIMULINK_COMPATIBILTY_2024": "ON"
+                "SIMULINK_2019": "OFF",
+                "SIMULINK_2024": "ON"
             }
         },
         {
@@ -82,7 +82,8 @@
                 "CMAKE_INSTALL_PREFIX": "${sourceDir}/build/install/${presetName}",
                 "CMAKE_C_COMPILER": "C:/TDM-GCC-64/bin/gcc.exe",
                 "CMAKE_CXX_COMPILER": "C:/TDM-GCC-64/bin/g++.exe",
-                "CMAKE_BUILD_TYPE": "Debug"
+                "CMAKE_BUILD_TYPE": "Debug",
+                "SLXIO_MDL": "ON"
             }
         },
         {
@@ -95,7 +96,14 @@
                 "CMAKE_INSTALL_PREFIX": "${sourceDir}/install/${presetName}",
                 "CMAKE_C_COMPILER": "/usr/bin/gcc",
                 "CMAKE_CXX_COMPILER": "/usr/bin/g++",
-                "CMAKE_BUILD_TYPE": "Debug"
+                "CMAKE_BUILD_TYPE": "Debug",
+                "SLXIO_MDL": "ON",
+                "SLXIO_MAT": "ON",
+                "SLXIO_TESTS": "ON",
+                "SLXIO_ASAN": "ON",
+                "SLXIO_UBSAN": "ON",
+                "SLXIO_MSAN": "OFF",
+                "SLXIO_TSAN": "OFF"
             }
         },
         {

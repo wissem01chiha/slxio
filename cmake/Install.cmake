@@ -16,7 +16,20 @@ include(CMakePackageConfigHelpers)
 
 set(PKGCONFIG_INSTALL_DIR lib/pkgconfig)
 
-if(SLXIO_ENABLE_PKGCONFIG)
+string(TOLOWER "${PROJECT_NAME}" _project_license_dir)
+set(_default_license_dir
+    "${CMAKE_INSTALL_DATAROOTDIR}/licenses/${_project_license_dir}")
+if(NOT CMAKE_DEFAULT_LICENSEDIR OR CMAKE_DEFAULT_LICENSEDIR STREQUAL "ON")
+  set(CMAKE_DEFAULT_LICENSEDIR
+      "${_default_license_dir}"
+      CACHE STRING "Default license installation directory" FORCE)
+else()
+  set(CMAKE_DEFAULT_LICENSEDIR
+      "${CMAKE_DEFAULT_LICENSEDIR}"
+      CACHE STRING "Default license installation directory")
+endif()
+
+if(SLXIO_PKGCONFIG)
   find_package(PkgConfig REQUIRED)
   configure_file(${PROJECT_SOURCE_DIR}/slxio.pc.in
                  ${PROJECT_BINARY_DIR}/slxio.pc @ONLY)
@@ -41,13 +54,13 @@ if(SLXIO_INSTALL
 endif()
 
 configure_package_config_file(
-  "${PROJECT_SOURCE_DIR}/cmake/slxio-config.cmake.in"
-  "${PROJECT_BINARY_DIR}/slxio-config.cmake"
+  "${PROJECT_SOURCE_DIR}/cmake/SLXIOConfig.cmake.in"
+  "${PROJECT_BINARY_DIR}/SLXIOConfig.cmake"
   INSTALL_DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/slxio")
 
-configure_file("${PROJECT_SOURCE_DIR}/cmake/slxio-config-version.cmake.in"
-               "${PROJECT_BINARY_DIR}/slxio-config-version.cmake" @ONLY)
+configure_file("${PROJECT_SOURCE_DIR}/cmake/SLXIOConfigVersion.cmake.in"
+               "${PROJECT_BINARY_DIR}/SLXIOConfigVersion.cmake" @ONLY)
 
-install(FILES "${PROJECT_BINARY_DIR}/slxio-config.cmake"
-              "${PROJECT_BINARY_DIR}/slxio-config-version.cmake"
+install(FILES "${PROJECT_BINARY_DIR}/SLXIOConfig.cmake"
+              "${PROJECT_BINARY_DIR}/SLXIOConfigVersion.cmake"
         DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/slxio")

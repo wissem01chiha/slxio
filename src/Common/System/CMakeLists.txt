@@ -12,23 +12,6 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-add_module(
-  CommonSystem
-  Tempdir.cxx
-  SimulinkFileLoader.cxx
-  SimulinkFileWriter.cxx
-  Filesystem.cxx
-  SimulinkFile.cxx
-  SimulinkFileInfo.cxx)
-if(SLXIO_MDL)
-  target_sources(CommonSystem PRIVATE MDLFile.cxx MDLFileWriter.cxx
-                                      MDLFileLoader.cxx MDLSection.cxx)
-endif()
+add_internal_module(CommonSystem)
 module_link_libraries(CommonSystem CommonCore CommonArchive pugixml)
-if(SIMULINK_COMPATIBILTY_2024)
-  module_link_libraries(CommonSystem yyjson)
-endif()
-module_include_directories(
-  CommonSystem ${PROJECT_EXTERN_SOURCE_DIR}/doctest
-  ${PROJECT_EXTERN_SOURCE_DIR}/pugixml ${PROJECT_EXTERN_SOURCE_DIR}/yyjson)
-add_subdirectory(test)
+add_subdirectory(Tests)

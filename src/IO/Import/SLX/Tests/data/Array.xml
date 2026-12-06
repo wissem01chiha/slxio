@@ -1,0 +1,8 @@
+<Array PropName="items" Type="Cell" Dimension="1*1">
+    <Object ObjectID="6" PropName="item" ClassName="Example">
+        <P Name="Visible" Class="logical">0</P>
+        <Array PropName="children" Type="Cell" Dimension="1*1">
+            <Object ObjectID="7"/>
+        </Array>
+    </Object>
+</Array>

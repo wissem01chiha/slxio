@@ -23,6 +23,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED TRUE)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_BUILD_PARALLEL_LEVEL 8)
 
+find_package(Threads REQUIRED)
+
 list(PREPEND CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/cmake")
 
 include(Version)
@@ -31,11 +33,17 @@ set(PROJECT_DESCRIPTION "SIMULINK SLX File I/O Library")
 set(PROJECT_HOMEPAGE_URL "https://github.com/wissem01chiha/slxio")
 set(CMAKE_PROJECT_SPDX_LICENSE "Apache-2.0")
 
-include(CTest)
+get_property(IS_MULTI GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
+if(NOT IS_MULTI AND NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
 
-include(Macro)
 include(LTO)
+include(CTest)
 include(Options)
+include(ModuleHelpers)
+include(BuildHelpers)
+include(TestHelpers)
 include(CompilerFlags)
 include(CompilerPlatformFlags)
 include(CompilerWarningFlags)
@@ -58,19 +66,10 @@ if(MINGW)
   include(MinGW)
 endif()
 
-add_subdirectory(vendor)
 add_subdirectory(src)
 
-if(SLXIO_PYTHON)
-  add_subdirectory(python)
-endif()
-
-if(SLXIO_INTEGRATION_TESTS)
-  add_subdirectory(test)
-endif()
-
-if(SLXIO_REGRESSION_TESTS)
-  add_subdirectory(regress)
+if(SLXIO_TESTS)
+    add_subdirectory(test)
 endif()
 
 if(SLXIO_EXAMPLES)
@@ -78,7 +77,8 @@ if(SLXIO_EXAMPLES)
 endif()
 
 if(SLXIO_DOXYGEN)
-  add_subdirectory(documentation)
+  add_subdirectory(docs)
 endif()
 
 include(Install)
+include(DEB)

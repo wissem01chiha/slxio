@@ -12,13 +12,8 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-add_module(CommonCore Error.cxx Logger.cxx Diagnostic.cxx Version.cxx
-           SimulinkReleaseHelper.cxx)
-configure_file(Config.h.in ${CMAKE_CURRENT_BINARY_DIR}/Config.h @ONLY)
-module_link_libraries(CommonCore spdlog)
-target_precompile_headers(CommonCore PRIVATE CommonPCH.h)
-module_include_directories(
-  CommonCore ${PROJECT_EXTERN_SOURCE_DIR}/doctest
-  ${PROJECT_EXTERN_SOURCE_DIR}/spdlog
-  ${PROJECT_EXTERN_SOURCE_DIR}/unordered_dense)
-add_subdirectory(test)
+add_internal_module(CommonCore)
+configure_file(Public/Config.h.in ${CMAKE_CURRENT_BINARY_DIR}/Config.h @ONLY)
+target_precompile_headers(CommonCore PRIVATE Public/CommonPCH.h)
+module_link_libraries(CommonCore spdlog doctest)
+add_subdirectory(Tests)

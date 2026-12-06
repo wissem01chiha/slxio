@@ -71,9 +71,11 @@ The long-term vision is to support all Simulink releases starting with R2019a. H
 
 ## Limitations
 
-- Exporting mdl files from models that were originally stored as slx files is currently not supported. because slx files are [opc](https://en.wikipedia.org/wiki/Open_Packaging_Conventions)-based archives, converting them back to the legacy flat mdl format can produce schema inconsistencies that do not always match the traditional mdl hierarchical structure.
+- Exporting mdl files from models that were originally stored as slx files is currently not supported. SLX files are [OPC](https://en.wikipedia.org/wiki/Open_Packaging_Conventions)-based archives, converting them back to the legacy flat mdl format can produce schema inconsistencies that do not always match the traditional mdl hierarchical structure.
 
-- Internal changes introduced by mathworks in newer file formats may cause some metadata fields to be unavailable or parsed differently. as a result, metadata extraction may not be fully consistent across all supported releases. support for these format variations will be improved incrementally, and affected fields may be reported through library warnings in future versions.
+- Internal changes introduced in newer file formats may cause some metadata fields to be unavailable or parsed differently. as a result, metadata extraction may not be fully consistent across all supported releases. support for these format variations will be improved incrementally, and affected fields may be reported through library warnings in future versions.
+
+- Only Simulink built-in library blocks are currently supported. Blocks that require additional toolboxes or plugins are not supported at this time. Support for these blocks will be introduced progressively in future project releases. Please refer to the release notes for each version for detailed information about supported features and block compatibility.
 
 ## Acknowledgments
 

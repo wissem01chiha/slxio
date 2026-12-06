@@ -12,18 +12,16 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-set(CMAKE_SUPPRESS_DEVELOPER_WARNINGS 1)
+set(_compiler_warning_flags "")
+
 if(MSVC)
-  add_compile_options(
-    /wd4244
-    /wd4267
-    /wd4245
-    /wd4334
-    /wd4702
-    /wd4334
-    /wd4701
-    /wd4005
-    /wd4152)
-else()
-  add_compile_options(-Wno-return-type)
+  list(APPEND _compiler_warning_flags /W3)
+  list(APPEND _compiler_warning_flags /wd4005)
 endif()
+
+if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang|AppleClang"
+   OR CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang|AppleClang")
+  list(APPEND _compiler_warning_flags -Wno-macro-redefined)
+endif()
+
+add_compile_options(${_compiler_warning_flags})

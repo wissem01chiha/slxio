@@ -12,5 +12,6 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-add_module(CommonColor Color.cxx)
+add_internal_module(CommonColor)
 module_link_libraries(CommonColor CommonCore)
+add_subdirectory(Tests)

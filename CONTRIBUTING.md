@@ -4,36 +4,31 @@
 
 ### C++ Naming Conventions
 
+- Use camelCase for variables and functions.
+- Use PascalCase for class names.
+- Do Not use ALL_CAPS for constants, macros and in an enum, use CamelCase instead
 - Avoid usage of old C style macros and prefer constexpr
-- Use [NODISCARD](./src/common/core/Compiler.h) on getters and error-returning functions.
-- Class names and public/private method names use PascalCase.
-- Class field names use camelCase prefixed by `m_`
-- For the constants in an enum, use CamelCase with a capital letter ALL_CAPS is not acceptable. 
-  
-```cpp
-  enum class Error
-  {
-    Ok = 0,
-    Fail = 1,
-  };
-```
+- Use generic NODISCARD keyword on getters and error-returning functions.
+- Use PascalCase for public/private method names
+- Use camelCase prefixed by `m_`for  Class field names.
 
-### File Naming Conventions
+### File and Folder Naming Conventions
 
 - All source code should be hosted inside the `src/` subdirectory of the project source tree
 - Files and folder names should follow lowercase naming with no spaces or special characters or numeric values
 - These rules apply to subfolders and files with no exception outside the `src`
 
+### Commenting and Documentation
+
 ### Third-Party Libraries
 
 #### Adding and maintaining third-party libraries
-
 
 ## Testing
 
 We use [doctest](https://github.com/doctest/doctest) as a primarily unit testing framework for lightweight and efficiency. Before starting work, we recommend reading the official doctest documentation [here](https://github.com/doctest/doctest/blob/master/doc/markdown/readme.md#reference).
 
-Testing is enabled via the global CMake option `SLXIO_ENABLE_TESTING`; however, for more fine-grained control over tests, `SLXIO_UNIT_TESTS`, `SLXIO_REGRESSION_TESTS`, and `SLXIO_INTEGRATION_TESTS` won't take effect unless `SLXIO_TESTS` is set to `ON`.
+Testing is enabled via the global CMake option `SLXIO_TESTS`; however, for more fine-grained control over tests, `SLXIO_UNIT_TESTS`, `SLXIO_REGRESSION_TESTS`,  won't take effect unless `SLXIO_TESTS` is set to `ON`.
 
 To run all unit tests:
 

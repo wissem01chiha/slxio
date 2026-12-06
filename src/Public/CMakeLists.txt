@@ -12,27 +12,21 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-add_module(
-  SimulinkPublic
-  AddAnnotation.cxx
-  Gcbh.cxx
-  GetSimulinkBlockHandle.cxx
-  LoadSystem.cxx
-  ModelInfo.cxx
-  NewSystem.cxx
-  OpenSystem.cxx
-  GetDescription.cxx
-  GetCallbackAnnotation.cxx
-  GetCurrentAnnotation.cxx)
+add_internal_module(Public)
 module_link_libraries(
-  SimulinkPublic
+  Public
   CommonCore
   CommonArchive
   CommonSystem
+  IOImportCommon
   SimulinkCore
   SimulinkMisc
   SimulinkConfiguration
   SimulinkAnnotation
-  SimulinkStateflow)
-module_include_directories(SimulinkPublic ${PROJECT_SOURCE_DIR}/include)
-add_subdirectory(test)
+  SimulinkStateflow
+  IOImportSLX
+)
+if(SLXIO_MDL)
+  module_link_libraries(Public IOImportMDL)
+endif()
+add_subdirectory(Tests)

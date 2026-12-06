@@ -12,29 +12,13 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-add_module(
-  SimulinkCore
-  SimulinkDataType.cxx
-  SimulinkSignal.cxx
-  SimulinkParameterInfo.cxx
-  SimulinkParameter.cxx
-  SimulinkBlockType.cxx
-  SimulinkModelType.cxx
-  SimulinkInPort.cxx
-  SimulinkOutPort.cxx
-  SimulinkPortType.cxx
-  SimulinkBlockCategory.cxx
-  SimulinkPortBase.cxx
-  SimulinkBlock.cxx
-  SimulinkElement.cxx
-  SimulinkElementBase.cxx
-  SimulinkModel.cxx
-  ParameterizedElement.cxx
-  SimulinkObject.cxx
-  SimulinkArray.cxx
-  SimulinkLine.cxx
-  SimulinkModelInfo.cxx)
+add_internal_module(SimulinkCore)
 module_link_libraries(
-  SimulinkCore CommonCore SimulinkMisc SimulinkConfiguration SimulinkAnnotation
+  SimulinkCore
+  CommonCore
+  SimulinkCommon
+  SimulinkMisc
+  SimulinkConfiguration
+  SimulinkAnnotation
   SimulinkStateflow)
-add_subdirectory(test)
+add_subdirectory(Tests)

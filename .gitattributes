@@ -12,19 +12,19 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-**/test/data/** linguist-vendored
-extern/zlib/src/*** linguist-vendored
-extern/zlib/src/*.c linguist-vendored
-extern/zlib/src/*.h linguist-vendored
-extern/zlib/src/*.cmake linguist-vendored
-extern/libzip/src/*** linguist-vendored
-extern/libzip/src/*.c linguist-vendored
-extern/libzip/src/*.h linguist-vendored
-extern/cwalk/src/*** linguist-vendored
-extern/cxxopts/src/*** linguist-vendored
-extern/nanobind/src/*** linguist-vendored
-extern/pugixml/src/*** linguist-vendored
-extern/yyjson/src/*** linguist-vendored
-extern/zlib/src/*** linguist-vendored
-extern/spdlog/src/*** linguist-vendored
-extern/doctest/src/*** linguist-vendored
+**/Tests/data/** linguist-vendored
+src/ThirdParty//zlib/src/*** linguist-vendored
+src/ThirdParty//zlib/src/*.c linguist-vendored
+src/ThirdParty//zlib/src/*.h linguist-vendored
+src/ThirdParty//zlib/src/*.cmake linguist-vendored
+src/ThirdParty//libzip/src/*** linguist-vendored
+src/ThirdParty//libzip/src/*.c linguist-vendored
+src/ThirdParty//libzip/src/*.h linguist-vendored
+src/ThirdParty//cwalk/src/*** linguist-vendored
+src/ThirdParty//cxxopts/src/*** linguist-vendored
+src/ThirdParty//nanobind/src/*** linguist-vendored
+src/ThirdParty//pugixml/src/*** linguist-vendored
+src/ThirdParty//yyjson/src/*** linguist-vendored
+src/ThirdParty//zlib/src/*** linguist-vendored
+src/ThirdParty//spdlog/src/*** linguist-vendored
+src/ThirdParty//doctest/src/*** linguist-vendored
