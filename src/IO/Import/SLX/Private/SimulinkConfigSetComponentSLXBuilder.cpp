@@ -18,6 +18,7 @@
 #include "SimulinkObjectSLXBuilder.h"
 #include "SimulinkParameter.h"
 #include "SLXParameter.h"
+#include "CommonMacro.h"
 #include "SLXSection.h"
 
 namespace slxio
@@ -26,33 +27,26 @@ namespace slxio
     BuildObject SimulinkConfigSetComponentSLXBuilder::Build(const IObject& input)
     {
         const auto* sectionInput = dynamic_cast<const SLXSection*>(&input);
-        if (sectionInput == nullptr)
-        {
-            return {ErrorCode::InvalidArgument, nullptr};
-        }
+        RETURN_IF_NULL(sectionInput, {ErrorCode::InvalidArgument, nullptr, {}});
+
         SimulinkConfigSetComponent component;
         const pugi::xml_node node = sectionInput->GetNode();
-        if (!node || node.type() != pugi::node_element ||
-            node.name() != std::string_view(SLXParameter::SECTION_Object))
-        {
-            return {ErrorCode::InvalidArgument, nullptr};
-        }
+        RETURN_IF_FALSE(!node || node.type() != pugi::node_element,
+                        {ErrorCode::InvalidArgument, nullptr, {}});
+
+        BuildObject result;
+
         SimulinkObjectSLXBuilder objBuilder;
         const auto objBuildResult = objBuilder.Build(input);
-        ErrorCode buildError = objBuildResult.m_error;
+        result.m_children.push_back(objBuildResult);
+
         if (objBuildResult.m_error != ErrorCode::Ok)
         {
-            if (objBuildResult.m_error != ErrorCode::InvalidDataType ||
-                objBuildResult.m_output == nullptr)
-            {
-                return {objBuildResult.m_error, nullptr};
-            }
+            result.m_error = objBuildResult.m_error;
+            return result;
         }
         const auto* output = dynamic_cast<const SimulinkObject*>(objBuildResult.m_output.get());
-        if (output == nullptr)
-        {
-            return {ErrorCode::InvalidArgument, nullptr};
-        }
+        RETURN_IF_NULL(output, {ErrorCode::InvalidArgument, nullptr, {}});
 
         const SimulinkObject& object = *output;
         component.SetClassName(object.GetClassName());
@@ -60,14 +54,12 @@ namespace slxio
         for (const std::string& name : object.GetDeclaredParameterNames())
         {
             const auto parameter = object.GetDeclaredParameter(name);
-            if (parameter == nullptr)
-            {
-                return {ErrorCode::InvalidArgument, nullptr};
-            }
+            RETURN_IF_NULL(parameter, {ErrorCode::InvalidArgument, nullptr, {}});
             component.SetParam(name, parameter->GetValue());
         }
 
-        return {buildError, std::make_unique<SimulinkConfigSetComponent>(std::move(component))};
+        result.m_output = std::make_shared<SimulinkConfigSetComponent>(component);
+        return result;
     }
 
 } // namespace slxio

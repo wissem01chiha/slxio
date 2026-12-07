@@ -1,5 +1,5 @@
 <Object ObjectID="6" ClassName="Simulink.HardwareCC">
-  <P Name="DisabledProps">[]</P>
-  <P Name="Description"/>
-  <P Name="ProdBitPerChar">8</P>
+  <P Name="DisabledProps" Class="double">[]</P>
+  <P Name="Description" Class="char"/>
+  <P Name="ProdBitPerChar" Class="double">8</P>
 </Object>

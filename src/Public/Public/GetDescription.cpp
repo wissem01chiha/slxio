@@ -15,6 +15,8 @@
  */
 
 #include "Common.h"
+#include "Logger.h"
+#include "SimulinkModel.h"
 
 namespace slxio
 {
@@ -22,6 +24,7 @@ namespace slxio
     {
         if (path.empty())
         {
+            Logger::Info("file do not exists");
             return "";
         }
         return std::string();

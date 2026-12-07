@@ -1,0 +1,7 @@
+<ConfigSet>
+    <Object ClassName="Simulink.ConfigSet">
+        <Array PropName="Components">
+    <Object/>
+    </Array>
+    </Object>
+</ConfigSet>

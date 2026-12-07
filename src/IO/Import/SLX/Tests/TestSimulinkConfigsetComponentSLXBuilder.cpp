@@ -13,16 +13,19 @@ namespace slxio
         SLXSection input(document.child("Object"));
         BuildObject result = builder.Build(input);
 
-        REQUIRE(result.m_error == ErrorCode::InvalidDataType);
+        INFO(Message(result));
+        REQUIRE(result.m_error == ErrorCode::Ok);
         auto output = std::dynamic_pointer_cast<SimulinkConfigSetComponent>(result.m_output);
         REQUIRE(output != nullptr);
 
         CHECK(output->GetComponentClassName() == "Simulink.HardwareCC");
         CHECK(output->GetParams().size() == 3);
-        REQUIRE(output->FindParam("[]") != nullptr);
-        REQUIRE(output->FindParam("Description") == nullptr);
-        REQUIRE(output->FindParam("8") != nullptr);
-        CHECK(output->FindParam("ProdBitPerChar") == nullptr);
+        REQUIRE(output->FindParam("DisabledProps") != nullptr);
+        CHECK(*output->FindParam("DisabledProps") == "[]");
+        REQUIRE(output->FindParam("Description") != nullptr);
+        CHECK(output->FindParam("Description")->empty());
+        REQUIRE(output->FindParam("ProdBitPerChar") != nullptr);
+        CHECK(*output->FindParam("ProdBitPerChar") == "8");
     }
 
     TEST_CASE("Configset component builder non-object input test")

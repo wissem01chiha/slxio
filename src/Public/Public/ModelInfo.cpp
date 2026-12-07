@@ -16,6 +16,8 @@
 
 #include "Common.h"
 #include "SimulinkModelInfo.h"
+#include "SimulinkModel.h"
+#include "Logger.h"
 
 namespace slxio
 {
@@ -23,12 +25,18 @@ namespace slxio
     {
         if (path.empty())
         {
+            Logger::Info("file do not exists");
             return SimulinkModelInfo();
         }
 
-        SimulinkModelInfo info;
+        SimulinkModel* mdl = LoadSystem(path);
+        if (mdl)
+        {
+            Logger::Info("faliled to load system");
+            return SimulinkModelInfo();
+        }
 
-        return info;
+        return mdl->GetInfo();
     }
 
 } // namespace slxio

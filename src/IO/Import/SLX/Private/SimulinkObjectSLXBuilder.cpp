@@ -18,6 +18,7 @@
 #include "SimulinkArraySLXBuilder.h"
 #include "SimulinkParameterSLXBuilder.h"
 #include "SLXParameter.h"
+#include "CommonMacro.h"
 #include "SLXSection.h"
 
 namespace slxio
@@ -43,11 +44,9 @@ namespace slxio
                 unsigned long long parsedId = 0;
                 const auto parseResult =
                     std::from_chars(idText.data(), idText.data() + idText.size(), parsedId);
-                if (parseResult.ec != std::errc() ||
-                    parseResult.ptr != idText.data() + idText.size())
-                {
-                    return ErrorCode::InvalidArgument;
-                }
+                RETURN_IF_FALSE(parseResult.ec != std::errc() ||
+                                    parseResult.ptr != idText.data() + idText.size(),
+                                ErrorCode::InvalidArgument);
                 object.SetIndex(std::to_string(parsedId));
             }
 
@@ -64,6 +63,11 @@ namespace slxio
 
                 if (child.name() == std::string_view(SLXParameter::SECTION_Parameter))
                 {
+                    const pugi::xml_attribute nameAttribute =
+                        child.attribute(SLXParameter::PARAM_Name);
+                    RETURN_IF_FALSE(!nameAttribute, ErrorCode::InvalidArgument);
+                    const std::string name = nameAttribute.as_string();
+
                     BuildObject parameterResult = parameterBuilder.Build(SLXSection(child));
                     if (parameterResult.m_error != ErrorCode::Ok)
                     {
@@ -73,7 +77,7 @@ namespace slxio
                             parameterObject != nullptr)
                         {
                             missingDataType = true;
-                            object.SetParameter(parameterObject->GetValue(), parameterObject);
+                            object.SetParameter(name, parameterObject);
                             continue;
                         }
                         return parameterResult.m_error;
@@ -81,11 +85,8 @@ namespace slxio
 
                     auto parameterObject =
                         std::dynamic_pointer_cast<SimulinkParameter>(parameterResult.m_output);
-                    if (parameterObject == nullptr)
-                    {
-                        return ErrorCode::InvalidArgument;
-                    }
-                    object.SetParameter(parameterObject->GetValue(), parameterObject);
+                    RETURN_IF_NULL(parameterObject, ErrorCode::InvalidArgument);
+                    object.SetParameter(name, parameterObject);
                     continue;
                 }
 
@@ -94,26 +95,17 @@ namespace slxio
                     auto nestedObject = std::make_shared<SimulinkObject>();
                     const ErrorCode result = ReadObjectNode(
                         child, *nestedObject, parameterBuilder, arrayBuilder, missingDataType);
-                    if (result != ErrorCode::Ok)
-                    {
-                        return result;
-                    }
+                    RETURN_IF_ERROR(result, result);
                     object.AddChild(nestedObject);
                 }
                 else if (child.name() == std::string_view(SLXParameter::SECTION_Array))
                 {
                     BuildObject arrayResult = arrayBuilder.Build(SLXSection(child));
-                    if (arrayResult.m_error != ErrorCode::Ok)
-                    {
-                        return arrayResult.m_error;
-                    }
+                    RETURN_IF_ERROR(arrayResult.m_error, arrayResult.m_error);
 
                     auto arrayObject =
                         std::dynamic_pointer_cast<SimulinkArray>(arrayResult.m_output);
-                    if (arrayObject == nullptr)
-                    {
-                        return ErrorCode::InvalidArgument;
-                    }
+                    RETURN_IF_NULL(arrayObject, ErrorCode::InvalidArgument);
                     object.AddChild(arrayObject);
                 }
             }
@@ -125,10 +117,7 @@ namespace slxio
     BuildObject SimulinkObjectSLXBuilder::Build(const IObject& input)
     {
         const auto* sectionInput = dynamic_cast<const SLXSection*>(&input);
-        if (sectionInput == nullptr)
-        {
-            return {ErrorCode::InvalidArgument, nullptr, {}};
-        }
+        RETURN_IF_NULL(sectionInput, {ErrorCode::InvalidArgument, nullptr, {}});
 
         auto object = std::make_shared<SimulinkObject>();
         SimulinkParameterSLXBuilder parameterBuilder;

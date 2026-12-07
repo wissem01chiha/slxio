@@ -21,6 +21,7 @@ add_internal_tests(
   TestSimulinkObjectSLXBuilder.cpp
   TestSimulinkParameterSLXBuilder.cpp
   TestSimulinkBlockSLXBuilder.cpp
+  TestSimulinkConfigsetSLXBuilder.cpp
   TestSLXSection.cpp)
 file(COPY "${CMAKE_CURRENT_SOURCE_DIR}/data"
         DESTINATION "${CMAKE_CURRENT_BINARY_DIR}")

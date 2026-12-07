@@ -31,7 +31,7 @@ namespace slxio
         CHECK(output->ToString().find("Class: Example") != std::string::npos);
         CHECK(output->GetVersion() == "1");
 
-        auto count = output->GetParameter("4");
+        auto count = output->GetParameter("Count");
         REQUIRE(count != nullptr);
 
         CHECK(count->GetValue() == "4");
@@ -42,7 +42,7 @@ namespace slxio
             std::dynamic_pointer_cast<SimulinkObject>(output->GetChildren()[0]);
         REQUIRE(nestedObject != nullptr);
         CHECK(nestedObject->GetIndex() == "3");
-        const auto nestedParameter = nestedObject->GetParameter("child");
+        const auto nestedParameter = nestedObject->GetParameter("Name");
         REQUIRE(nestedParameter != nullptr);
         CHECK(nestedParameter->GetValue() == "child");
 
