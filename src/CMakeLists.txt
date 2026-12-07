@@ -39,8 +39,8 @@ target_link_libraries(
             SimulinkData
             SimulinkAnnotation
             SimulinkLayout
-  Public CommonCore CommonColor MathCommon CommonArchive ImportCommon
-         CommonSystem)
+  Public CommonCore CommonColor MathCommon CommonArchive IOImportCommon
+         CommonSystem IOImportSLX)
 if(SLXIO_MDL)
   target_link_libraries(SLXIO INTERFACE IOExportMDL IOImportMDL)
 endif()
